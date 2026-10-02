@@ -5,8 +5,9 @@ import {
   MJButtonDirective, MJPageHeaderComponent, MJPageLayoutComponent, MJPageBodyComponent,
   MJPageSearchComponent, MJFilterPopoverComponent, MJFilterPanelComponent, MJFilterFieldComponent,
   MJNumericInputComponent, MJViewToggleComponent, MJStatBadgeComponent, MJRefreshButtonComponent,
-  MJEmptyStateComponent, MJAlertComponent, MJDropdownComponent, MJSwitchComponent,
+  MJEmptyStateComponent, MJAlertComponent, MJDropdownComponent, MJSwitchComponent, MjSlidePanelComponent,
 } from '@memberjunction/ng-ui-components';
+import { AppealReasoningComponent } from './PropertySearch/appeal-reasoning.component';
 import { SharedGenericModule } from '@memberjunction/ng-shared-generic';
 import { OwnerProspectsDashboardComponent } from './OwnerProspects/owner-prospects-dashboard.component';
 import { OwnerDetailPanelComponent } from './OwnerProspects/owner-detail-panel.component';
@@ -24,7 +25,7 @@ import { OwnerDetailPanelComponent } from './OwnerProspects/owner-detail-panel.c
     MJPageBodyComponent, MJPageSearchComponent, MJFilterPopoverComponent, MJFilterPanelComponent,
     MJFilterFieldComponent, MJNumericInputComponent, MJViewToggleComponent, MJStatBadgeComponent,
     MJRefreshButtonComponent, MJEmptyStateComponent, MJAlertComponent, MJDropdownComponent, MJSwitchComponent,
-    SharedGenericModule,
+    SharedGenericModule, MjSlidePanelComponent, AppealReasoningComponent,
   ],
   exports: [OwnerProspectsDashboardComponent, OwnerDetailPanelComponent],
 })

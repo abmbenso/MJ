@@ -156,6 +156,11 @@
             </mj-alert>
           }
 
+          @if (TriageError) {
+            <mj-alert Variant="error" Icon="fa-solid fa-circle-exclamation" [Message]="'The appeal triage columns are empty: ' + TriageError">
+            </mj-alert>
+          }
+
           @if (ActiveViewMode === 'map' && RowsWithoutGeometryCount > 0) {
             <mj-alert Variant="warning" Icon="fa-solid fa-map-pin"
               Message="{{ RowsWithoutGeometryCount }} of {{ MapDisplayRows.length }} parcels have no map coordinates and aren't plotted — switch to List view to see all of them.">
@@ -186,6 +191,7 @@
               [Rows]="MergedResults"
               [VisibleColumnKeys]="VisibleColumnKeys"
               (RowClicked)="onGridRowClicked($event)"
+              (ReasoningRequested)="onReasoningRequested($event)"
               (FilteredRowCountChanged)="onGridFilteredRowCountChanged($event)">
             </mj-property-search-grid>
           }
@@ -202,6 +208,10 @@
           [IsAppealLayersLoading]="IsAppealLayersLoading"
           [AppealLayersError]="AppealLayersDetailError"
           [CoStarMatches]="SelectedParcelCoStarMatches"
+          [Reasoning]="SelectedParcelReasoning"
+          [IsReasoningLoading]="IsReasoningLoading"
+          [ReasoningError]="ReasoningError"
+          [ReasoningFocusNonce]="ReasoningFocusNonce"
           (Close)="closeDetailPanel()"
           (OpenRecord)="openParcelRecord($event)"
           (Analyze)="openAnalyze($event)">

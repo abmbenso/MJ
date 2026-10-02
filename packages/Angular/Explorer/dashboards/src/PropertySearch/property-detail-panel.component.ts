@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy, Input, Output, EventEmitter } from '@angular/core';
+import { Component, ChangeDetectionStrategy, Input, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
+import type { AppealReasoning } from './appeal-reasoning';
 import {
   MergedParcelRow,
   formatCurrency,
@@ -63,6 +64,22 @@ export class PropertyDetailPanelComponent {
 
   /** The selected parcel's CoStar matches -- usually 0 or 1, occasionally more (see CoStarPropertyRow's doc comment on why this is a list, not a single merged value). Host fetches once per selection. */
   @Input() CoStarMatches: CoStarPropertyRow[] = [];
+
+  /** The reasoning behind the parcel's appeal recommendation (host fetches once per selection); null = none or not loaded. */
+  @Input() Reasoning: AppealReasoning | null = null;
+  @Input() IsReasoningLoading = false;
+  @Input() ReasoningError: string | null = null;
+  /** Bumped by the host when the user clicks a Recommendation cell: the panel scrolls to the reasoning section. */
+  @Input()
+  set ReasoningFocusNonce(value: number) {
+    if (value !== this._reasoningFocusNonce) {
+      this._reasoningFocusNonce = value;
+      if (value > 0) Promise.resolve().then(() => setTimeout(() => this.reasoningAnchor?.nativeElement.scrollIntoView({ block: 'start', behavior: 'smooth' }), 150));
+    }
+  }
+  get ReasoningFocusNonce(): number { return this._reasoningFocusNonce; }
+  private _reasoningFocusNonce = 0;
+  @ViewChild('reasoningAnchor') private reasoningAnchor?: ElementRef<HTMLElement>;
 
   @Output() Close = new EventEmitter<void>();
   @Output() OpenRecord = new EventEmitter<MergedParcelRow>();

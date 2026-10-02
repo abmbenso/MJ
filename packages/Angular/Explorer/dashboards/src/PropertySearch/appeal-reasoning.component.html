@@ -1,0 +1,136 @@
+@if (IsLoading) {
+  <mj-loading text="Loading the recommendation…" size="small"></mj-loading>
+} @else if (Error) {
+  <div class="ar-error" role="alert">The recommendation could not be loaded: {{ Error }}</div>
+} @else if (!Reasoning) {
+  <div class="ar-none">No appeal recommendation for this parcel. Recommendations cover Marion County commercial and industrial parcels for the current assessment year.</div>
+} @else {
+  <div class="ar" data-testid="appeal-reasoning">
+    <div class="ar-head">
+      <span [class]="VerdictClass(Reasoning.verdict)" data-testid="ar-verdict">{{ Reasoning.verdict }}</span>
+      @if (Reasoning.confidenceTier) {
+        <span class="ar-tier">{{ Reasoning.confidenceTier }} confidence</span>
+      }
+      @if (Reasoning.valueSignalCount != null) {
+        <span class="ar-tier">{{ Reasoning.valueSignalCount }} value signals support</span>
+      }
+    </div>
+    <div class="ar-meta">
+      Assessment year {{ Reasoning.assessmentYear }} · rule {{ Reasoning.ruleVersion }} · run {{ Day(Reasoning.generatedAt) }}
+      @if (Reasoning.memberCount > 1) { · {{ Reasoning.memberCount }} parcels, one recommendation }
+    </div>
+
+    @if (Reasoning.flags.length) {
+      <ul class="ar-flags">
+        @for (f of Reasoning.flags; track f) { <li>{{ f }}</li> }
+      </ul>
+    }
+
+    <div class="ar-block">
+      <div class="ar-title">The ask</div>
+      <div class="ar-facts">
+        <div><span class="ar-k">Assessed value</span><span class="ar-v">{{ Money(Reasoning.assessedValue) }}</span></div>
+        <div><span class="ar-k">Ask</span><span class="ar-v">{{ Money(Reasoning.askValue) }}</span></div>
+        <div><span class="ar-k">Floor</span><span class="ar-v">{{ Money(Reasoning.floorValue) }}</span></div>
+        <div><span class="ar-k">Savings at the ask</span><span class="ar-v">{{ Money(Reasoning.savingsAtAsk) }}</span></div>
+      </div>
+      @if (Reasoning.askBasisText) { <div class="ar-note">{{ Reasoning.askBasisText }}</div> }
+      @if (Reasoning.memberCount > 1) {
+        <div class="ar-note">This parcel's share ({{ Percent(Reasoning.thisParcel.share, 1) }}): ask {{ Money(Reasoning.thisParcel.ask) }}, savings {{ Money(Reasoning.thisParcel.savingsAtAsk) }}.</div>
+      }
+    </div>
+
+    @if (Reasoning.economics; as e) {
+      <div class="ar-block" data-testid="ar-economics">
+        <div class="ar-title">Likelihood and economics</div>
+        @if (e.notWorkableText) { <div class="ar-warn">{{ e.notWorkableText }}: not on the work list.</div> }
+        <div class="ar-facts">
+          <div><span class="ar-k">Likelihood, decided appeals</span><span class="ar-v">{{ Percent(e.likelihoodDecided) }}</span></div>
+          <div><span class="ar-k">Likelihood, all 2025 appeals so far</span><span class="ar-v">{{ Percent(e.likelihoodSoFar) }}</span></div>
+          <div><span class="ar-k">Tax at issue (one year)</span><span class="ar-v">{{ Money(e.taxAtIssue) }}</span></div>
+          <div><span class="ar-k">Share of an ask this deep achieved</span><span class="ar-v">{{ Percent(e.achievedShare) }}</span></div>
+        </div>
+        @if (e.expectedSavingsBase != null) {
+          <div class="ar-math">
+            {{ Money(e.taxAtIssue) }} × {{ Percent(e.achievedShare) }} × {{ Percent(e.likelihoodDecided) }} = <strong>{{ Money(e.expectedSavingsBase) }}</strong> expected
+            <span class="ar-sub">({{ Money(e.expectedSavingsLow) }} at the lower likelihood)</span>
+          </div>
+        } @else {
+          <div class="ar-note">No ask, so no tax at issue and no expected savings.</div>
+        }
+        @if (e.issueBasis === 'ask-before-own-sale') {
+          <div class="ar-note">The tax at issue uses the ask before the own-sale cap removed it.</div>
+        }
+        <div class="ar-note">Likelihood is the share of appeals with this strength and weight against that were reduced. It is conditional on appealing, and shown as two figures because most 2025 appeals are still open.</div>
+      </div>
+
+      <div class="ar-block" data-testid="ar-support">
+        <div class="ar-title">Strength of support — {{ Reasoning.strength }} of {{ Reasoning.strengthMax }}</div>
+        @if (!Reasoning.support.length) { <div class="ar-note">No ground supports a lower value.</div> }
+        @for (l of Reasoning.support; track TrackLine($index, l)) {
+          <div class="ar-line">
+            <div class="ar-line-top">
+              <span class="ar-line-label">{{ l.label }}</span>
+              <span class="ar-grade" [attr.aria-label]="'grade ' + l.grade + ' of 5'">
+                @for (on of GradeBoxes(l); track $index) { <span class="ar-box" [class.ar-box--on]="on"></span> }
+              </span>
+              <span class="ar-line-val">{{ l.indicatedValue != null ? Money(l.indicatedValue) + ' · ' + Percent(l.shareOfAssessment, 1) + ' of assessment' : '' }}</span>
+            </div>
+            <div class="ar-line-note">{{ l.note }}</div>
+          </div>
+        }
+      </div>
+
+      <div class="ar-block" data-testid="ar-against">
+        <div class="ar-title">Weight against — {{ Reasoning.againstScore }} ({{ Reasoning.againstLevel }})</div>
+        @if (!Reasoning.against.length) { <div class="ar-note">Nothing on record points the other way.</div> }
+        @for (l of Reasoning.against; track TrackLine($index, l)) {
+          <div class="ar-line ar-line--against">
+            <div class="ar-line-top">
+              <span class="ar-line-label">{{ l.label }}</span>
+              <span class="ar-weight">weight {{ l.grade }}</span>
+              <span class="ar-line-val">{{ l.indicatedValue != null ? Money(l.indicatedValue) + ' · ' + Percent(l.shareOfAssessment, 1) + ' of assessment' : '' }}</span>
+            </div>
+            <div class="ar-line-note">{{ l.note }}</div>
+          </div>
+        }
+      </div>
+    }
+
+    <div class="ar-block" data-testid="ar-signals">
+      <div class="ar-title">The eleven signals</div>
+      @for (s of Reasoning.signals; track TrackSignal($index, s)) {
+        <details class="ar-signal">
+          <summary>
+            <span class="ar-signal-code">{{ s.code }}</span>
+            <span class="ar-signal-label">{{ s.label }}</span>
+            <span [class]="ResultClass(s)">{{ s.result }}</span>
+            <span class="ar-line-val">{{ s.indicatedValue != null ? Money(s.indicatedValue) + ' · ' + Percent(s.shareOfAssessment, 1) : '' }}</span>
+          </summary>
+          <div class="ar-line-note">
+            @if (s.reason) { <div>{{ s.reason }}.</div> }
+            {{ s.note }}
+            @if (s.evidenceCount != null) { <span class="ar-sub">({{ s.evidenceCount }} in evidence)</span> }
+          </div>
+        </details>
+      }
+    </div>
+
+    @if (Reasoning.memberCount > 1) {
+      <div class="ar-block">
+        <div class="ar-title">Parcels in this recommendation</div>
+        <table class="ar-table">
+          <thead><tr><th>Parcel</th><th>Address</th><th class="ar-r">Assessed value</th><th class="ar-r">Share</th><th class="ar-r">Ask</th></tr></thead>
+          <tbody>
+            @for (m of Reasoning.members; track m.parcelId) {
+              <tr [class.ar-row--me]="m.isThisParcel">
+                <td>{{ m.parcelNumber || '—' }}</td><td>{{ m.address || '—' }}</td>
+                <td class="ar-r">{{ Money(m.assessedValue) }}</td><td class="ar-r">{{ Percent(m.share, 1) }}</td><td class="ar-r">{{ Money(m.ask) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+}

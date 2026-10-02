@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
-import { ColDef, GridApi, GridOptions, GridReadyEvent, ModuleRegistry, AllCommunityModule, Theme, themeAlpine, RowClickedEvent } from 'ag-grid-community';
+import { ColDef, GridApi, GridOptions, GridReadyEvent, ModuleRegistry, AllCommunityModule, Theme, themeAlpine, RowClickedEvent, CellClickedEvent } from 'ag-grid-community';
 import {
   MergedParcelRow,
   formatCurrency as formatCurrencyValue,
@@ -546,7 +546,8 @@ const PROPERTY_SEARCH_GRID_COLUMNS_BASE: PropertySearchColumnConfig[] = [
       headerName: 'Recommendation',
       width: 130,
       cellClassRules: RECOMMENDATION_CELL_CLASS_RULES,
-      headerTooltip: "The appeal recommendation for this parcel -- Appeal / Consider / No, or not-available where it could not be evaluated. Eleven signals; no single one decides. A parcel that is part of a multi-parcel property carries the property's verdict. Blank means this parcel isn't in the current Owner Prospects run yet, not that the rule looked and found nothing." + OWNER_PROSPECTS_COVERAGE_NOTE,
+      cellClass: (p) => (p.value ? 'psg-rec-link' : ''),
+      headerTooltip: "Click a recommendation to open the reasoning behind it: the signals, the support, the weight against and the economics. The appeal recommendation for this parcel -- Appeal / Consider / No, or not-available where it could not be evaluated. Eleven signals; no single one decides. A parcel that is part of a multi-parcel property carries the property's verdict. Blank means this parcel isn't in the current Owner Prospects run yet, not that the rule looked and found nothing." + OWNER_PROSPECTS_COVERAGE_NOTE,
     },
   },
   {
@@ -586,6 +587,88 @@ const PROPERTY_SEARCH_GRID_COLUMNS_BASE: PropertySearchColumnConfig[] = [
       type: 'numericColumn',
       valueFormatter: formatCurrency,
       headerTooltip: "Estimated annual tax dollars at stake at the recommendation's ask (indiana_tax.OwnerPortfolioParcel.EstSavingsAtAsk). For a parcel in a multi-parcel property this is the parcel's own allocated share, so a sum over parcels never counts a property twice. Sort descending to find the biggest-dollar opportunities first." + OWNER_PROSPECTS_COVERAGE_NOTE,
+    },
+  },
+  // ── Appeal triage (indiana_tax.AppealTriage, merged by parcel in the dashboard's withTriage). A layer over the
+  // recommendation: it never changes the verdict. Dollar figures are the parcel's share of its property's.
+  {
+    key: 'TriageWorkOrder',
+    label: 'Work Order',
+    defaultVisible: false,
+    category: 'Appeal Opportunity',
+    colDef: {
+      field: 'TriageWorkOrder',
+      headerName: 'Work Order',
+      width: 120,
+      type: 'numericColumn',
+      headerTooltip: 'Where this property stands on the work list: 1 is first. Appeal before Consider, then confidence (High, Medium, Low), then savings at the ask -- the order that held the most actual reductions in the 2025 record. Blank for No, for an exempt property and for one already under appeal. Sort ascending to work the list.' + OWNER_PROSPECTS_COVERAGE_NOTE,
+    },
+  },
+  {
+    key: 'TriageStrength',
+    label: 'Strength of Support',
+    defaultVisible: false,
+    category: 'Appeal Opportunity',
+    colDef: {
+      field: 'TriageStrength',
+      headerName: 'Strength',
+      width: 105,
+      type: 'numericColumn',
+      headerTooltip: 'Graded strength of the evidence for a lower value, out of 36: each ground (comparable assessments, sales, income, board decisions, own sale, own board value and three flags) graded by how far below the assessment it points. Contrary evidence never lowers it -- see Against.' + OWNER_PROSPECTS_COVERAGE_NOTE,
+    },
+  },
+  {
+    key: 'TriageAgainst',
+    label: 'Weight Against',
+    defaultVisible: false,
+    category: 'Appeal Opportunity',
+    colDef: {
+      field: 'TriageAgainst',
+      headerName: 'Against',
+      width: 105,
+      headerTooltip: 'The evidence pointing the other way, as a level: none, light, moderate or heavy. An own sale at or above the assessment and possible new construction weigh most. It is a counterweight shown beside the strength, never subtracted from it.' + OWNER_PROSPECTS_COVERAGE_NOTE,
+    },
+  },
+  {
+    key: 'TriageLikelihood',
+    label: 'Likelihood of Reduction',
+    defaultVisible: false,
+    category: 'Appeal Opportunity',
+    colDef: {
+      field: 'TriageLikelihood',
+      headerName: 'Likelihood',
+      width: 115,
+      type: 'numericColumn',
+      valueFormatter: (p: { value: number | null }) => (p.value == null ? '' : `${Math.round(p.value * 100)}%`),
+      headerTooltip: 'The share of DECIDED 2024 and 2025 appeals with this strength and weight against that were reduced. An upper figure: open appeals are left out, and it is conditional on appealing. The parcel panel also shows the lower figure, counting open 2025 appeals as not reduced.' + OWNER_PROSPECTS_COVERAGE_NOTE,
+    },
+  },
+  {
+    key: 'TriageTaxAtIssue',
+    label: 'Tax at Issue',
+    defaultVisible: false,
+    category: 'Appeal Opportunity',
+    colDef: {
+      field: 'TriageTaxAtIssue',
+      headerName: 'Tax at Issue',
+      width: 125,
+      type: 'numericColumn',
+      valueFormatter: formatCurrency,
+      headerTooltip: "One year of tax between the assessed value and the ask: this parcel's share of its property's. Where the property's own sale removed the ask, the ask before that cap is used." + OWNER_PROSPECTS_COVERAGE_NOTE,
+    },
+  },
+  {
+    key: 'TriageExpectedSavings',
+    label: 'Expected Savings',
+    defaultVisible: false,
+    category: 'Appeal Opportunity',
+    colDef: {
+      field: 'TriageExpectedSavings',
+      headerName: 'Expected Savings',
+      width: 145,
+      type: 'numericColumn',
+      valueFormatter: formatCurrency,
+      headerTooltip: "Tax at issue x the share of an ask this deep that reductions have achieved x the likelihood (decided appeals). This parcel's share. The parcel panel shows each factor." + OWNER_PROSPECTS_COVERAGE_NOTE,
     },
   },
   {
@@ -897,6 +980,8 @@ export class PropertySearchGridComponent {
   private gridApi: GridApi<MergedParcelRow> | null = null;
 
   @Output() RowClicked = new EventEmitter<MergedParcelRow>();
+  /** A Recommendation cell with a value was clicked: the host opens the parcel's detail panel at the reasoning. */
+  @Output() ReasoningRequested = new EventEmitter<MergedParcelRow>();
   /**
    * The grid's own row count AFTER its column filters (and sort/rowData
    * changes) are applied -- fired from GridOptions.onModelUpdated below,
@@ -962,6 +1047,10 @@ export class PropertySearchGridComponent {
     // count immediately on first render rather than waiting on that event to
     // fire for this initial rowData set.
     this.emitFilteredRowCount();
+  }
+
+  public OnCellClicked(event: CellClickedEvent<MergedParcelRow>): void {
+    if (event.colDef.field === 'Recommendation' && event.data && event.value) this.ReasoningRequested.emit(event.data);
   }
 
   public OnRowClicked(event: RowClickedEvent<MergedParcelRow>): void {

@@ -227,6 +227,7 @@ Two nav items over **one engine**. V1 (`TaxBudgetProjectionResource`) is the sce
 |---------|---------------|-------|
 | Tax Budget Projection (V1) | SelectedParcelID/Address, BaseYear, BridgeYear, HasRecentSale, per-scenario probabilities | SearchParcel |
 | Tax Bill Projection (V2) | SelectedParcelID/Address, ActiveScenario, ColumnWindow + VisibleColumnLabels, BaseYear, BridgeYear, StatutoryCapClass, UpliftSource, CapIsBinding, HasBillShape, ProjectedTotalDueFinalYear | SearchParcel, SwitchScenario, ToggleColumnWindow |
+| Property Search — appeal reasoning (2026-10-02) | adds **SelectedParcelRecommendation** (verdict, tier, rule version, strength/max, against level, both likelihoods, ask, tax at issue, expected savings, NAMES of supporting grounds and contrary items — never evidence notes) | adds **ShowAppealReasoning** (parcel id → detail panel at the reasoning; view only) |
 
 > **Tax projection safety:** 🔒 both carry a documented `SAFETY BOUNDARY` comment. Exposed tools are **search / select / switch-scenario / widen-columns** only. **DELIBERATELY NOT exposed:** any **scenario-assumption edit** (growth rates, rate series, the step-to-sale-price override) — the agent could otherwise silently rewrite a projection a taxpayer relies on, and the numbers here feed real appeal and budgeting decisions. There is no save/publish path on either surface at all, so there is nothing to persist and nothing to gate. Context carries only the parcel's own published figures and the model's own settings — no credentials, no other taxpayers' data.
 

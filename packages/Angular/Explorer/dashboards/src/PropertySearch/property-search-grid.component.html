@@ -9,6 +9,7 @@
     [gridOptions]="GridOptions"
     [rowData]="Rows"
     (gridReady)="OnGridReady($event)"
+    (cellClicked)="OnCellClicked($event)"
     (rowClicked)="OnRowClicked($event)">
   </ag-grid-angular>
 }

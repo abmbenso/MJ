@@ -8,6 +8,7 @@
  * here writes to the database — search/filter tools only change what's
  * QUERIED and displayed; OpenParcelRecord opens a record for VIEWING only.
  */
+import type { TriageListFields } from './appeal-reasoning';
 import { MARION_COUNTY_NUMBER, CountySourceTier } from './property-search-county';
 // Type-only: property-search-appeal-layers.ts imports escapeSqlLiteral from THIS file, so a
 // value import back here would be a cycle -- `import type` is erased at compile time and never
@@ -16,7 +17,7 @@ import type { AppealLayerFields } from './property-search-appeal-layers';
 import { OutcomeLayerFields, isProvisionalPTABOAValue } from './property-search-outcomes';
 
 /** A single merged parcel row (CountyAssessorRecord fields + joined Parcel geometry/identity fields). */
-export interface MergedParcelRow extends AppealLayerFields, OutcomeLayerFields {
+export interface MergedParcelRow extends AppealLayerFields, OutcomeLayerFields, Partial<TriageListFields> {
   // Index signature so this satisfies <mj-map-view>'s [Records]: Record<string, unknown>[] input.
   [key: string]: unknown;
   // The Parcel's own ID -- deliberately what <mj-map-view> keys markers by,
@@ -287,6 +288,21 @@ export interface PropertySearchAgentContextInput {
   countyName: string | null;
   countySourceTier: CountySourceTier;
   hasDlgfRows: boolean;
+  /** The selected parcel's appeal recommendation, once its reasoning has loaded; null / omitted otherwise. */
+  selectedParcelRecommendation?: SelectedParcelRecommendationContext | null;
+}
+
+/**
+ * What the agent may know about the selected parcel's appeal recommendation: the verdict and the figures the panel
+ * shows, and the NAMES of the supporting grounds and contrary items. Never the evidence notes (they quote comparable
+ * sale prices, most of which are confidential under IC 6-1.1-35-9).
+ */
+export interface SelectedParcelRecommendationContext {
+  Verdict: string; ConfidenceTier: string | null; RuleVersion: string;
+  Strength: number | null; StrengthMax: number | null; AgainstLevel: string | null;
+  LikelihoodDecided: number | null; LikelihoodSoFar: number | null;
+  AskValue: number | null; TaxAtIssue: number | null; ExpectedSavings: number | null;
+  SupportingGrounds: string[]; AgainstItems: string[]; NotWorkableReason: string | null;
 }
 
 /** Builds the ~18-field context object published via NavigationService.SetAgentContext. */
@@ -313,6 +329,7 @@ export function buildPropertySearchAgentContext(input: PropertySearchAgentContex
     ViewMode: input.viewMode,
     RenderMode: input.renderMode,
     SelectedParcelAddress: input.selectedParcelAddress,
+    SelectedParcelRecommendation: input.selectedParcelRecommendation ?? null,
     IsLoading: input.isLoading,
   };
 }

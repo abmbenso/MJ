@@ -148,6 +148,11 @@
         </div>
       }
 
+      <div class="detail-section" #reasoningAnchor data-testid="detail-reasoning">
+        <div class="detail-label">Appeal Recommendation — the reasoning</div>
+        <mj-appeal-reasoning [Reasoning]="Reasoning" [IsLoading]="IsReasoningLoading" [Error]="ReasoningError"></mj-appeal-reasoning>
+      </div>
+
       <div class="detail-section">
         <div class="detail-label">Appeal History</div>
 

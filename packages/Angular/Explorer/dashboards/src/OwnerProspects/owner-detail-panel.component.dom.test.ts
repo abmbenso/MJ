@@ -129,4 +129,20 @@ describe('OwnerDetailPanelComponent (DOM)', () => {
     click(fixture, '[data-testid="flag-btn"]');
     expect(flagged).toEqual([owner]);
   });
+
+  it('shows the supporting-signal count beside each recommendation', () => {
+    const fixture = render(owner);
+    expect(queryAll(fixture, '[data-testid="pt-signals"]').map((e) => (e.textContent ?? '').trim())).toEqual(['2', '1']);
+  });
+
+  it('a recommendation is a link to its reasoning when the parcel is identified, and plain text when it is not', () => {
+    // real rows carry the parcel's ID (Owner Portfolio Parcels.ParcelID); a row without one cannot be looked up
+    const withId: OwnerRow = { ...owner, parcels: [{ ...owner.parcels![0], parcelId: '37F56AC4-F8FF-4853-87D9-591888E0960C' }, owner.parcels![1]] };
+    const fixture = render(withId);
+    expect(queryAll(fixture, 'button.pt__reclink').length).toBe(1);
+    const asked = capture(fixture.componentInstance.ReasoningRequested);
+    click(fixture, 'button.pt__reclink');
+    expect(asked).toEqual([withId.parcels![0]]);
+    expect(queryAll(fixture, '[data-testid="pt-rec"]').map((e) => (e.textContent ?? '').trim())).toEqual(['Appeal', 'Monitor']);
+  });
 });

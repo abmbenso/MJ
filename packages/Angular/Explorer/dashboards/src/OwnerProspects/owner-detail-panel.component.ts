@@ -111,6 +111,8 @@ export class OwnerDetailPanelComponent {
   @Output() ViewProspectRequested = new EventEmitter<OwnerRow>();
   /** Emitted when the user clicks "Export parcels" — the dashboard writes the workbook (this panel stays presentational). */
   @Output() ExportParcelsRequested = new EventEmitter<ParcelExportRequest>();
+  /** A parcel's recommendation was clicked: the host opens the reasoning behind it (signals, support, weight against, economics). */
+  @Output() ReasoningRequested = new EventEmitter<OwnerParcelRow>();
   /** The dashboard is writing an export (the button waits). */
   @Input() Exporting = false;
 

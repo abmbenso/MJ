@@ -178,3 +178,19 @@
 :host .detail__error {
   color: var(--mj-status-error-text);
 }
+
+/* A parcel's recommendation opens the reasoning behind it (ReasoningRequested). A native button, styled as a link. */
+.pt__reclink {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--mj-text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.pt__reclink:focus-visible {
+  outline: 2px solid var(--mj-text-link);
+  outline-offset: 2px;
+}

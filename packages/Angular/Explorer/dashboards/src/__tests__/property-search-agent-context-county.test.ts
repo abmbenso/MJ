@@ -107,3 +107,24 @@ describe('buildSubClassAssessmentRows -- reads the stored headline', () => {
     expect(rows).toEqual([{ subClass: 'Office', parcelCount: 1, totalAV: 1000, avgAV: 1000, avgDollarPerSqFt: null }]);
   });
 });
+
+describe('buildPropertySearchAgentContext -- the selected parcel\'s appeal recommendation', () => {
+  const base = {
+    filters: { ...DEFAULT_PROPERTY_SEARCH_FILTERS }, rows: [], totalMatchingCount: null, isTruncated: false, viewMode: 'list' as const, renderMode: 'point' as const,
+    visibleColumns: [], selectedParcelAddress: '307 N PENNSYLVANIA ST', isLoading: false, countyName: 'Marion', countySourceTier: 'County PRC' as const, hasDlgfRows: false,
+  };
+  it('is null when no recommendation is loaded, and omitting the input is the same', () => {
+    expect(buildPropertySearchAgentContext(base)['SelectedParcelRecommendation']).toBeNull();
+    expect(buildPropertySearchAgentContext({ ...base, selectedParcelRecommendation: null })['SelectedParcelRecommendation']).toBeNull();
+  });
+  it('carries the verdict, the strength, the weight against, both likelihoods and the economics -- and no evidence notes', () => {
+    const ctx = buildPropertySearchAgentContext({ ...base, selectedParcelRecommendation: {
+      Verdict: 'Appeal', ConfidenceTier: 'Medium', RuleVersion: 'signals-v2-2026-10-02', Strength: 10, StrengthMax: 36, AgainstLevel: 'light',
+      LikelihoodDecided: 0.7234, LikelihoodSoFar: 0.205, AskValue: 38860948.43, TaxAtIssue: 598414.08, ExpectedSavings: 334539.51, SupportingGrounds: ['Board decisions on like property', 'Comparable sales'],
+      AgainstItems: ['Comparable assessments point above'], NotWorkableReason: null } });
+    expect(ctx['SelectedParcelRecommendation']).toEqual({
+      Verdict: 'Appeal', ConfidenceTier: 'Medium', RuleVersion: 'signals-v2-2026-10-02', Strength: 10, StrengthMax: 36, AgainstLevel: 'light',
+      LikelihoodDecided: 0.7234, LikelihoodSoFar: 0.205, AskValue: 38860948.43, TaxAtIssue: 598414.08, ExpectedSavings: 334539.51, SupportingGrounds: ['Board decisions on like property', 'Comparable sales'],
+      AgainstItems: ['Comparable assessments point above'], NotWorkableReason: null });
+  });
+});

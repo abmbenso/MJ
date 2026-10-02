@@ -1,0 +1,61 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { renderComponentFixture, queryAll } from '@memberjunction/ng-test-utils';
+import { AppealReasoningComponent } from './appeal-reasoning.component';
+import { buildReasoning, AppealReasoning } from './appeal-reasoning';
+
+/**
+ * DOM coverage for <mj-appeal-reasoning> (standalone, presentational): it renders what it is given and has no data
+ * access. The view model is built from REAL rows (the fixture of appeal-reasoning.test.ts: a provisional two-parcel
+ * group, Appeal, two supporting grounds, two contrary items).
+ */
+type Row = Record<string, unknown>;
+const fx = JSON.parse(readFileSync(join(process.cwd(), 'src', '__tests__', 'fixtures', 'appeal-reasoning-provisional-pair.json'), 'utf8')) as {
+  rec: Row; signals: Row[]; members: Row[]; parcels: Row[]; triage: Row; lines: Row[];
+};
+const reasoning: AppealReasoning = buildReasoning('02EDE335-666C-453B-8CF5-9C62039F9C05', fx.rec, fx.signals, fx.members, fx.parcels, fx.triage, fx.lines);
+
+const render = (inputs: Partial<AppealReasoningComponent>) => renderComponentFixture(AppealReasoningComponent, { imports: [AppealReasoningComponent], inputs });
+const text = (fixture: { nativeElement: unknown }): string => ((fixture.nativeElement as HTMLElement).textContent ?? '').replace(/\s+/g, ' ');
+
+describe('AppealReasoningComponent (DOM)', () => {
+  it('shows the verdict, the rule that produced it and the group it covers', () => {
+    const fixture = render({ Reasoning: reasoning });
+    expect(queryAll(fixture, '[data-testid="ar-verdict"]').map((e) => (e.textContent ?? '').trim())).toEqual(['Appeal']);
+    expect(text(fixture)).toContain('Medium confidence');
+    expect(text(fixture)).toContain('rule signals-v2-2026-10-02');
+    expect(text(fixture)).toContain('2 parcels, one recommendation');
+  });
+
+  it('multiplies the economics out, factor by factor', () => {
+    const fixture = render({ Reasoning: reasoning });
+    const econ = (queryAll(fixture, '[data-testid="ar-economics"]')[0].textContent ?? '').replace(/\s+/g, ' ');
+    expect(econ).toContain('$598,414 × 77% × 72% = $334,540 expected');
+    expect(econ).toContain('$94,803 at the lower likelihood');
+  });
+
+  it('lists support and the weight against as separate sections', () => {
+    const fixture = render({ Reasoning: reasoning });
+    expect(queryAll(fixture, '[data-testid="ar-support"] .ar-line').length).toBe(2);
+    expect(queryAll(fixture, '[data-testid="ar-against"] .ar-line').length).toBe(2);
+    expect((queryAll(fixture, '[data-testid="ar-support"]')[0].textContent ?? '')).toContain('10 of 36');
+    expect((queryAll(fixture, '[data-testid="ar-against"]')[0].textContent ?? '')).toContain('light');
+  });
+
+  it('lists all eleven signals, each with its result in words', () => {
+    const fixture = render({ Reasoning: reasoning });
+    expect(queryAll(fixture, '[data-testid="ar-signals"] details').length).toBe(11);
+    expect(queryAll(fixture, '.ar-pill--yes').length).toBe(2);
+  });
+
+  it('says so plainly when there is no recommendation', () => {
+    expect(text(render({ Reasoning: null }))).toContain('No appeal recommendation for this parcel');
+  });
+
+  it('shows a load failure as a failure, never as "no recommendation"', () => {
+    const t = text(render({ Reasoning: null, Error: 'boom' }));
+    expect(t).toContain('could not be loaded: boom');
+    expect(t).not.toContain('No appeal recommendation');
+  });
+});

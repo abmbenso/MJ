@@ -30,6 +30,7 @@ import { PropertyDetailPanelComponent } from './PropertySearch/property-detail-p
 import { PropertySearchGridComponent } from './PropertySearch/property-search-grid.component';
 import { PropertySubclassAnalyticsComponent } from './PropertySearch/property-subclass-analytics.component';
 import { PropertySearchAnalyticsPanelComponent } from './PropertySearch/property-search-analytics-panel.component';
+import { AppealReasoningComponent } from './PropertySearch/appeal-reasoning.component';
 
 /**
  * PropertySearchDashboardsModule — the Indiana Property Tax Expert's
@@ -70,6 +71,7 @@ import { PropertySearchAnalyticsPanelComponent } from './PropertySearch/property
     MapViewModule,
     AgGridModule,
     ExportServiceModule,
+    AppealReasoningComponent,
   ],
   exports: [
     PropertySearchDashboardComponent,

@@ -393,6 +393,7 @@
                         (FlagRequested)="onFlagOwner($event)"
                         [Exporting]="IsExporting"
                         (ExportParcelsRequested)="onExportParcels($event)"
+                        (ReasoningRequested)="onReasoningRequested($event)"
                         (ViewProspectRequested)="onViewProspect($event)">
                       </mj-owner-detail-panel>
                     </td>
@@ -413,5 +414,11 @@
     @if (CountyRollup) {
       <p class="provenance">{{ ProvenanceLine }}</p>
     }
+
+    <mj-slide-panel [Visible]="ReasoningVisible" Mode="slide" [Title]="ReasoningTitle" (Closed)="closeReasoning()">
+      <div class="reasoning-body" data-testid="owner-reasoning">
+        <mj-appeal-reasoning [Reasoning]="ParcelReasoning" [IsLoading]="IsReasoningLoading" [Error]="ReasoningError"></mj-appeal-reasoning>
+      </div>
+    </mj-slide-panel>
   </mj-page-body>
 </mj-page-layout>

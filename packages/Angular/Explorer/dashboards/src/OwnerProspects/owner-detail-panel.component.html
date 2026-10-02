@@ -88,6 +88,9 @@
             <th class="num sortable" (click)="SortParcelsBy('sqft')" [attr.data-sort]="parcelSorted('sqft')">SqFt</th>
             <th class="num sortable" (click)="SortParcelsBy('units')" [attr.data-sort]="parcelSorted('units')">Units</th>
             <th class="num sortable" (click)="SortParcelsBy('savings')" [attr.data-sort]="parcelSorted('savings')">Save/yr</th>
+            <th class="sortable" (click)="SortParcelsBy('rec')" [attr.data-sort]="parcelSorted('rec')" title="Appeal recommendation. Marion County commercial and industrial parcels only.">Rec</th>
+            <th class="sortable" (click)="SortParcelsBy('conf')" [attr.data-sort]="parcelSorted('conf')">Conf</th>
+            <th class="num" title="Value signals that support a lower value. Two or more make an Appeal.">Signals</th>
             <th class="sortable" (click)="SortParcelsBy('appealed')" [attr.data-sort]="parcelSorted('appealed')">Appealed</th>
             <th class="sortable" (click)="SortParcelsBy('rep')" [attr.data-sort]="parcelSorted('rep')">Rep</th>
           </tr>
@@ -128,6 +131,15 @@
               <td class="num" [attr.title]="p.sqftSource">{{ p.sqft != null ? (p.sqft | number) : '—' }}</td>
               <td class="num">{{ p.units != null ? (p.units | number) : '—' }}</td>
               <td class="num" [attr.title]="p.estSavingsAtAsk == null ? NoAnalysisTooltip : null">{{ p.estSavingsAtAsk != null ? money(p.estSavingsAtAsk) : '' }}</td>
+              <td data-testid="pt-rec">
+                @if (p.rec && p.parcelId) {
+                  <button type="button" class="pt__reclink" (click)="ReasoningRequested.emit(p)" title="Open the reasoning behind this recommendation: the signals, the support, the weight against and the economics">{{ p.rec }}</button>
+                } @else {
+                  {{ p.rec ?? '' }}
+                }
+              </td>
+              <td>{{ p.conf ?? '' }}</td>
+              <td class="num" data-testid="pt-signals">{{ p.rec ? (p.supCount ?? '—') : '' }}</td>
               <td>{{ p.appealed ? '✓ ' + (p.appealLevel ?? '') + (p.lastAppealYear ? ' ' + p.lastAppealYear : '') : '' }}</td>
               <td>{{ p.existingRep ?? '—' }}</td>
             </tr>
@@ -150,6 +162,7 @@
             <th class="num sortable" (click)="SortParcelsBy('savings')" [attr.data-sort]="parcelSorted('savings')">Save/yr</th>
             <th class="sortable" (click)="SortParcelsBy('rec')" [attr.data-sort]="parcelSorted('rec')">Rec</th>
             <th class="sortable" (click)="SortParcelsBy('conf')" [attr.data-sort]="parcelSorted('conf')">Conf</th>
+            <th class="num" title="Value signals that support a lower value. Two or more make an Appeal.">Signals</th>
             <th class="sortable" (click)="SortParcelsBy('appealed')" [attr.data-sort]="parcelSorted('appealed')">Appealed</th>
             <th class="sortable" (click)="SortParcelsBy('rep')" [attr.data-sort]="parcelSorted('rep')">Rep</th>
           </tr>
@@ -188,8 +201,15 @@
               <td class="num">{{ p.units != null ? (p.units | number) : '—' }}</td>
               <td class="num">{{ p.ask != null ? (p.ask | number) : '—' }}</td>
               <td class="num">{{ money(p.estSavingsAtAsk) }}</td>
-              <td>{{ p.rec ?? '—' }}</td>
+              <td data-testid="pt-rec">
+                @if (p.rec && p.parcelId) {
+                  <button type="button" class="pt__reclink" (click)="ReasoningRequested.emit(p)" title="Open the reasoning behind this recommendation: the signals, the support, the weight against and the economics">{{ p.rec }}</button>
+                } @else {
+                  {{ p.rec ?? '—' }}
+                }
+              </td>
               <td>{{ p.conf ?? '—' }}</td>
+              <td class="num" data-testid="pt-signals">{{ p.supCount ?? '—' }}</td>
               <td>{{ p.appealed ? '✓' + (p.lastAppealYear ? ' ' + p.lastAppealYear : '') : '' }}</td>
               <td>{{ p.existingRep ?? '—' }}</td>
             </tr>

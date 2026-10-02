@@ -25,6 +25,12 @@
 .psg-grid ::ng-deep .psg-rec-no {
   color: var(--mj-text-muted);
 }
+/* The Recommendation cell opens the reasoning behind it (OnCellClicked). */
+.psg-grid ::ng-deep .psg-rec-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
 
 /* AV YoY % past the 5% burden-shift threshold (see AV_YOY_CELL_CLASS_RULES). */
 .psg-grid ::ng-deep .psg-yoy-flag {

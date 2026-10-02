@@ -379,3 +379,11 @@
   padding: 0.5rem 0;
   color: var(--mj-text-secondary);
 }
+
+/* The reasoning slide-in owns its scroll and padding. */
+.reasoning-body {
+  padding: var(--mj-space-4);
+  overflow-y: auto;
+  height: 100%;
+  box-sizing: border-box;
+}

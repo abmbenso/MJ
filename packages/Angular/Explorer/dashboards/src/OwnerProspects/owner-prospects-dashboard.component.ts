@@ -1,4 +1,5 @@
 import { Component, ChangeDetectionStrategy, ChangeDetectorRef, AfterViewInit, inject } from '@angular/core';
+import { AppealReasoning, fetchParcelReasoning } from '../PropertySearch/appeal-reasoning';
 import { BaseDashboard, BaseResourceComponent } from '@memberjunction/ng-shared';
 import { RegisterClass } from '@memberjunction/global';
 import { ResourceData, UserInfoEngine } from '@memberjunction/core-entities';
@@ -899,6 +900,47 @@ export class OwnerProspectsDashboardComponent extends BaseDashboard implements A
   }
 
   /** Detail-panel `(ViewProspectRequested)` handler — opens the linked prospect record. */
+  // ───── Reasoning behind a parcel's recommendation (slide-in) ─────
+  public ReasoningVisible = false;
+  public ReasoningTitle = 'Appeal recommendation';
+  public ParcelReasoning: AppealReasoning | null = null;
+  public IsReasoningLoading = false;
+  public ReasoningError: string | null = null;
+  private reasoningParcelId: string | null = null;
+
+  /** A parcel's recommendation was clicked in an owner's parcel table: show what produced it. Read-only. */
+  public onReasoningRequested(parcel: OwnerParcelRow): void {
+    if (!parcel.parcelId) return;
+    const parcelId = parcel.parcelId;
+    this.reasoningParcelId = parcelId;
+    this.ReasoningTitle = parcel.address ?? parcel.parcelNumber ?? parcel.gisParcelNumber ?? 'Appeal recommendation';
+    this.ParcelReasoning = null;
+    this.ReasoningError = null;
+    this.IsReasoningLoading = true;
+    this.ReasoningVisible = true;
+    this.cdr.markForCheck();
+    void this.loadReasoning(parcelId);
+  }
+
+  private async loadReasoning(parcelId: string): Promise<void> {
+    try {
+      const reasoning = await fetchParcelReasoning(RunView.FromMetadataProvider(this.ProviderToUse), parcelId);
+      if (this.reasoningParcelId !== parcelId) return; // a newer click owns the panel
+      this.ParcelReasoning = reasoning;
+    } catch (e) {
+      if (this.reasoningParcelId !== parcelId) return;
+      this.ReasoningError = e instanceof Error ? e.message : 'The recommendation failed to load';
+    }
+    this.IsReasoningLoading = false;
+    this.cdr.markForCheck();
+  }
+
+  public closeReasoning(): void {
+    this.ReasoningVisible = false;
+    this.reasoningParcelId = null;
+    this.cdr.markForCheck();
+  }
+
   public onViewProspect(row: OwnerRow): void {
     if (!row.prospectId) {
       return;

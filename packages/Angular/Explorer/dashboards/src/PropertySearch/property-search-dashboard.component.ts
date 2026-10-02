@@ -60,6 +60,8 @@ import {
 import { fetchDlgfParcelRows, buildClassCodeSubClassOptions } from './property-search-dlgf';
 import { DataSourceIndex, DATA_SOURCE_FIELDS, PARCEL_YEAR_HEADLINE_FIELDS, buildHeadlineFields, indexDataSources, indexHeadlinesByParcel } from './property-search-headline';
 import { PROPERTY_SEARCH_GRID_COLUMNS, PROPERTY_SEARCH_DEFAULT_VISIBLE_COLUMNS, PROPERTY_SEARCH_COLUMN_CATEGORIES } from './property-search-grid.component';
+import type { SelectedParcelRecommendationContext } from './property-search-agent-context';
+import { AppealReasoning, TriageListFields, applyTriage, fetchParcelReasoning, fetchTriageIndex } from './appeal-reasoning';
 import { EMPTY_APPEAL_LAYERS, fetchAppealLayers, applyAppealLayers, fetchCurrentOutcomes, fetchParcelAppealLayerDetail, ParcelAppealLayerDetail } from './property-search-appeal-layers';
 import { EMPTY_OUTCOME_LAYERS, applyOutcomeLayers } from './property-search-outcomes';
 import { applyCoStarLayers, applyDlgfBuildingFacts, fetchCoStarLayers, fetchDlgfBuildingFacts } from './property-search-costar';
@@ -188,6 +190,16 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
   /** SelectedParcel's card revisions, card notes, IBTR decisions and Tax Court candidates (spec §12). Null until loaded or when the load failed (see AppealLayersDetailError). */
   public SelectedParcelAppealLayers: ParcelAppealLayerDetail | null = null;
   public IsAppealLayersLoading = false;
+  /** SelectedParcel's appeal recommendation with its signals, support, weight against and economics. Null = none, or not loaded. */
+  public SelectedParcelReasoning: AppealReasoning | null = null;
+  public IsReasoningLoading = false;
+  public ReasoningError: string | null = null;
+  /** Bumped when the user clicks a Recommendation cell, so the detail panel scrolls to the reasoning. */
+  public ReasoningFocusNonce = 0;
+  /** The current recommendations' triage figures by parcel, loaded once (guide: "Load Once, Filter Client-Side"); a failed load is retried on the next search. */
+  private triageIndexPromise: Promise<Map<string, TriageListFields>> | null = null;
+  /** Set when the triage index could not be loaded: the triage columns are then empty, and the list says why. */
+  public TriageError: string | null = null;
   public AppealLayersDetailError: string | null = null;
   /** SelectedParcel's CoStar matches (usually 0 or 1, occasionally more -- see CoStarPropertyRow's doc comment) -- fetched alongside the trend/appeal rows on selection (same RunViews batch). */
   public SelectedParcelCoStarMatches: CoStarPropertyRow[] = [];
@@ -541,7 +553,31 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
   // ───── List ─────
 
   public onGridRowClicked(parcel: MergedParcelRow): void {
+    // A click on the Recommendation cell fires both this and onReasoningRequested: the second must not reload the first's parcel.
+    if (this.DetailPanelVisible && this.SelectedParcel?.ParcelID === parcel.ParcelID) return;
     this.selectParcel(parcel);
+  }
+
+  /** The Recommendation cell was clicked: open the parcel's detail panel at the reasoning behind the recommendation. */
+  public onReasoningRequested(parcel: MergedParcelRow): void {
+    if (!(this.DetailPanelVisible && this.SelectedParcel?.ParcelID === parcel.ParcelID)) this.selectParcel(parcel);
+    this.ReasoningFocusNonce++;
+    this.cdr.markForCheck();
+  }
+
+  /** The triage figures for the list rows: Marion commercial and industrial only; every other county gets the empty fields. */
+  private async withTriage(rows: MergedParcelRow[], countyNumber: number): Promise<MergedParcelRow[]> {
+    if (!rows.length || !ownerProspectsCoversCounty(countyNumber)) return applyTriage(rows, new Map());
+    if (!this.triageIndexPromise) this.triageIndexPromise = fetchTriageIndex(RunView.FromMetadataProvider(this.ProviderToUse));
+    try {
+      const index = await this.triageIndexPromise;
+      this.TriageError = null;
+      return applyTriage(rows, index);
+    } catch (e) {
+      this.triageIndexPromise = null;
+      this.TriageError = e instanceof Error ? e.message : 'The appeal triage figures failed to load';
+      return applyTriage(rows, new Map());
+    }
   }
 
   private selectParcel(parcel: MergedParcelRow): void {
@@ -558,6 +594,10 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
     this.IsAppealLayersLoading = true;
     this.SelectedParcelAppealLayers = null;
     this.AppealLayersDetailError = null;
+    this.SelectedParcelReasoning = null;
+    this.ReasoningError = null;
+    this.IsReasoningLoading = true;
+    void this.loadParcelReasoning(parcel.ParcelID);
     void this.loadParcelDetail(parcel.ParcelID);
     this.publishAgentContext();
     this.cdr.markForCheck();
@@ -570,6 +610,9 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
     this.SelectedParcelAppeals = [];
     this.SelectedParcelAppealLayers = null;
     this.IsAppealLayersLoading = false;
+    this.SelectedParcelReasoning = null;
+    this.IsReasoningLoading = false;
+    this.ReasoningError = null;
     this.AppealLayersDetailError = null;
     this.SelectedParcelCoStarMatches = [];
     this.publishAgentContext();
@@ -587,6 +630,21 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
    * @param assessmentYear the year THIS search is for -- never re-read from this.filters here,
    * which may already belong to a newer county by the time this runs (I-4).
    */
+  /** The selected parcel's recommendation reasoning; its own load, so a slow trend query never holds it back. */
+  private async loadParcelReasoning(parcelID: string): Promise<void> {
+    try {
+      const reasoning = await fetchParcelReasoning(RunView.FromMetadataProvider(this.ProviderToUse), parcelID);
+      if (this.SelectedParcel?.ParcelID !== parcelID) return; // a newer selection owns the loading flag
+      this.SelectedParcelReasoning = reasoning;
+    } catch (e) {
+      if (this.SelectedParcel?.ParcelID !== parcelID) return;
+      this.ReasoningError = e instanceof Error ? e.message : 'The recommendation failed to load';
+    }
+    this.IsReasoningLoading = false;
+    this.publishAgentContext();
+    this.cdr.markForCheck();
+  }
+
   private async withAppealLayers(rows: MergedParcelRow[], includeCard: boolean, assessmentYear: number): Promise<{ rows: MergedParcelRow[]; error: string | null }> {
     const rv = RunView.FromMetadataProvider(this.ProviderToUse);
     const parcelIds = rows.map((r) => r.ParcelID);
@@ -758,6 +816,12 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
       { name: 'ConfidenceTier', displayName: 'Confidence' },
       { name: 'SupportingApproachCount', displayName: 'Supporting Approaches', dataType: 'number' },
       { name: 'EstSavingsAtAsk', displayName: 'Est. Savings (Ask)', dataType: 'currency' },
+      { name: 'TriageWorkOrder', displayName: 'Work Order', dataType: 'number' },
+      { name: 'TriageStrength', displayName: 'Strength of Support (of 36)', dataType: 'number' },
+      { name: 'TriageAgainst', displayName: 'Weight Against' },
+      { name: 'TriageLikelihood', displayName: 'Likelihood of Reduction (decided appeals)', dataType: 'number' },
+      { name: 'TriageTaxAtIssue', displayName: 'Tax at Issue', dataType: 'currency' },
+      { name: 'TriageExpectedSavings', displayName: 'Expected Savings', dataType: 'currency' },
       { name: 'AVYoYPct', displayName: 'AV YoY %', dataType: 'number' },
       { name: 'CardAppealForm', displayName: 'Card Appeal Form', dataType: 'number' },
       { name: 'CardOriginalAV', displayName: 'Card Original AV', dataType: 'currency' },
@@ -1490,10 +1554,11 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
     }
 
     const { rows: layeredRows, error: appealLayerError } = await this.withAppealLayers(merged, true, scope.assessmentYear);
+    const triagedRows = await this.withTriage(layeredRows, scope.countyNumber);
     // A newer search may have already claimed the current generation while the above awaited
     // -- this stale search's results must not overwrite it (spec §12 fix).
     if (generation !== this.searchGeneration) return;
-    this.MergedResults = layeredRows;
+    this.MergedResults = triagedRows;
     this.IsTruncated = carResult.Results.length >= this.RESULT_CAP;
     this.AppealLayerError = appealLayerError;
   }
@@ -1516,9 +1581,10 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
       dataSources: this.dataSources,
     });
     const { rows: layeredRows, error: appealLayerError } = await this.withAppealLayers(rows, false, scope.assessmentYear);
+    const triagedRows = await this.withTriage(layeredRows, scope.countyNumber);
     // Same stale-search guard as the card path above (spec §12 fix).
     if (generation !== this.searchGeneration) return;
-    this.MergedResults = layeredRows;
+    this.MergedResults = triagedRows;
     this.IsTruncated = isTruncated;
     this.AppealLayerError = appealLayerError;
   }
@@ -1552,6 +1618,18 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
 
   // ───── Agent context + client tools (required per dashboards/CLAUDE.md) ─────
 
+  /** The selected parcel's recommendation as the agent may see it: figures and ground NAMES only, never evidence notes. */
+  private reasoningForAgent(): SelectedParcelRecommendationContext | null {
+    const r = this.SelectedParcelReasoning;
+    if (!r) return null;
+    return {
+      Verdict: r.verdict, ConfidenceTier: r.confidenceTier, RuleVersion: r.ruleVersion, Strength: r.strength, StrengthMax: r.strengthMax, AgainstLevel: r.againstLevel,
+      LikelihoodDecided: r.economics?.likelihoodDecided ?? null, LikelihoodSoFar: r.economics?.likelihoodSoFar ?? null, AskValue: r.askValue,
+      TaxAtIssue: r.economics?.taxAtIssue ?? null, ExpectedSavings: r.economics?.expectedSavingsBase ?? null,
+      SupportingGrounds: r.support.map((l) => l.label), AgainstItems: r.against.map((l) => l.label), NotWorkableReason: r.economics?.notWorkableReason ?? null,
+    };
+  }
+
   private publishAgentContext(): void {
     this.navigationService.SetAgentContext(
       this,
@@ -1564,6 +1642,7 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
         renderMode: this.ActiveRenderMode,
         visibleColumns: Array.from(this.VisibleColumnKeys),
         selectedParcelAddress: this.SelectedParcel?.Address ?? null,
+        selectedParcelRecommendation: this.reasoningForAgent(),
         isLoading: this.IsLoading,
         countyName: this.SelectedCounty?.Name ?? null,
         countySourceTier: countySourceTier(this.filters.countyNumber),
@@ -1719,6 +1798,19 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
             return { Success: false, ErrorMessage: `No parcel with ID '${id}' in the current result set.` };
           }
           this.openParcelRecord(match);
+          return { Success: true };
+        },
+      },
+      {
+        Name: 'ShowAppealReasoning',
+        Description: "Open a parcel's detail panel at the reasoning behind its appeal recommendation (the signals, the graded support, the weight against, likelihood and economics), by its Parcel ID or County Assessor Record ID. View only: it changes no recommendation.",
+        ParameterSchema: { type: 'object', properties: { parcelRecordId: { type: 'string' } }, required: ['parcelRecordId'] },
+        Handler: async (params) => {
+          const id = String(params['parcelRecordId'] ?? '');
+          const match = this.MergedResults.find((r) => r.CountyAssessorRecordID === id || r.ParcelID === id);
+          if (!match) return { Success: false, ErrorMessage: `No parcel with ID '${id}' in the current result set.` };
+          if (!match['Recommendation']) return { Success: false, ErrorMessage: 'That parcel has no appeal recommendation (recommendations cover Marion County commercial and industrial parcels).' };
+          this.onReasoningRequested(match);
           return { Success: true };
         },
       },

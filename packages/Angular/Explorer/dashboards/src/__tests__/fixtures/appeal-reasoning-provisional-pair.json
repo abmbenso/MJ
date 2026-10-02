@@ -1,0 +1,266 @@
+{
+ "rec": {
+  "ID": "45F9B29F-73A2-482D-B157-B7968B16B498",
+  "SubjectKind": "Parcel",
+  "ParcelID": "37F56AC4-F8FF-4853-87D9-591888E0960C",
+  "PropertyID": null,
+  "AssessmentYear": 2026,
+  "MethodologyVersion": "signals-v2-2026-10-02",
+  "IsCurrent": true,
+  "CurrentAV": 60788107,
+  "PriorAVAsDetermined": 60107900,
+  "UnitOfComparison": "$/unit",
+  "Denominator": 334,
+  "DenominatorSource": "CoStar",
+  "DenominatorIsFallback": false,
+  "ValueSignalCount": 2,
+  "IncreaseFlag": false,
+  "FloorSupport": false,
+  "PeerOutOfLine": false,
+  "OwnSaleContrary": false,
+  "Verdict": "Appeal",
+  "NotAvailableReason": null,
+  "ConfidenceTier": "Medium",
+  "FloorValue": 30394053.5,
+  "AskValue": 38860948.43,
+  "AskPolicy": "SecondLowest",
+  "AskBasis": "lowest-supported",
+  "EstSavingsAtAsk": 598414.08,
+  "EstSavingsAtFloor": 829484.11,
+  "EffectiveTaxRate": 0.027291,
+  "GroupingStatus": "Provisional",
+  "GroupingVersion": null,
+  "AlreadyAppealed": false,
+  "ExistingRep": "FAEGRE DRINKER BIDDLE & REATH LLP",
+  "Exempt": false,
+  "BelowSavingsFloor": false,
+  "RunStamp": "2026-10-02T16:35:28.927Z",
+  "GeneratedAt": "2026-10-02T16:35:28.927Z",
+  "__mj_CreatedAt": "2026-10-02T16:35:49.083Z",
+  "__mj_UpdatedAt": "2026-10-02T16:35:49.083Z",
+  "Parcel": "491101240219000101",
+  "Property": null
+ },
+ "signals": [
+  {
+   "SignalCode": "S1",
+   "Supports": "No",
+   "NAReason": null,
+   "IndicatedValue": 72755046.28,
+   "IndicatedPerUnit": 217829.48,
+   "UnitOfComparison": "$/unit",
+   "EvidenceCount": 10,
+   "EvidenceNote": "10 neighborhood comps, split: land $2,349,213/acre vs median $2,333,675/acre (1.007x); improvement $164,135.05/unit vs median $200,082.37/unit (0.82x). Indicated $72,755,046 against AV $60,788,107."
+  },
+  {
+   "SignalCode": "S10",
+   "Supports": "NA",
+   "NAReason": "outside-window",
+   "IndicatedValue": 121500000,
+   "IndicatedPerUnit": 363772.46,
+   "UnitOfComparison": "$/unit",
+   "EvidenceCount": null,
+   "EvidenceNote": "Sold 2022-03-25 for $121,500,000 on a 2-parcel conveyance, arm's-length status not recorded; 46 months from Jan 1 2026, outside the 24-month window."
+  },
+  {
+   "SignalCode": "S11",
+   "Supports": "No",
+   "NAReason": null,
+   "IndicatedValue": 59456907,
+   "IndicatedPerUnit": 178014.69,
+   "UnitOfComparison": "$/unit",
+   "EvidenceCount": 1,
+   "EvidenceNote": "The board determined $59,456,907 for AY2024, decided 2026-04-24 (1 of 2 member parcels determined; the others carried at their current value); that is 97.81% of AV $60,788,107, untrended: between the screen and AV."
+  },
+  {
+   "SignalCode": "S2",
+   "Supports": "NA",
+   "NAReason": "comps-below-minimum",
+   "IndicatedValue": null,
+   "IndicatedPerUnit": null,
+   "UnitOfComparison": "$/unit",
+   "EvidenceCount": 0,
+   "EvidenceNote": "0 county assessment comps; 3 are needed."
+  },
+  {
+   "SignalCode": "S3",
+   "Supports": "Yes",
+   "NAReason": null,
+   "IndicatedValue": 38860948.43,
+   "IndicatedPerUnit": 116350.15,
+   "UnitOfComparison": "$/unit",
+   "EvidenceCount": 10,
+   "EvidenceNote": "Median unadjusted price of 10 selected sales $116,350.15/unit x 334 = $38,860,948, 63.93% of AV $60,788,107 (support at or under 95%)."
+  },
+  {
+   "SignalCode": "S4",
+   "Supports": "NA",
+   "NAReason": "comps-below-minimum",
+   "IndicatedValue": null,
+   "IndicatedPerUnit": null,
+   "UnitOfComparison": "$/unit",
+   "EvidenceCount": 0,
+   "EvidenceNote": "0 adjusted sales comps; 3 are needed."
+  },
+  {
+   "SignalCode": "S5",
+   "Supports": "NA",
+   "NAReason": "no-pro-forma",
+   "IndicatedValue": null,
+   "IndicatedPerUnit": null,
+   "UnitOfComparison": "$/unit",
+   "EvidenceCount": null,
+   "EvidenceNote": "No income pro forma for this subject (0 indications)."
+  },
+  {
+   "SignalCode": "S6",
+   "Supports": "No",
+   "NAReason": null,
+   "IndicatedValue": 60107900,
+   "IndicatedPerUnit": 179963.77,
+   "UnitOfComparison": "$/unit",
+   "EvidenceCount": null,
+   "EvidenceNote": "AV $60,788,107 over the 2025 as-determined $60,107,900 is 1.011x; IC 6-1.1-15-20 shifts the burden above 1.05x."
+  },
+  {
+   "SignalCode": "S7",
+   "Supports": "Yes",
+   "NAReason": null,
+   "IndicatedValue": 19097252.88,
+   "IndicatedPerUnit": 57177.4,
+   "UnitOfComparison": "$/unit",
+   "EvidenceCount": 83,
+   "EvidenceNote": "What boards have accepted: 83 reductions, class COM - APT 40 OR MORE UNITS, AY 2023, 2024, 2025; median determined $57,177.40/unit x 334 = $19,097,253, 31.42% of AV $60,788,107."
+  },
+  {
+   "SignalCode": "S8",
+   "Supports": "No",
+   "NAReason": null,
+   "IndicatedValue": null,
+   "IndicatedPerUnit": null,
+   "UnitOfComparison": null,
+   "EvidenceCount": 134,
+   "EvidenceNote": "Subject changed 1.13% vs the median 6.89% of 134 neighborhood Multifamily peers: -5.76 points (flag at 5)."
+  },
+  {
+   "SignalCode": "S9",
+   "Supports": "NA",
+   "NAReason": "no-threshold",
+   "IndicatedValue": null,
+   "IndicatedPerUnit": null,
+   "UnitOfComparison": "$/unit",
+   "EvidenceCount": null,
+   "EvidenceNote": "No class threshold is set for COM - APT 40 OR MORE UNITS (0 rules)."
+  }
+ ],
+ "members": [
+  {
+   "ParcelID": "37F56AC4-F8FF-4853-87D9-591888E0960C",
+   "MemberCurrentAV": 54967807,
+   "AllocationShare": 0.904253,
+   "AllocatedFloor": 27483914.06,
+   "AllocatedAsk": 35140129.2,
+   "AllocatedSavingsAtAsk": 541117.73,
+   "AllocatedSavingsAtFloor": 750063.49
+  },
+  {
+   "ParcelID": "02EDE335-666C-453B-8CF5-9C62039F9C05",
+   "MemberCurrentAV": 5820300,
+   "AllocationShare": 0.095747,
+   "AllocatedFloor": 2910139.44,
+   "AllocatedAsk": 3720819.23,
+   "AllocatedSavingsAtAsk": 57296.35,
+   "AllocatedSavingsAtFloor": 79420.62
+  }
+ ],
+ "parcels": [
+  {
+   "ID": "37F56AC4-F8FF-4853-87D9-591888E0960C",
+   "GISParcelNumber": "1051680",
+   "ParcelNumber": "491101240219000101",
+   "Address": "307 N PENNSYLVANIA ST, INDIANAPOLIS, 46204-0000"
+  },
+  {
+   "ID": "02EDE335-666C-453B-8CF5-9C62039F9C05",
+   "GISParcelNumber": "1105271",
+   "ParcelNumber": "491101219024000101",
+   "Address": "152 E NEW YORK ST, INDIANAPOLIS, 46204-0000"
+  }
+ ],
+ "triage": {
+  "ID": "44F8F016-7AF5-420E-AD5A-45B1D09F6785",
+  "AppealRecommendationID": "45F9B29F-73A2-482D-B157-B7968B16B498",
+  "TriageVersion": "triage-v1-2026-10-02e",
+  "CalibrationFittedAt": "2026-10-02T16:41:49.469Z",
+  "StrengthScore": 10,
+  "StrengthMax": 36,
+  "TestedStrength": 10,
+  "AgainstScore": 2,
+  "AgainstLevel": "light",
+  "BoardSimilarCount": 18,
+  "LikelihoodSoFar": 0.205,
+  "LikelihoodDecided": 0.7234,
+  "IssueValue": 38860948.43,
+  "IssueBasis": "ask",
+  "TaxAtIssue": 598414.08,
+  "AchievedShare": 0.7728,
+  "ExpectedSavingsLow": 94803.15,
+  "ExpectedSavingsBase": 334539.51,
+  "TriageRank": 46,
+  "GeneratedAt": "2026-10-02T16:42:03.927Z",
+  "WorkableRank": 44,
+  "NotWorkableReason": null,
+  "__mj_CreatedAt": "2026-10-02T17:57:03.650Z",
+  "__mj_UpdatedAt": "2026-10-02T17:57:03.806Z"
+ },
+ "lines": [
+  {
+   "Side": "Against",
+   "Code": "ASSESS-ABOVE",
+   "Grade": 1,
+   "Tested": true,
+   "SourceSignal": "S1",
+   "IndicatedValue": 72755046.28,
+   "RatioToAV": 1.1969,
+   "ThinSimilarity": false,
+   "BelowBand": false,
+   "Note": "Comparable assessments point above the assessed value (119.7% of the assessed value) — weight 1."
+  },
+  {
+   "Side": "Against",
+   "Code": "BOARD-SUSTAINED",
+   "Grade": 1,
+   "Tested": true,
+   "SourceSignal": "S11",
+   "IndicatedValue": 59456907,
+   "RatioToAV": 0.9781,
+   "ThinSimilarity": false,
+   "BelowBand": false,
+   "Note": "The board last determined a value at or above 95% of the assessed value (97.8% of the assessed value) — weight 1."
+  },
+  {
+   "Side": "Support",
+   "Code": "BOARD",
+   "Grade": 5,
+   "Tested": true,
+   "SourceSignal": "S7",
+   "IndicatedValue": 19097252.88,
+   "RatioToAV": 0.3142,
+   "ThinSimilarity": false,
+   "BelowBand": false,
+   "Note": "Board decisions on like property: S7 indicates 31.4% of the assessed value — grade 5."
+  },
+  {
+   "Side": "Support",
+   "Code": "SALES",
+   "Grade": 5,
+   "Tested": true,
+   "SourceSignal": "S3",
+   "IndicatedValue": 38860948.43,
+   "RatioToAV": 0.6393,
+   "ThinSimilarity": false,
+   "BelowBand": false,
+   "Note": "Comparable sales: S3 indicates 63.9% of the assessed value — grade 5."
+  }
+ ]
+}
