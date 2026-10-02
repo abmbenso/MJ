@@ -60,7 +60,8 @@ export class indianataxParcelFormComponent extends BaseFormComponent {
             { sectionKey: 'parcelIndexes', sectionName: 'Parcel Indexes', isExpanded: false },
             { sectionKey: 'appealRecommendations', sectionName: 'Appeal Recommendations', isExpanded: false },
             { sectionKey: 'appealRecommendationParcels', sectionName: 'Appeal Recommendation Parcels', isExpanded: false },
-            { sectionKey: 'saleConveyanceMembers', sectionName: 'Sale Conveyance Members', isExpanded: false }
+            { sectionKey: 'saleConveyanceMembers', sectionName: 'Sale Conveyance Members', isExpanded: false },
+            { sectionKey: 'appealRecommendationEvidences', sectionName: 'Appeal Recommendation Evidences', isExpanded: false }
         ]);
     }
 }

@@ -469,6 +469,31 @@
         }
     </mj-collapsible-panel>
 
+    <!-- Appeal Recommendation Evidences Section -->
+    <mj-collapsible-panel
+        SectionKey="appealRecommendationEvidences"
+        SectionName="Appeal Recommendation Evidences"
+        Icon="fa fa-file-alt"
+        Variant="related-entity"
+        [Form]="this"
+        [FormContext]="formContext"
+        [BadgeCount]="GetSectionRowCount('appealRecommendationEvidences')"
+        [DefaultExpanded]="false">
+        @if (record.IsSaved) {
+        <div>
+            <mj-explorer-entity-data-grid
+                [Params]="BuildRelationshipViewParamsByEntityName('Appeal Recommendation Evidences','AppealRecommendationID')"
+                [NewRecordValues]="NewRecordValues('Appeal Recommendation Evidences')"
+                [AllowLoad]="IsSectionExpanded('appealRecommendationEvidences')"
+                [ShowToolbar]="false"
+                (Navigate)="OnFormNavigate($event)"
+                (AfterDataLoad)="SetSectionRowCount('appealRecommendationEvidences', $event.totalRowCount)"
+                >
+            </mj-explorer-entity-data-grid>
+        </div>
+        }
+    </mj-collapsible-panel>
+
     <mj-form-panel-slot Entity="{{record.EntityInfo.Name}}" Slot="after-related" [Record]="record" [FormComponent]="this" [FormContext]="formContext"></mj-form-panel-slot>
 </mj-record-form-container>
         

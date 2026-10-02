@@ -762,6 +762,142 @@ export const indianataxAppealOutcomeSchema = z.object({
 export type indianataxAppealOutcomeEntityType = z.infer<typeof indianataxAppealOutcomeSchema>;
 
 /**
+ * zod schema definition for the entity Appeal Recommendation Evidences
+ */
+export const indianataxAppealRecommendationEvidenceSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: uniqueidentifier
+        * * Default Value: newsequentialid()
+        * * Description: Primary key.`),
+    AppealRecommendationID: z.string().describe(`
+        * * Field Name: AppealRecommendationID
+        * * Display Name: Appeal Recommendation
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Appeal Recommendations (vwAppealRecommendations.ID)
+        * * Description: The recommendation whose signal read this item. Deleted with it.`),
+    SignalCode: z.union([z.literal('S1'), z.literal('S10'), z.literal('S11'), z.literal('S2'), z.literal('S3'), z.literal('S4'), z.literal('S7')]).describe(`
+        * * Field Name: SignalCode
+        * * Display Name: Signal Code
+        * * SQL Data Type: nvarchar(4)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * S1
+    *   * S10
+    *   * S11
+    *   * S2
+    *   * S3
+    *   * S4
+    *   * S7
+        * * Description: The signal that read the item: S1, S2, S3, S4, S7, S10 or S11.`),
+    SortOrder: z.number().describe(`
+        * * Field Name: SortOrder
+        * * Display Name: Sort Order
+        * * SQL Data Type: int
+        * * Description: The item's place in its signal's list, from 1: the comparable set's own order for S1 and S2, the sales grid's order for S3 and S4, closest first for S7.`),
+    Kind: z.union([z.literal('assessment-comp'), z.literal('board-decision'), z.literal('own-determination'), z.literal('own-sale'), z.literal('sale-comp')]).describe(`
+        * * Field Name: Kind
+        * * Display Name: Evidence Kind
+        * * SQL Data Type: nvarchar(24)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * assessment-comp
+    *   * board-decision
+    *   * own-determination
+    *   * own-sale
+    *   * sale-comp
+        * * Description: assessment-comp (a comparable parcel's assessment), sale-comp (a comparable sale), board-decision (a county board reduction on like property), own-sale, own-determination.`),
+    ParcelID: z.string().nullable().describe(`
+        * * Field Name: ParcelID
+        * * Display Name: Parcel
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+        * * Description: The comparable or decided parcel, where the item is a parcel in the database. NULL for a sale matched to no parcel.`),
+    Label: z.string().nullable().describe(`
+        * * Field Name: Label
+        * * Display Name: Label
+        * * SQL Data Type: nvarchar(200)
+        * * Description: The item's address or parcel number as it stood at the build.`),
+    EventDate: z.date().nullable().describe(`
+        * * Field Name: EventDate
+        * * Display Name: Event Date
+        * * SQL Data Type: date
+        * * Description: The sale date (sale-comp, own-sale) or the date the board decided (board-decision, own-determination), where known.`),
+    EventYear: z.number().nullable().describe(`
+        * * Field Name: EventYear
+        * * Display Name: Event Year
+        * * SQL Data Type: int
+        * * Description: The assessment year of a board decision or determination.`),
+    Amount: z.number().nullable().describe(`
+        * * Field Name: Amount
+        * * Display Name: Amount
+        * * SQL Data Type: decimal(18, 2)
+        * * Description: The dollar figure: the comparable's assessed value (assessment-comp), the sale price (sale-comp, own-sale), or the value the board determined (board-decision, own-determination).`),
+    Denominator: z.number().nullable().describe(`
+        * * Field Name: Denominator
+        * * Display Name: Denominator
+        * * SQL Data Type: decimal(14, 2)
+        * * Description: The item's size in UnitOfComparison (square feet, units, keys or acres).`),
+    PerUnit: z.number().nullable().describe(`
+        * * Field Name: PerUnit
+        * * Display Name: Per Unit
+        * * SQL Data Type: decimal(14, 2)
+        * * Description: The item's value per unit as the signal read it: assessed value per unit, unadjusted sale price per unit, or determined value per unit.`),
+    AdjustedPerUnit: z.number().nullable().describe(`
+        * * Field Name: AdjustedPerUnit
+        * * Display Name: Adjusted Per Unit
+        * * SQL Data Type: decimal(14, 2)
+        * * Description: S4 only: the sale's per-unit price after the grid's size, age, grade and time adjustments.`),
+    UnitOfComparison: z.string().nullable().describe(`
+        * * Field Name: UnitOfComparison
+        * * Display Name: Unit of Comparison
+        * * SQL Data Type: nvarchar(10)
+        * * Description: The unit PerUnit is in: $/SF, $/unit, $/key or $/acre.`),
+    IsSimilar: z.boolean().nullable().describe(`
+        * * Field Name: IsSimilar
+        * * Display Name: Is Similar
+        * * SQL Data Type: bit
+        * * Description: S7 only: 1 when the decided property is within half to twice the subject's size and 15 years of its effective year (the triage similarity test); 0 otherwise. NULL for every other signal.`),
+    SourceDocumentID: z.string().nullable().describe(`
+        * * Field Name: SourceDocumentID
+        * * Display Name: Source Document
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Source Documents (vwSourceDocuments.ID)
+        * * Description: The document the item was read from (a sale's disclosure, a board agenda or determination), where one is on file.`),
+    RefID: z.string().nullable().describe(`
+        * * Field Name: RefID
+        * * Display Name: Reference ID
+        * * SQL Data Type: uniqueidentifier
+        * * Description: The row the item was read from: ComparableAssessmentMember.ID (S1, S2), ValuationComp.ID (S3, S4), AppealOutcome.ID (S7, S11) or SaleConveyance.ID (S10). Not a foreign key: those rows are rebuilt.`),
+    Note: z.string().nullable().describe(`
+        * * Field Name: Note
+        * * Display Name: Note
+        * * SQL Data Type: nvarchar(200)
+        * * Description: A short remark where one is needed: the member parcel a sale grid belongs to, or why a decision is not similar.`),
+    __mj_CreatedAt: z.date().describe(`
+        * * Field Name: __mj_CreatedAt
+        * * Display Name: Created At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    __mj_UpdatedAt: z.date().describe(`
+        * * Field Name: __mj_UpdatedAt
+        * * Display Name: Updated At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    Parcel: z.string().nullable().describe(`
+        * * Field Name: Parcel
+        * * Display Name: Parcel Number
+        * * SQL Data Type: nvarchar(30)`),
+    SourceDocument: z.string().nullable().describe(`
+        * * Field Name: SourceDocument
+        * * Display Name: Source Document Reference
+        * * SQL Data Type: nvarchar(500)`),
+});
+
+export type indianataxAppealRecommendationEvidenceEntityType = z.infer<typeof indianataxAppealRecommendationEvidenceSchema>;
+
+/**
  * zod schema definition for the entity Appeal Recommendation Parcels
  */
 export const indianataxAppealRecommendationParcelSchema = z.object({
@@ -14701,6 +14837,330 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
     */
     get IBTRAppeal(): string | null {
         return this.Get('IBTRAppeal');
+    }
+}
+
+
+/**
+ * Appeal Recommendation Evidences - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: AppealRecommendationEvidence
+ * * Base View: vwAppealRecommendationEvidences
+ * * @description The evidence behind each signal of an appeal recommendation, as the rule counted it: comparable assessments (S1, S2), selected sales (S3, S4), the board decisions closest to the subject (S7, 15 at most), the subject's own sale (S10) and its own board determination (S11). Written by Indiana_Tax_Expert/scripts/build-appeal-recommendations.js with the recommendation; deleted with it. Practitioner only: sale prices here are mostly confidential under IC 6-1.1-35-9.
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Appeal Recommendation Evidences')
+export class indianataxAppealRecommendationEvidenceEntity extends BaseEntity<indianataxAppealRecommendationEvidenceEntityType> {
+    /**
+    * Loads the Appeal Recommendation Evidences record from the database
+    * @param ID: string - primary key value to load the Appeal Recommendation Evidences record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxAppealRecommendationEvidenceEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: uniqueidentifier
+    * * Default Value: newsequentialid()
+    * * Description: Primary key.
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: AppealRecommendationID
+    * * Display Name: Appeal Recommendation
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Appeal Recommendations (vwAppealRecommendations.ID)
+    * * Description: The recommendation whose signal read this item. Deleted with it.
+    */
+    get AppealRecommendationID(): string {
+        return this.Get('AppealRecommendationID');
+    }
+    set AppealRecommendationID(value: string) {
+        this.Set('AppealRecommendationID', value);
+    }
+
+    /**
+    * * Field Name: SignalCode
+    * * Display Name: Signal Code
+    * * SQL Data Type: nvarchar(4)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * S1
+    *   * S10
+    *   * S11
+    *   * S2
+    *   * S3
+    *   * S4
+    *   * S7
+    * * Description: The signal that read the item: S1, S2, S3, S4, S7, S10 or S11.
+    */
+    get SignalCode(): 'S1' | 'S10' | 'S11' | 'S2' | 'S3' | 'S4' | 'S7' {
+        return this.Get('SignalCode');
+    }
+    set SignalCode(value: 'S1' | 'S10' | 'S11' | 'S2' | 'S3' | 'S4' | 'S7') {
+        this.Set('SignalCode', value);
+    }
+
+    /**
+    * * Field Name: SortOrder
+    * * Display Name: Sort Order
+    * * SQL Data Type: int
+    * * Description: The item's place in its signal's list, from 1: the comparable set's own order for S1 and S2, the sales grid's order for S3 and S4, closest first for S7.
+    */
+    get SortOrder(): number {
+        return this.Get('SortOrder');
+    }
+    set SortOrder(value: number) {
+        this.Set('SortOrder', value);
+    }
+
+    /**
+    * * Field Name: Kind
+    * * Display Name: Evidence Kind
+    * * SQL Data Type: nvarchar(24)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * assessment-comp
+    *   * board-decision
+    *   * own-determination
+    *   * own-sale
+    *   * sale-comp
+    * * Description: assessment-comp (a comparable parcel's assessment), sale-comp (a comparable sale), board-decision (a county board reduction on like property), own-sale, own-determination.
+    */
+    get Kind(): 'assessment-comp' | 'board-decision' | 'own-determination' | 'own-sale' | 'sale-comp' {
+        return this.Get('Kind');
+    }
+    set Kind(value: 'assessment-comp' | 'board-decision' | 'own-determination' | 'own-sale' | 'sale-comp') {
+        this.Set('Kind', value);
+    }
+
+    /**
+    * * Field Name: ParcelID
+    * * Display Name: Parcel
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+    * * Description: The comparable or decided parcel, where the item is a parcel in the database. NULL for a sale matched to no parcel.
+    */
+    get ParcelID(): string | null {
+        return this.Get('ParcelID');
+    }
+    set ParcelID(value: string | null) {
+        this.Set('ParcelID', value);
+    }
+
+    /**
+    * * Field Name: Label
+    * * Display Name: Label
+    * * SQL Data Type: nvarchar(200)
+    * * Description: The item's address or parcel number as it stood at the build.
+    */
+    get Label(): string | null {
+        return this.Get('Label');
+    }
+    set Label(value: string | null) {
+        this.Set('Label', value);
+    }
+
+    /**
+    * * Field Name: EventDate
+    * * Display Name: Event Date
+    * * SQL Data Type: date
+    * * Description: The sale date (sale-comp, own-sale) or the date the board decided (board-decision, own-determination), where known.
+    */
+    get EventDate(): Date | null {
+        return this.Get('EventDate');
+    }
+    set EventDate(value: Date | null) {
+        this.Set('EventDate', value);
+    }
+
+    /**
+    * * Field Name: EventYear
+    * * Display Name: Event Year
+    * * SQL Data Type: int
+    * * Description: The assessment year of a board decision or determination.
+    */
+    get EventYear(): number | null {
+        return this.Get('EventYear');
+    }
+    set EventYear(value: number | null) {
+        this.Set('EventYear', value);
+    }
+
+    /**
+    * * Field Name: Amount
+    * * Display Name: Amount
+    * * SQL Data Type: decimal(18, 2)
+    * * Description: The dollar figure: the comparable's assessed value (assessment-comp), the sale price (sale-comp, own-sale), or the value the board determined (board-decision, own-determination).
+    */
+    get Amount(): number | null {
+        return this.Get('Amount');
+    }
+    set Amount(value: number | null) {
+        this.Set('Amount', value);
+    }
+
+    /**
+    * * Field Name: Denominator
+    * * Display Name: Denominator
+    * * SQL Data Type: decimal(14, 2)
+    * * Description: The item's size in UnitOfComparison (square feet, units, keys or acres).
+    */
+    get Denominator(): number | null {
+        return this.Get('Denominator');
+    }
+    set Denominator(value: number | null) {
+        this.Set('Denominator', value);
+    }
+
+    /**
+    * * Field Name: PerUnit
+    * * Display Name: Per Unit
+    * * SQL Data Type: decimal(14, 2)
+    * * Description: The item's value per unit as the signal read it: assessed value per unit, unadjusted sale price per unit, or determined value per unit.
+    */
+    get PerUnit(): number | null {
+        return this.Get('PerUnit');
+    }
+    set PerUnit(value: number | null) {
+        this.Set('PerUnit', value);
+    }
+
+    /**
+    * * Field Name: AdjustedPerUnit
+    * * Display Name: Adjusted Per Unit
+    * * SQL Data Type: decimal(14, 2)
+    * * Description: S4 only: the sale's per-unit price after the grid's size, age, grade and time adjustments.
+    */
+    get AdjustedPerUnit(): number | null {
+        return this.Get('AdjustedPerUnit');
+    }
+    set AdjustedPerUnit(value: number | null) {
+        this.Set('AdjustedPerUnit', value);
+    }
+
+    /**
+    * * Field Name: UnitOfComparison
+    * * Display Name: Unit of Comparison
+    * * SQL Data Type: nvarchar(10)
+    * * Description: The unit PerUnit is in: $/SF, $/unit, $/key or $/acre.
+    */
+    get UnitOfComparison(): string | null {
+        return this.Get('UnitOfComparison');
+    }
+    set UnitOfComparison(value: string | null) {
+        this.Set('UnitOfComparison', value);
+    }
+
+    /**
+    * * Field Name: IsSimilar
+    * * Display Name: Is Similar
+    * * SQL Data Type: bit
+    * * Description: S7 only: 1 when the decided property is within half to twice the subject's size and 15 years of its effective year (the triage similarity test); 0 otherwise. NULL for every other signal.
+    */
+    get IsSimilar(): boolean | null {
+        return this.Get('IsSimilar');
+    }
+    set IsSimilar(value: boolean | null) {
+        this.Set('IsSimilar', value);
+    }
+
+    /**
+    * * Field Name: SourceDocumentID
+    * * Display Name: Source Document
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Source Documents (vwSourceDocuments.ID)
+    * * Description: The document the item was read from (a sale's disclosure, a board agenda or determination), where one is on file.
+    */
+    get SourceDocumentID(): string | null {
+        return this.Get('SourceDocumentID');
+    }
+    set SourceDocumentID(value: string | null) {
+        this.Set('SourceDocumentID', value);
+    }
+
+    /**
+    * * Field Name: RefID
+    * * Display Name: Reference ID
+    * * SQL Data Type: uniqueidentifier
+    * * Description: The row the item was read from: ComparableAssessmentMember.ID (S1, S2), ValuationComp.ID (S3, S4), AppealOutcome.ID (S7, S11) or SaleConveyance.ID (S10). Not a foreign key: those rows are rebuilt.
+    */
+    get RefID(): string | null {
+        return this.Get('RefID');
+    }
+    set RefID(value: string | null) {
+        this.Set('RefID', value);
+    }
+
+    /**
+    * * Field Name: Note
+    * * Display Name: Note
+    * * SQL Data Type: nvarchar(200)
+    * * Description: A short remark where one is needed: the member parcel a sale grid belongs to, or why a decision is not similar.
+    */
+    get Note(): string | null {
+        return this.Get('Note');
+    }
+    set Note(value: string | null) {
+        this.Set('Note', value);
+    }
+
+    /**
+    * * Field Name: __mj_CreatedAt
+    * * Display Name: Created At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_CreatedAt(): Date {
+        return this.Get('__mj_CreatedAt');
+    }
+
+    /**
+    * * Field Name: __mj_UpdatedAt
+    * * Display Name: Updated At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_UpdatedAt(): Date {
+        return this.Get('__mj_UpdatedAt');
+    }
+
+    /**
+    * * Field Name: Parcel
+    * * Display Name: Parcel Number
+    * * SQL Data Type: nvarchar(30)
+    */
+    get Parcel(): string | null {
+        return this.Get('Parcel');
+    }
+
+    /**
+    * * Field Name: SourceDocument
+    * * Display Name: Source Document Reference
+    * * SQL Data Type: nvarchar(500)
+    */
+    get SourceDocument(): string | null {
+        return this.Get('SourceDocument');
     }
 }
 
