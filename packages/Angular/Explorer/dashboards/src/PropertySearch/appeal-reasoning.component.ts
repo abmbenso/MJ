@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SharedGenericModule } from '@memberjunction/ng-shared-generic';
-import { AppealReasoning, ReasoningLine, ReasoningSignal } from './appeal-reasoning';
+import { AppealReasoning, ReasoningEvidence, ReasoningLine, ReasoningSignal } from './appeal-reasoning';
 
 /**
  * Presentational: the reasoning behind one appeal recommendation -- the verdict and what produced it, the ask, the
@@ -49,6 +49,25 @@ export class AppealReasoningComponent {
   /** Five boxes for a support grade (1-5); the against weights are shown as a number. */
   public GradeBoxes(line: ReasoningLine): boolean[] {
     return [1, 2, 3, 4, 5].map((n) => n <= line.grade);
+  }
+
+  public EvidenceHeading(kind: string): string {
+    return kind === 'assessment-comp' ? 'Comparable parcel' : kind === 'sale-comp' ? 'Comparable sale' : kind === 'board-decision' ? 'Decided property' : kind === 'own-sale' ? 'Own sale' : 'Own determination';
+  }
+
+  public AmountHeading(kind: string): string {
+    return kind === 'assessment-comp' ? 'Assessed value' : kind === 'sale-comp' || kind === 'own-sale' ? 'Sale price' : 'Determined value';
+  }
+
+  /** "$62.00/SF", "$177,976/unit": cents for a per-square-foot figure, whole dollars otherwise. */
+  public PerUnit(v: number | null, unit: string | null): string {
+    if (v == null) return '—';
+    const perSF = unit === '$/SF';
+    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: perSF ? 2 : 0, maximumFractionDigits: perSF ? 2 : 0 }) + (unit ? '/' + unit.slice(2) : '');
+  }
+
+  public Size(e: ReasoningEvidence): string {
+    return e.denominator == null ? '—' : Math.round(e.denominator).toLocaleString('en-US') + (e.unit ? ' ' + e.unit.slice(2) : '');
   }
 
   public TrackSignal(_i: number, s: ReasoningSignal): string { return s.code; }

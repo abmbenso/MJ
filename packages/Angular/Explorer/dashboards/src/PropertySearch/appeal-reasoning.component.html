@@ -112,6 +112,42 @@
             {{ s.note }}
             @if (s.evidenceCount != null) { <span class="ar-sub">({{ s.evidenceCount }} in evidence)</span> }
           </div>
+          @if (s.evidence.length) {
+            <div class="ar-evidence" [attr.data-testid]="'ar-evidence-' + s.code">
+              @if (s.evidenceCaution) { <div class="ar-caution">{{ s.evidenceCaution }}</div> }
+              @if (s.evidenceShownNote) { <div class="ar-note">{{ s.evidenceShownNote }}</div> }
+              <div class="ar-scroll">
+                <table class="ar-table">
+                  <thead>
+                    <tr>
+                      <th>{{ EvidenceHeading(s.evidence[0].kind) }}</th>
+                      <th>Date / year</th>
+                      <th class="ar-r">{{ AmountHeading(s.evidence[0].kind) }}</th>
+                      <th class="ar-r">Size</th>
+                      <th class="ar-r">Per unit</th>
+                      @if (s.code === 'S4') { <th class="ar-r">Adjusted</th> }
+                      @if (s.code === 'S7') { <th>Similar</th> }
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (e of s.evidence; track e.sortOrder) {
+                      <tr>
+                        <td>{{ e.label || '—' }}@if (e.note) { <span class="ar-sub"> · {{ e.note }}</span> }</td>
+                        <td>{{ e.eventDate || e.eventYear || '—' }}</td>
+                        <td class="ar-r">{{ Money(e.amount) }}</td>
+                        <td class="ar-r">{{ Size(e) }}</td>
+                        <td class="ar-r">{{ PerUnit(e.perUnit, e.unit) }}</td>
+                        @if (s.code === 'S4') { <td class="ar-r">{{ PerUnit(e.adjustedPerUnit, e.unit) }}</td> }
+                        @if (s.code === 'S7') { <td>{{ e.isSimilar ? 'yes' : 'no' }}</td> }
+                        <td>@if (e.sourceUrl) { <a [href]="e.sourceUrl" target="_blank" rel="noopener noreferrer">source &#8599;</a> }</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          }
         </details>
       }
     </div>

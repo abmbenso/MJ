@@ -22,6 +22,8 @@ export const APPEAL_RECOMMENDATION_SIGNALS_ENTITY = 'Appeal Recommendation Signa
 export const APPEAL_RECOMMENDATION_PARCELS_ENTITY = 'Appeal Recommendation Parcels';
 export const APPEAL_TRIAGES_ENTITY = 'Appeal Triages';
 export const APPEAL_TRIAGE_LINES_ENTITY = 'Appeal Triage Lines';
+export const APPEAL_RECOMMENDATION_EVIDENCE_ENTITY = 'Appeal Recommendation Evidences';
+export const REASONING_SOURCE_DOCUMENTS_ENTITY = 'Source Documents';
 export const REASONING_PARCELS_ENTITY = 'Parcels';
 
 /** Every MaxRows cap these fetchers query with; the query and its truncation tripwire (reasoningRows) read the same constant. */
@@ -37,6 +39,9 @@ export const REASONING_MAX_ROWS = {
   triage: 5,
   /** At most nine support lines and six against lines. */
   lines: 60,
+  /** One recommendation's evidence: ten or so comparables per list, 15 board decisions, and a sales grid per member (the largest group has 9 members). */
+  evidence: 1500,
+  evidenceDocuments: 1500,
   /** The year's current recommendations: 10,307 on 2026-10-02 (Marion commercial and industrial). */
   indexRecommendations: 30000,
   /** Their member-parcel rows: 11,094 on 2026-10-02. */
@@ -80,6 +85,7 @@ const ASK_BASIS_TEXT: Record<string, string> = {
   'ask-floor': 'Half the assessed value: every supporting indication lies below that, and reductions rarely go deeper.',
   'own-sale-cap': 'No ask: the property\'s own sale at or above the assessed value stands in the way.',
 };
+const SALE_EVIDENCE_CAUTION = 'Sale prices are mostly confidential under IC 6-1.1-35-9: for the practitioner\'s own use, not for disclosure.';
 const NOT_WORKABLE_TEXT: Record<string, string> = { exempt: 'An exemption is on record for this property', 'already-appealed': 'An appeal is already on file for this year' };
 
 export interface ReasoningSignal {
@@ -92,6 +98,21 @@ export interface ReasoningSignal {
   shareOfAssessment: number | null;
   evidenceCount: number | null;
   note: string;
+  /** What the signal read, as the loader stored it (AppealRecommendationEvidence); empty where the signal reads no list. */
+  evidence: ReasoningEvidence[];
+  /** Set when fewer items are listed than the signal counted (the board-decision pool is stored only in part). */
+  evidenceShownNote: string | null;
+  /** A handling caution for the listed evidence (sale prices are mostly confidential); null otherwise. */
+  evidenceCaution: string | null;
+}
+/** One item of evidence: a comparable assessment, a comparable sale, a board decision, the own sale or the own determination. */
+export interface ReasoningEvidence {
+  sortOrder: number; kind: string; label: string | null; parcelId: string | null;
+  eventDate: string | null; eventYear: number | null;
+  amount: number | null; denominator: number | null; perUnit: number | null; adjustedPerUnit: number | null; unit: string | null;
+  /** Board decisions only: within the similarity test (size and vintage) of the subject. */
+  isSimilar: boolean | null;
+  note: string | null; sourceUrl: string | null;
 }
 export interface ReasoningLine { code: string; label: string; grade: number; tested: boolean; sourceSignal: string | null; indicatedValue: number | null; shareOfAssessment: number | null; thinSimilarity: boolean; belowBand: boolean; note: string; }
 export interface ReasoningMember { parcelId: string; parcelNumber: string | null; address: string | null; assessedValue: number | null; share: number | null; ask: number | null; savingsAtAsk: number | null; isThisParcel: boolean; }
@@ -123,7 +144,8 @@ const round2 = (n: number): number => Math.round(n * 100) / 100;
 const round4 = (n: number): number => Math.round(n * 10000) / 10000;
 
 /** One recommendation's rows -> what the panel shows. Throws when the rows do not belong together. */
-export function buildReasoning(parcelID: string, rec: Row, signalRows: Row[], memberRows: Row[], parcelRows: Row[], triage: Row | null, lineRows: Row[]): AppealReasoning {
+export function buildReasoning(parcelID: string, rec: Row, signalRows: Row[], memberRows: Row[], parcelRows: Row[], triage: Row | null, lineRows: Row[],
+  evidenceRows: Row[] = [], documentRows: Row[] = []): AppealReasoning {
   const av = num(rec['CurrentAV']);
   const me = memberRows.find((m) => up(m['ParcelID']) === up(parcelID));
   if (!me) throw new Error(`Appeal reasoning: parcel ${parcelID} is not a member of recommendation ${String(rec['ID'])}`);
@@ -131,6 +153,20 @@ export function buildReasoning(parcelID: string, rec: Row, signalRows: Row[], me
   if (signalRows.length !== SIGNAL_ORDER.length || SIGNAL_ORDER.some((c) => !byCode.has(c))) {
     throw new Error(`Appeal reasoning: recommendation ${String(rec['ID'])} has ${signalRows.length} signal rows; 11 signals (S1-S11) are expected`);
   }
+  const urlByDoc = new Map(documentRows.map((d) => [up(d['ID']), str(d['SourceURL'])]));
+  const evidenceBySignal = new Map<string, ReasoningEvidence[]>();
+  for (const e of evidenceRows) {
+    const code = String(e['SignalCode']);
+    const item: ReasoningEvidence = {
+      sortOrder: Number(e['SortOrder']), kind: String(e['Kind']), label: str(e['Label']), parcelId: str(e['ParcelID']),
+      eventDate: e['EventDate'] == null ? null : (e['EventDate'] instanceof Date ? e['EventDate'].toISOString() : String(e['EventDate'])).slice(0, 10),
+      eventYear: num(e['EventYear']), amount: num(e['Amount']), denominator: num(e['Denominator']), perUnit: num(e['PerUnit']), adjustedPerUnit: num(e['AdjustedPerUnit']),
+      unit: str(e['UnitOfComparison']), isSimilar: e['IsSimilar'] == null ? null : !!e['IsSimilar'], note: str(e['Note']),
+      sourceUrl: e['SourceDocumentID'] == null ? null : urlByDoc.get(up(e['SourceDocumentID'])) ?? null,
+    };
+    evidenceBySignal.set(code, [...(evidenceBySignal.get(code) ?? []), item]);
+  }
+  for (const list of evidenceBySignal.values()) list.sort((a, b) => a.sortOrder - b.sortOrder);
   const signals: ReasoningSignal[] = SIGNAL_ORDER.map((c) => {
     const s = byCode.get(c) as Row;
     const supports = String(s['Supports']);
@@ -142,6 +178,9 @@ export function buildReasoning(parcelID: string, rec: Row, signalRows: Row[], me
       indicatedValue: c === 'S6' || c === 'S8' ? null : v,
       shareOfAssessment: c !== 'S6' && c !== 'S8' && v != null && av != null && av > 0 ? round4(v / av) : null,
       evidenceCount: num(s['EvidenceCount']), note: String(s['EvidenceNote'] ?? ''),
+      evidence: evidenceBySignal.get(c) ?? [],
+      evidenceShownNote: shownNote(c, evidenceBySignal.get(c) ?? [], num(s['EvidenceCount'])),
+      evidenceCaution: (evidenceBySignal.get(c) ?? []).some((e) => e.kind === 'sale-comp' || e.kind === 'own-sale') ? SALE_EVIDENCE_CAUTION : null,
     };
   });
   const parcelById = new Map(parcelRows.map((p) => [up(p['ID']), p]));
@@ -196,6 +235,12 @@ export function buildReasoning(parcelID: string, rec: Row, signalRows: Row[], me
   };
 }
 
+/** "15 of 161 board decisions shown ..." when the signal counted more than is stored; null when the whole list is shown. */
+function shownNote(code: string, evidence: ReasoningEvidence[], counted: number | null): string | null {
+  if (code !== 'S7' || !evidence.length || counted == null || counted <= evidence.length) return null;
+  return `${evidence.length} of ${counted} board decisions shown: the closest in size and vintage first.`;
+}
+
 const GUID = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 
 /**
@@ -214,7 +259,7 @@ export async function fetchParcelReasoning(rv: RunView, parcelID: string): Promi
   if (!membership.length) return null;
   const recId = String(membership[0]['AppealRecommendationID']);
   if (!GUID.test(recId)) throw new Error(`Appeal reasoning: '${recId.slice(0, 40)}' is not a recommendation ID`);
-  const [recRes, sigRes, membersRes, parcelsRes, triRes, lineRes] = await rv.RunViews<Row>([
+  const [recRes, sigRes, membersRes, parcelsRes, triRes, lineRes, evidRes, docRes] = await rv.RunViews<Row>([
     { EntityName: APPEAL_RECOMMENDATIONS_ENTITY,
       Fields: ['ID', 'AssessmentYear', 'MethodologyVersion', 'CurrentAV', 'PriorAVAsDetermined', 'UnitOfComparison', 'DenominatorIsFallback', 'ValueSignalCount', 'Verdict', 'NotAvailableReason',
         'ConfidenceTier', 'FloorValue', 'AskValue', 'AskBasis', 'EstSavingsAtAsk', 'EstSavingsAtFloor', 'GroupingStatus', 'AlreadyAppealed', 'ExistingRep', 'Exempt', 'GeneratedAt'],
@@ -231,13 +276,20 @@ export async function fetchParcelReasoning(rv: RunView, parcelID: string): Promi
       ExtraFilter: `AppealRecommendationID = '${recId}'`, MaxRows: M.triage, ResultType: 'simple' },
     { EntityName: APPEAL_TRIAGE_LINES_ENTITY, Fields: ['Side', 'Code', 'Grade', 'Tested', 'SourceSignal', 'IndicatedValue', 'RatioToAV', 'ThinSimilarity', 'BelowBand', 'Note'],
       ExtraFilter: `AppealTriageID IN (SELECT ID FROM indiana_tax.AppealTriage WHERE AppealRecommendationID = '${recId}')`, MaxRows: M.lines, ResultType: 'simple' },
+    { EntityName: APPEAL_RECOMMENDATION_EVIDENCE_ENTITY,
+      Fields: ['SignalCode', 'SortOrder', 'Kind', 'ParcelID', 'Label', 'EventDate', 'EventYear', 'Amount', 'Denominator', 'PerUnit', 'AdjustedPerUnit', 'UnitOfComparison', 'IsSimilar', 'SourceDocumentID', 'Note'],
+      ExtraFilter: `AppealRecommendationID = '${recId}'`, OrderBy: 'SignalCode, SortOrder', MaxRows: M.evidence, ResultType: 'simple' },
+    { EntityName: REASONING_SOURCE_DOCUMENTS_ENTITY, Fields: ['ID', 'SourceURL'],
+      ExtraFilter: `ID IN (SELECT SourceDocumentID FROM indiana_tax.AppealRecommendationEvidence WHERE AppealRecommendationID = '${recId}' AND SourceDocumentID IS NOT NULL)`,
+      MaxRows: M.evidenceDocuments, ResultType: 'simple' },
   ]);
   const recs = reasoningRows(APPEAL_RECOMMENDATIONS_ENTITY, recRes, M.recommendation);
   if (!recs.length) return null;
   const triage = reasoningRows(APPEAL_TRIAGES_ENTITY, triRes, M.triage);
   return buildReasoning(parcelID, recs[0],
     reasoningRows(APPEAL_RECOMMENDATION_SIGNALS_ENTITY, sigRes, M.signals), reasoningRows(APPEAL_RECOMMENDATION_PARCELS_ENTITY, membersRes, M.members),
-    reasoningRows(REASONING_PARCELS_ENTITY, parcelsRes, M.memberParcels), triage[0] ?? null, reasoningRows(APPEAL_TRIAGE_LINES_ENTITY, lineRes, M.lines));
+    reasoningRows(REASONING_PARCELS_ENTITY, parcelsRes, M.memberParcels), triage[0] ?? null, reasoningRows(APPEAL_TRIAGE_LINES_ENTITY, lineRes, M.lines),
+    reasoningRows(APPEAL_RECOMMENDATION_EVIDENCE_ENTITY, evidRes, M.evidence), reasoningRows(REASONING_SOURCE_DOCUMENTS_ENTITY, docRes, M.evidenceDocuments));
 }
 
 /** The triage figures a list row carries. Dollar figures are this parcel's share of its property's. */

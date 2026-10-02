@@ -55,3 +55,11 @@
 .ar-table td { padding: var(--mj-space-1) var(--mj-space-2); border-bottom: 1px solid var(--mj-border-subtle); color: var(--mj-text-primary); }
 .ar-r { text-align: right; font-variant-numeric: tabular-nums; }
 .ar-row--me td { background: var(--mj-bg-surface-hover); font-weight: 600; }
+
+/* The evidence a signal read: a table that scrolls sideways on its own, never the panel. */
+.ar-evidence { display: flex; flex-direction: column; gap: var(--mj-space-1); padding: 0 0 var(--mj-space-2) 36px; }
+.ar-scroll { overflow-x: auto; }
+.ar-caution { font-size: 0.75rem; color: var(--mj-status-warning-text); background: var(--mj-status-warning-bg); padding: var(--mj-space-1) var(--mj-space-2); border-radius: var(--mj-radius-md); }
+.ar-evidence a { color: var(--mj-text-link); white-space: nowrap; }
+.ar-evidence .ar-table td { white-space: nowrap; }
+.ar-evidence .ar-table td:first-child { white-space: normal; min-width: 180px; }

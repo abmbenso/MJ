@@ -9,7 +9,7 @@ type Row = Record<string, unknown>;
 // Real rows (2026-10-02), read through the entities' base views: a Provisional group of two parcels (307 N Pennsylvania St
 // and 152 E New York St), Appeal, Medium confidence, two supporting grounds and two contrary items.
 const fx = JSON.parse(readFileSync(new URL('./fixtures/appeal-reasoning-provisional-pair.json', import.meta.url), 'utf8')) as {
-  rec: Row; signals: Row[]; members: Row[]; parcels: Row[]; triage: Row; lines: Row[];
+  rec: Row; signals: Row[]; members: Row[]; parcels: Row[]; triage: Row; lines: Row[]; evidence: Row[];
 };
 const BIG = '37F56AC4-F8FF-4853-87D9-591888E0960C';
 const SMALL = '02EDE335-666C-453B-8CF5-9C62039F9C05';
@@ -79,6 +79,44 @@ describe('buildReasoning', () => {
   });
 });
 
+describe('buildReasoning -- the evidence each signal read', () => {
+  const docs = [{ ID: 'DOC-1', SourceURL: 'https://example.test/doc-1.pdf' }];
+  const evidence = fx.evidence.map((e) => (e['SignalCode'] === 'S3' && e['SortOrder'] === 1 ? { ...e, SourceDocumentID: 'doc-1' } : e));
+  const r = buildReasoning(SMALL, fx.rec, fx.signals, fx.members, fx.parcels, fx.triage, fx.lines, evidence, docs);
+  const sig = (c: string) => r.signals.find((s) => s.code === c)!;
+
+  it('attaches each signal\'s evidence in its stored order: comparable assessments, sales, the closest board decisions, the own determination', () => {
+    expect(sig('S1').evidence.length).toBe(10);
+    expect(sig('S1').evidence[0]).toMatchObject({ kind: 'assessment-comp', label: '227 W MICHIGAN ST, INDIANAPOLIS, 46204-0000', amount: 59799861, denominator: 336, perUnit: 177975.78, unit: '$/unit' });
+    expect(sig('S3').evidence.map((e) => e.sortOrder)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(sig('S7').evidence.length).toBe(15);
+    expect(sig('S11').evidence[0]).toMatchObject({ kind: 'own-determination' });
+    expect(sig('S2').evidence).toEqual([]);   // S2 could not be read (NA): it has no evidence
+  });
+
+  it('says when only part of what the signal counted is listed', () => {
+    // S7 counted the whole pool; only the 15 closest decisions are stored
+    expect(sig('S7').evidenceCount).toBeGreaterThan(15);
+    expect(sig('S7').evidenceShownNote).toMatch(/^15 of \d+ board decisions shown: the closest in size and vintage first\.$/);
+    expect(sig('S1').evidenceShownNote).toBeNull();
+  });
+
+  it('links an item to its source document when one is on file, matching the ID whatever its letter case', () => {
+    expect(sig('S3').evidence[0].sourceUrl).toBe('https://example.test/doc-1.pdf');
+    expect(sig('S3').evidence[1].sourceUrl).toBeNull();
+  });
+
+  it('marks sale evidence as confidential, and no other kind', () => {
+    expect(sig('S3').evidenceCaution).toMatch(/IC 6-1\.1-35-9/);
+    expect(sig('S1').evidenceCaution).toBeNull();
+  });
+
+  it('with no evidence rows at all (an older build) every signal still explains itself by its note', () => {
+    const bare = buildReasoning(SMALL, fx.rec, fx.signals, fx.members, fx.parcels, fx.triage, fx.lines);
+    expect(bare.signals.every((s) => s.evidence.length === 0 && s.evidenceShownNote === null)).toBe(true);
+  });
+});
+
 describe('buildTriageIndex and the work order', () => {
   const rec = (id: string, verdict: string, tier: string | null, savings: number | null) => ({ ID: id, Verdict: verdict, ConfidenceTier: tier, EstSavingsAtAsk: savings });
   const mem = (recId: string, parcelId: string, share: number) => ({ AppealRecommendationID: recId, ParcelID: parcelId, AllocationShare: share });
@@ -133,9 +171,11 @@ describe('fetchers', () => {
   it('fetchParcelReasoning: two round trips, then the view model', async () => {
     const runViews = vi.fn()
       .mockResolvedValueOnce([ok([{ AppealRecommendationID: fx.rec['ID'] }])])
-      .mockResolvedValueOnce([ok([fx.rec]), ok(fx.signals), ok(fx.members), ok(fx.parcels), ok([fx.triage]), ok(fx.lines)]);
+      .mockResolvedValueOnce([ok([fx.rec]), ok(fx.signals), ok(fx.members), ok(fx.parcels), ok([fx.triage]), ok(fx.lines), ok(fx.evidence), ok([])]);
     const r = await fetchParcelReasoning({ RunViews: runViews } as unknown as RunView, BIG);
     expect(r).toMatchObject({ verdict: 'Appeal', strength: 10 });
+    expect(r!.signals.find((s) => s.code === 'S1')!.evidence.length).toBe(10);
+    expect(runViews.mock.calls[1][0].length).toBe(8);
     expect(runViews).toHaveBeenCalledTimes(2);
     for (const p of runViews.mock.calls[1][0]) { expect(p.MaxRows).toBeGreaterThan(0); expect(p.ResultType).toBe('simple'); }
   });

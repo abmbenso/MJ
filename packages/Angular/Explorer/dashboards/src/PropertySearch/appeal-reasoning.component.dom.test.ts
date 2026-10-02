@@ -12,9 +12,9 @@ import { buildReasoning, AppealReasoning } from './appeal-reasoning';
  */
 type Row = Record<string, unknown>;
 const fx = JSON.parse(readFileSync(join(process.cwd(), 'src', '__tests__', 'fixtures', 'appeal-reasoning-provisional-pair.json'), 'utf8')) as {
-  rec: Row; signals: Row[]; members: Row[]; parcels: Row[]; triage: Row; lines: Row[];
+  rec: Row; signals: Row[]; members: Row[]; parcels: Row[]; triage: Row; lines: Row[]; evidence: Row[];
 };
-const reasoning: AppealReasoning = buildReasoning('02EDE335-666C-453B-8CF5-9C62039F9C05', fx.rec, fx.signals, fx.members, fx.parcels, fx.triage, fx.lines);
+const reasoning: AppealReasoning = buildReasoning('02EDE335-666C-453B-8CF5-9C62039F9C05', fx.rec, fx.signals, fx.members, fx.parcels, fx.triage, fx.lines, fx.evidence);
 
 const render = (inputs: Partial<AppealReasoningComponent>) => renderComponentFixture(AppealReasoningComponent, { imports: [AppealReasoningComponent], inputs });
 const text = (fixture: { nativeElement: unknown }): string => ((fixture.nativeElement as HTMLElement).textContent ?? '').replace(/\s+/g, ' ');
@@ -47,6 +47,22 @@ describe('AppealReasoningComponent (DOM)', () => {
     const fixture = render({ Reasoning: reasoning });
     expect(queryAll(fixture, '[data-testid="ar-signals"] details').length).toBe(11);
     expect(queryAll(fixture, '.ar-pill--yes').length).toBe(2);
+  });
+
+  it('lists under each signal what it read: ten comparable assessments under S1, the fifteen closest board decisions under S7', () => {
+    const fixture = render({ Reasoning: reasoning });
+    expect(queryAll(fixture, '[data-testid="ar-evidence-S1"] tbody tr').length).toBe(10);
+    expect(queryAll(fixture, '[data-testid="ar-evidence-S7"] tbody tr').length).toBe(15);
+    expect((queryAll(fixture, '[data-testid="ar-evidence-S1"]')[0].textContent ?? '')).toContain('227 W MICHIGAN ST');
+    expect(text(fixture)).toMatch(/15 of \d+ board decisions shown: the closest in size and vintage first\./);
+    expect(queryAll(fixture, '[data-testid="ar-evidence-S2"]').length).toBe(0);   // S2 was not read: no list
+  });
+
+  it('carries the confidentiality caution on sale evidence only', () => {
+    const fixture = render({ Reasoning: reasoning });
+    const cautions = queryAll(fixture, '.ar-caution').map((e) => (e.textContent ?? '').trim());
+    expect(cautions.length).toBe(1);
+    expect(cautions[0]).toContain('IC 6-1.1-35-9');
   });
 
   it('says so plainly when there is no recommendation', () => {
