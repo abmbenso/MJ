@@ -124,8 +124,10 @@ function formatAVYoYPct(params: { value: number | null }): string {
 /** Row-level cellClassRules for the Recommendation column -- semantic color (good/warning/neutral) so a scan of the list surfaces "Appeal" rows without reading every cell, per this codebase's dashboard UI convention of encoding state in form as well as text. Kept separate from the accent hue used elsewhere in the app. */
 const RECOMMENDATION_CELL_CLASS_RULES: NonNullable<ColDef<MergedParcelRow>['cellClassRules']> = {
   'psg-rec-appeal': (p) => p.value === 'Appeal',
-  'psg-rec-monitor': (p) => p.value === 'Monitor',
-  'psg-rec-no': (p) => p.value === 'No Appeal',
+  // 'Consider' / 'No' are the eleven-signal appeal recommendation's values (owner runs from 2026-10-01); 'Monitor' /
+  // 'No Appeal' are the earlier sales-only rule's, kept so an older run still colors.
+  'psg-rec-monitor': (p) => p.value === 'Consider' || p.value === 'Monitor',
+  'psg-rec-no': (p) => p.value === 'No' || p.value === 'No Appeal',
 };
 
 /**
@@ -544,7 +546,7 @@ const PROPERTY_SEARCH_GRID_COLUMNS_BASE: PropertySearchColumnConfig[] = [
       headerName: 'Recommendation',
       width: 130,
       cellClassRules: RECOMMENDATION_CELL_CLASS_RULES,
-      headerTooltip: "The valuation engine's own verdict for this parcel -- Appeal / Monitor / No Appeal (indiana_tax.OwnerPortfolioParcel.Recommendation). Blank means this parcel isn't in the current Owner Prospects run yet, not that the engine looked and found nothing." + OWNER_PROSPECTS_COVERAGE_NOTE,
+      headerTooltip: "The appeal recommendation for this parcel -- Appeal / Consider / No, or not-available where it could not be evaluated. Eleven signals; no single one decides. A parcel that is part of a multi-parcel property carries the property's verdict. Blank means this parcel isn't in the current Owner Prospects run yet, not that the rule looked and found nothing." + OWNER_PROSPECTS_COVERAGE_NOTE,
     },
   },
   {
@@ -556,20 +558,20 @@ const PROPERTY_SEARCH_GRID_COLUMNS_BASE: PropertySearchColumnConfig[] = [
       field: 'ConfidenceTier',
       headerName: 'Confidence',
       width: 110,
-      headerTooltip: 'How strongly the engine backs Recommendation -- High / Medium / Low. Pair with Recommendation = Appeal to find the strongest cases first.' + OWNER_PROSPECTS_COVERAGE_NOTE,
+      headerTooltip: 'How many back-tested signals agree -- High is three or more, Medium two, Low one or none. Pair with Recommendation = Appeal to find the strongest cases first.' + OWNER_PROSPECTS_COVERAGE_NOTE,
     },
   },
   {
     key: 'SupportingApproachCount',
-    label: 'Supporting Approaches',
+    label: 'Supporting Signals',
     defaultVisible: false,
     category: 'Appeal Opportunity',
     colDef: {
       field: 'SupportingApproachCount',
-      headerName: 'Approaches',
+      headerName: 'Signals',
       width: 110,
       type: 'numericColumn',
-      headerTooltip: 'Count of independent valuation approaches (sales comparison / income / cost) corroborating the recommendation. 2+ is a strong, multi-method case; 0 is typical for a "No Appeal" row, not a data gap.' + OWNER_PROSPECTS_COVERAGE_NOTE,
+      headerTooltip: 'Count of value signals that support a lower value (comparable assessments, sales, income, board decisions for the class, the class threshold, its own sale, its own earlier board value). Two or more make an Appeal; 0 is typical for a "No" row, not a data gap.' + OWNER_PROSPECTS_COVERAGE_NOTE,
     },
   },
   {
@@ -583,7 +585,7 @@ const PROPERTY_SEARCH_GRID_COLUMNS_BASE: PropertySearchColumnConfig[] = [
       width: 130,
       type: 'numericColumn',
       valueFormatter: formatCurrency,
-      headerTooltip: "Estimated annual tax dollars at stake if appealed to the engine's \"ask\" value (indiana_tax.OwnerPortfolioParcel.EstSavingsAtAsk). Sort descending to find the biggest-dollar opportunities first." + OWNER_PROSPECTS_COVERAGE_NOTE,
+      headerTooltip: "Estimated annual tax dollars at stake at the recommendation's ask (indiana_tax.OwnerPortfolioParcel.EstSavingsAtAsk). For a parcel in a multi-parcel property this is the parcel's own allocated share, so a sum over parcels never counts a property twice. Sort descending to find the biggest-dollar opportunities first." + OWNER_PROSPECTS_COVERAGE_NOTE,
     },
   },
   {

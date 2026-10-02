@@ -740,7 +740,7 @@ export class OwnerProspectsDashboardComponent extends BaseDashboard implements A
   public get FilterCountLabel(): string {
     const rows = this.VisibleRows;
     if (this.IsStatewide) {
-      // No valuation analysis outside Marion: the statewide line sums AV, never the (blank) savings.
+      // No appeal recommendation outside Marion: the statewide line sums AV, never the (blank) savings.
       // Each parcel's newest figure on record — mixed years — labelled as such (final-review I3); company owners only (M5).
       const av = rows.reduce((s, o) => s + (o.avCurrent ?? o.totalAV ?? 0), 0);
       return `${rows.length.toLocaleString('en-US')} company owners · Σ AV (newest figure per parcel, mixed years) ${formatMoneyShort(av)}`;
@@ -1070,7 +1070,8 @@ export class OwnerProspectsDashboardComponent extends BaseDashboard implements A
     if (pp.existingRep && pp.existingRep.trim()) {
       return 'AlreadyRepresented';
     }
-    if (pp.rec === 'Appeal' || pp.rec === 'Monitor') {
+    // 'Consider' is the eleven-signal rule's middle verdict (owner runs from 2026-10-01); 'Monitor' the earlier rule's
+    if (pp.rec === 'Appeal' || pp.rec === 'Consider' || pp.rec === 'Monitor') {
       return 'InScope';
     }
     return 'Monitoring';

@@ -147,22 +147,22 @@ export interface MergedParcelRow extends AppealLayerFields, OutcomeLayerFields {
   // signal -- NOT that the owner's whole portfolio is unrepresented (a
   // different owned parcel can carry a rep while this one doesn't).
   TaxRep: string | null;
-  // The valuation engine's own verdict for THIS parcel -- 'Appeal' | 'Monitor'
-  // | 'No Appeal' | null (indiana_tax.OwnerPortfolioParcel.Recommendation, the
-  // same field build-owner-portfolios.js's engine writes; confirmed live
-  // values 2026-09-11). Sourced from the same latest-run query as OwnerEntity/
+  // The appeal recommendation THIS parcel carries -- 'Appeal' | 'Consider' | 'No'
+  // | 'not-available' | null (indiana_tax.OwnerPortfolioParcel.Recommendation,
+  // which build-owner-portfolios.js fills from vwParcelAppealRecommendation, the
+  // eleven-signal rule, since 2026-10-01; a member of a multi-parcel property
+  // carries the property's verdict. Runs before that date carried the sales-only
+  // rule's 'Appeal' | 'Monitor' | 'No Appeal'). Sourced from the same latest-run query as OwnerEntity/
   // TaxRep above -- null under the identical two conditions (portfolio
   // pipeline never run, or this parcel not yet in it).
   Recommendation: string | null;
   // How strongly the engine backs that Recommendation -- 'High' | 'Medium' |
-  // 'Low' | null. A 'No Appeal'/High pair is a confident pass, not a gap in
-  // coverage; null means the engine didn't score this parcel at all (distinct
+  // 'Low' | null (the count of agreeing back-tested signals: High 3+, Medium 2,
+  // Low 1 or none); null means the engine didn't score this parcel at all (distinct
   // from a real Low tier).
   ConfidenceTier: string | null;
-  // Count of independent valuation approaches (sales comparison / income /
-  // cost) that corroborate the recommendation -- 0 for a 'No Appeal' row
-  // (nothing to corroborate), 2+ is the strongest signal a real reduction
-  // case exists.
+  // Count of value signals that support a lower value (the recommendation's
+  // ValueSignalCount) -- 0 for a 'No' row, 2+ makes an Appeal.
   SupportingApproachCount: number | null;
   // Estimated annual tax dollars at stake if appealed to the engine's "ask"
   // value (indiana_tax.OwnerPortfolioParcel.EstSavingsAtAsk) -- null both when

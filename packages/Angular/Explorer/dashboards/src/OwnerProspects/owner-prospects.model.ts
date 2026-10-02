@@ -43,7 +43,7 @@ export const MARION_RUN_COUNTY_NUMBER = 49;
 /** Statewide portfolios load at most this many rows per query (top by `AVCurrent`); the query asks for one more as a tripwire. */
 export const STATEWIDE_ROW_CAP = 5000;
 /** Tooltip on a blank savings cell — exact wording from the controller ruling. */
-export const NO_ANALYSIS_TOOLTIP = 'no valuation analysis for this county yet';
+export const NO_ANALYSIS_TOOLTIP = 'no appeal recommendation for this county yet';
 /** Marker after a Statewide savings figure: it comes from the owner's Marion parcels only. */
 export const MARION_PARCELS_MARKER = 'Marion parcels';
 export const MARION_PARCELS_TOOLTIP = "from valuation analyses on this owner's Marion parcels only";
@@ -554,7 +554,7 @@ export function buildOwnerProspectsAgentContext(state: OwnerProspectsAgentContex
     DisplayYears: state.displayYears ? [...state.displayYears] : null,
     CompleteOnly: state.completeOnly ?? null,
     // What the opportunity figures cover: on the AV basis only the owner's Marion parcels were analysed.
-    OpportunityBasis: state.tierBasis === 'AV' ? 'Marion parcels only' : 'Marion valuation analysis',
+    OpportunityBasis: state.tierBasis === 'AV' ? 'Marion parcels only' : 'Marion appeal recommendation',
     TopVisibleOwnerLabels: labels,
   };
   if (state.visibleRows.length > TOP_VISIBLE_OWNER_LABELS_CAP) {
@@ -1032,7 +1032,7 @@ export function parcelVerifyLink(
 export function statewideThesis(row: OwnerRow, parcelCapNote: string | null, years: DisplayYears | null = null): string {
   const counties = row.countyCount ?? 1;
   const opp = row.estSavingsAtAsk == null
-    ? ' Opportunity: none claimed — no valuation analysis on this owner\'s parcels.'
+    ? ' Opportunity: none claimed — no appeal recommendation on this owner\'s parcels.'
     : ` Opportunity = Marion parcels only: ~$${Math.round(row.estSavingsAtAsk).toLocaleString('en-US')}/yr at ask`
       + ' (EstimatedOpportunityAtAsk covers those parcels, not the portfolio).';
   const rep = repIsMarionOnly(row, 'AV') ? `Rep status (Marion parcels only): ${row.repStatus}.` : `Rep status: ${row.repStatus}.`;
@@ -1649,7 +1649,7 @@ export interface ParcelExportRow {
   sqft: number | null;
   units: number | null;
   savingsAtAsk: number | null;
-  /** The valuation analysis' ask value, recommendation and confidence (Marion parcels; null elsewhere). */
+  /** The appeal recommendation's allocated ask, verdict and confidence (Marion parcels; null elsewhere). */
   ask: number | null;
   rec: string | null;
   conf: string | null;

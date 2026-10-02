@@ -243,7 +243,7 @@ describe('parcel cap (fix round 2, item 4)', () => {
 describe('savingsCell', () => {
   it('is blank with the exact tooltip when an AV-basis row has no savings', () => {
     expect(savingsCell(null, 'AV')).toEqual({ text: '', tooltip: NO_ANALYSIS_TOOLTIP, marionOnly: false });
-    expect(NO_ANALYSIS_TOOLTIP).toBe('no valuation analysis for this county yet');
+    expect(NO_ANALYSIS_TOOLTIP).toBe('no appeal recommendation for this county yet');
   });
   it('shows savings that exist on an AV-basis row, flagged as Marion-parcels-only', () => {
     expect(savingsCell(162_164.47, 'AV')).toEqual({ text: '$162,164', tooltip: null, marionOnly: true });
@@ -373,7 +373,7 @@ describe('final-review fix round: rep scope, thesis', () => {
     );
     const lake = owner({ parcelCount: 1, countyCount: 1, totalAV: 5, avYoYPct: null, tier: 'D', estSavingsAtAsk: null,
       repStatus: 'No rep data for this county', byCounty: slices({ '45': [1, 0] }), parcels: [] });
-    expect(statewideThesis(lake, PARCEL_CAP_NOTE)).toContain("Opportunity: none claimed — no valuation analysis on this owner's parcels. Rep status: No rep data for this county.");
+    expect(statewideThesis(lake, PARCEL_CAP_NOTE)).toContain("Opportunity: none claimed — no appeal recommendation on this owner's parcels. Rep status: No rep data for this county.");
     expect(statewideThesis(lake, PARCEL_CAP_NOTE)).toContain('Parcels attached: showing the first 5,000 parcels of 1.');
   });
 });
@@ -650,7 +650,7 @@ describe('export rows for Task 3 — numbers as numbers, gaps as null, a status 
     const map = mapParcelYearHeadlines([{ ParcelID: 'B', AssessmentYear: 2026, HeadlineTotalAV: 500_000, IsPlaceholder: 1, HeadlineDataSource: 'DLGF assessment roll' }]);
     const rows = exportParcelRows(buildParcelViewRows([P({ id: 'b', parcelId: 'B', parcelNumber: '45-1', address: '2 B St', countyNumber: 45 })], map, Y, { 45: 'Lake' }), Y);
     expect(rows[0]).toMatchObject({ parcel: '45-1', address: '2 B St', county: 'Lake', avYear1: null, avYear2: 500_000, rollYear1: false, rollYear2: true, yoyPct: null, status: '2025 — · 2026 roll' });
-    expect(rows[0]).toMatchObject({ ask: null, rec: null, conf: null }); // outside Marion: no valuation analysis
+    expect(rows[0]).toMatchObject({ ask: null, rec: null, conf: null }); // outside Marion: no appeal recommendation
     const marion = exportParcelRows(buildParcelViewRows([P({ id: 'm', parcelId: 'M', gisParcelNumber: '1001234', ask: 900_000, rec: 'Appeal', conf: 'High' })], map, Y), Y);
     expect(marion[0]).toMatchObject({ parcel: '1001234', ask: 900_000, rec: 'Appeal', conf: 'High' });
   });
