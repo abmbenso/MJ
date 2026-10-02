@@ -444,6 +444,31 @@
         }
     </mj-collapsible-panel>
 
+    <!-- Appeal Triages Section -->
+    <mj-collapsible-panel
+        SectionKey="appealTriages"
+        SectionName="Appeal Triages"
+        Icon="fa fa-gavel"
+        Variant="related-entity"
+        [Form]="this"
+        [FormContext]="formContext"
+        [BadgeCount]="GetSectionRowCount('appealTriages')"
+        [DefaultExpanded]="false">
+        @if (record.IsSaved) {
+        <div>
+            <mj-explorer-entity-data-grid
+                [Params]="BuildRelationshipViewParamsByEntityName('Appeal Triages','AppealRecommendationID')"
+                [NewRecordValues]="NewRecordValues('Appeal Triages')"
+                [AllowLoad]="IsSectionExpanded('appealTriages')"
+                [ShowToolbar]="false"
+                (Navigate)="OnFormNavigate($event)"
+                (AfterDataLoad)="SetSectionRowCount('appealTriages', $event.totalRowCount)"
+                >
+            </mj-explorer-entity-data-grid>
+        </div>
+        }
+    </mj-collapsible-panel>
+
     <mj-form-panel-slot Entity="{{record.EntityInfo.Name}}" Slot="after-related" [Record]="record" [FormComponent]="this" [FormContext]="formContext"></mj-form-panel-slot>
 </mj-record-form-container>
         

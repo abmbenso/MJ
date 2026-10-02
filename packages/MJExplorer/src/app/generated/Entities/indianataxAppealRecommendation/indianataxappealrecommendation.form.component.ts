@@ -25,7 +25,8 @@ export class indianataxAppealRecommendationFormComponent extends BaseFormCompone
             { sectionKey: 'details', sectionName: 'Details', isExpanded: true },
             { sectionKey: 'systemMetadata', sectionName: 'System Metadata', isExpanded: false },
             { sectionKey: 'appealRecommendationParcels', sectionName: 'Appeal Recommendation Parcels', isExpanded: false },
-            { sectionKey: 'appealRecommendationSignals', sectionName: 'Appeal Recommendation Signals', isExpanded: false }
+            { sectionKey: 'appealRecommendationSignals', sectionName: 'Appeal Recommendation Signals', isExpanded: false },
+            { sectionKey: 'appealTriages', sectionName: 'Appeal Triages', isExpanded: false }
         ]);
     }
 }

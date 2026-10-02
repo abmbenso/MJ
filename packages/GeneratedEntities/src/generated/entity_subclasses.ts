@@ -970,7 +970,7 @@ export const indianataxAppealRecommendationSchema = z.object({
         * * Description: The methodology the row was computed under (first: signals-v2-2026-09-29). A version is not marked current until its back-test report exists (integrity recommendation-version-has-backtest).`),
     IsCurrent: z.boolean().describe(`
         * * Field Name: IsCurrent
-        * * Display Name: Current
+        * * Display Name: Is Current
         * * SQL Data Type: bit
         * * Default Value: 1
         * * Description: 1 for the one current row per subject, year and methodology version (filtered unique indexes); older rows are kept as history with 0.`),
@@ -1075,16 +1075,17 @@ export const indianataxAppealRecommendationSchema = z.object({
     *   * Lowest
     *   * SecondLowest
         * * Description: Lowest (the floor) or SecondLowest (the second-lowest supporting indication when two or more exist, else the floor; the default, as the Appeal Workbench does). A rule value in rules/appeal-signals.json.`),
-    AskBasis: z.union([z.literal('lowest-supported'), z.literal('own-sale-cap'), z.literal('prior-year-floor')]).nullable().describe(`
+    AskBasis: z.union([z.literal('ask-floor'), z.literal('lowest-supported'), z.literal('own-sale-cap'), z.literal('prior-year-floor')]).nullable().describe(`
         * * Field Name: AskBasis
         * * Display Name: Ask Basis
         * * SQL Data Type: nvarchar(20)
     * * Value List Type: List
     * * Possible Values 
+    *   * ask-floor
     *   * lowest-supported
     *   * own-sale-cap
     *   * prior-year-floor
-        * * Description: What set AskValue: lowest-supported (the AskPolicy pick), prior-year-floor (S6 with floor support), or own-sale-cap (raised to the S10 contrary sale price). NULL when there is no ask.`),
+        * * Description: What set AskValue: lowest-supported (the AskPolicy pick among the supporting indications at or above half the assessed value), prior-year-floor (S6 with floor support), ask-floor (every supporting indication lies under half the assessed value, so the ask is half the assessed value: from rule version signals-v2-2026-10-02), or own-sale-cap (an own sale at or above the assessment: no ask). NULL when there is no ask.`),
     EstSavingsAtAsk: z.number().nullable().describe(`
         * * Field Name: EstSavingsAtAsk
         * * Display Name: Est. Savings at Ask
@@ -1123,7 +1124,7 @@ export const indianataxAppealRecommendationSchema = z.object({
         * * Description: Gate: an AppealOutcome or PTABOAAppeal row exists for AssessmentYear (for a property, on any member). Shown beside the verdict, never changes it; used for prospect ranking.`),
     ExistingRep: z.string().nullable().describe(`
         * * Field Name: ExistingRep
-        * * Display Name: Existing Representative
+        * * Display Name: Existing Rep
         * * SQL Data Type: nvarchar(200)
         * * Description: Gate: the representative already on file for the subject (Owner Prospects; for a property, any member); NULL when none. Shown beside the verdict, never changes it.`),
     Exempt: z.boolean().describe(`
@@ -1158,7 +1159,7 @@ export const indianataxAppealRecommendationSchema = z.object({
         * * Default Value: getutcdate()`),
     Parcel: z.string().nullable().describe(`
         * * Field Name: Parcel
-        * * Display Name: Parcel Name
+        * * Display Name: Parcel Display
         * * SQL Data Type: nvarchar(30)`),
     Property: z.string().nullable().describe(`
         * * Field Name: Property
@@ -1465,6 +1466,236 @@ export const indianataxAppealStageSchema = z.object({
 });
 
 export type indianataxAppealStageEntityType = z.infer<typeof indianataxAppealStageSchema>;
+
+/**
+ * zod schema definition for the entity Appeal Triage Lines
+ */
+export const indianataxAppealTriageLineSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: uniqueidentifier
+        * * Default Value: newsequentialid()
+        * * Description: Primary key.`),
+    AppealTriageID: z.string().describe(`
+        * * Field Name: AppealTriageID
+        * * Display Name: Appeal Triage
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Appeal Triages (vwAppealTriages.ID)
+        * * Description: The triage row this line belongs to; deleted with it.`),
+    Side: z.union([z.literal('Against'), z.literal('Support')]).describe(`
+        * * Field Name: Side
+        * * Display Name: Side
+        * * SQL Data Type: nvarchar(8)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * Against
+    *   * Support
+        * * Description: Support = evidence for a lower value (a ground); Against = contrary evidence (a counterweight item).`),
+    Code: z.string().describe(`
+        * * Field Name: Code
+        * * Display Name: Code
+        * * SQL Data Type: nvarchar(24)
+        * * Description: Support: ASSESS, SALES, INCOME, BOARD, THRESHOLD, OWNSALE, OWNBOARD, INCREASE or PEERS. Against: OWN-SALE-AT-OR-ABOVE, NEW-IMPROVEMENT, BOARD-SUSTAINED, ASSESS-ABOVE, SALES-ABOVE or BOARD-ABOVE.`),
+    Grade: z.number().describe(`
+        * * Field Name: Grade
+        * * Display Name: Grade
+        * * SQL Data Type: tinyint
+        * * Description: Support: the ground's grade, 1 to 5. Against: the item's weight.`),
+    Tested: z.boolean().describe(`
+        * * Field Name: Tested
+        * * Display Name: Tested
+        * * SQL Data Type: bit
+        * * Description: 1 when the line feeds the likelihood: a back-tested ground, or any Against line. 0 for a ground the back-test cannot measure (income, class threshold, the increase flag).`),
+    SourceSignal: z.string().nullable().describe(`
+        * * Field Name: SourceSignal
+        * * Display Name: Source Signal
+        * * SQL Data Type: nvarchar(4)
+        * * Description: The signal (S1-S11) of the recommendation the line was read from.`),
+    IndicatedValue: z.number().nullable().describe(`
+        * * Field Name: IndicatedValue
+        * * Display Name: Indicated Value
+        * * SQL Data Type: decimal(18, 2)
+        * * Description: The source signal's indicated value, where the line reads one.`),
+    RatioToAV: z.number().nullable().describe(`
+        * * Field Name: RatioToAV
+        * * Display Name: Ratio to AV
+        * * SQL Data Type: decimal(9, 4)
+        * * Description: IndicatedValue over the recommendation's CurrentAV; stored at most 99999.9999.`),
+    ThinSimilarity: z.boolean().describe(`
+        * * Field Name: ThinSimilarity
+        * * Display Name: Thin Similarity
+        * * SQL Data Type: bit
+        * * Default Value: 0
+        * * Description: BOARD lines only: 1 when the grade was capped because fewer than 3 board decisions resemble the subject.`),
+    BelowBand: z.boolean().describe(`
+        * * Field Name: BelowBand
+        * * Display Name: Below Band
+        * * SQL Data Type: bit
+        * * Default Value: 0
+        * * Description: Support lines only: 1 when the grade rests on an indication under half the assessed value, which the verdict, floor and ask do not use.`),
+    Note: z.string().describe(`
+        * * Field Name: Note
+        * * Display Name: Note
+        * * SQL Data Type: nvarchar(400)
+        * * Description: The line in words: what was read, the grade or weight, and any cap or caveat.`),
+    __mj_CreatedAt: z.date().describe(`
+        * * Field Name: __mj_CreatedAt
+        * * Display Name: Created At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    __mj_UpdatedAt: z.date().describe(`
+        * * Field Name: __mj_UpdatedAt
+        * * Display Name: Updated At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+});
+
+export type indianataxAppealTriageLineEntityType = z.infer<typeof indianataxAppealTriageLineSchema>;
+
+/**
+ * zod schema definition for the entity Appeal Triages
+ */
+export const indianataxAppealTriageSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: uniqueidentifier
+        * * Default Value: newsequentialid()
+        * * Description: Primary key.`),
+    AppealRecommendationID: z.string().describe(`
+        * * Field Name: AppealRecommendationID
+        * * Display Name: Appeal Recommendation
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Appeal Recommendations (vwAppealRecommendations.ID)
+        * * Description: The recommendation this triage row grades. One triage row per recommendation; deleted with it.`),
+    TriageVersion: z.string().describe(`
+        * * Field Name: TriageVersion
+        * * Display Name: Triage Version
+        * * SQL Data Type: nvarchar(40)
+        * * Description: The triage rule version (TRIAGE_RULES.version) the row was computed under. It moves on any change to the triage rules.`),
+    CalibrationFittedAt: z.date().nullable().describe(`
+        * * Field Name: CalibrationFittedAt
+        * * Display Name: Calibration Fitted At
+        * * SQL Data Type: datetime2
+        * * Description: When the likelihood calibration used for this row was fitted (the fittedAt of docs/analysis/appeal-triage-calibration-<version>.json).`),
+    StrengthScore: z.number().describe(`
+        * * Field Name: StrengthScore
+        * * Display Name: Strength Score
+        * * SQL Data Type: tinyint
+        * * Description: Strength of support: the sum of the grades of every ground (its Support lines). Contrary evidence never lowers it.`),
+    StrengthMax: z.number().describe(`
+        * * Field Name: StrengthMax
+        * * Display Name: Strength Maximum
+        * * SQL Data Type: tinyint
+        * * Description: The highest StrengthScore the rule version allows (36 under triage-v1-2026-10-02).`),
+    TestedStrength: z.number().describe(`
+        * * Field Name: TestedStrength
+        * * Display Name: Tested Strength
+        * * SQL Data Type: tinyint
+        * * Description: The sum of the grades of the back-tested grounds only (Support lines with Tested = 1). The only strength figure the likelihood reads.`),
+    AgainstScore: z.number().describe(`
+        * * Field Name: AgainstScore
+        * * Display Name: Against Score
+        * * SQL Data Type: tinyint
+        * * Description: Weight against: the sum of the weights of the contrary items (its Against lines). A separate line item; it does not change StrengthScore.`),
+    AgainstLevel: z.union([z.literal('heavy'), z.literal('light'), z.literal('moderate'), z.literal('none')]).describe(`
+        * * Field Name: AgainstLevel
+        * * Display Name: Against Level
+        * * SQL Data Type: nvarchar(10)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * heavy
+    *   * light
+    *   * moderate
+    *   * none
+        * * Description: AgainstScore as a level: none (0), light (1-2), moderate (3-4), heavy (5 or more).`),
+    BoardSimilarCount: z.number().nullable().describe(`
+        * * Field Name: BoardSimilarCount
+        * * Display Name: Board Similar Count
+        * * SQL Data Type: int
+        * * Description: How many of the board decisions behind signal S7 resemble the subject (size within half to twice the subject's, effective year within 15 years, both years on record). Fewer than 3 caps the board ground at grade 2. NULL when S7 had no decision pool.`),
+    LikelihoodSoFar: z.number().nullable().describe(`
+        * * Field Name: LikelihoodSoFar
+        * * Display Name: Likelihood So Far
+        * * SQL Data Type: decimal(5, 4)
+        * * Description: The lower likelihood of a reduction: the fitted share of ALL subjects on the county's list of appeals for the calibration year, with this tested strength and weight against, that have a reduction so far. Appeals still undecided count as not reduced. Conditional on appealing.`),
+    LikelihoodDecided: z.number().nullable().describe(`
+        * * Field Name: LikelihoodDecided
+        * * Display Name: Likelihood Decided
+        * * SQL Data Type: decimal(5, 4)
+        * * Description: The upper likelihood of a reduction: the fitted share of DECIDED appeals with this tested strength and weight against that were reduced. Undecided appeals are left out. Conditional on appealing. The triage rank uses this figure.`),
+    IssueValue: z.number().nullable().describe(`
+        * * Field Name: IssueValue
+        * * Display Name: Issue Value
+        * * SQL Data Type: decimal(18, 2)
+        * * Description: The value the tax at issue is measured to: the recommendation's ask, or, where an own sale removed the ask, the ask the rule would have set from the supporting indications (IssueBasis says which). NULL when there is no supporting indication.`),
+    IssueBasis: z.union([z.literal('ask'), z.literal('ask-before-own-sale')]).nullable().describe(`
+        * * Field Name: IssueBasis
+        * * Display Name: Issue Basis
+        * * SQL Data Type: nvarchar(24)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * ask
+    *   * ask-before-own-sale
+        * * Description: ask = the recommendation's AskValue; ask-before-own-sale = the ask before the own-sale cap removed it.`),
+    TaxAtIssue: z.number().nullable().describe(`
+        * * Field Name: TaxAtIssue
+        * * Display Name: Tax At Issue
+        * * SQL Data Type: decimal(14, 2)
+        * * Description: (CurrentAV - IssueValue) x EffectiveTaxRate of the recommendation: one year of tax. NULL without an issue value or a tax rate.`),
+    AchievedShare: z.number().nullable().describe(`
+        * * Field Name: AchievedShare
+        * * Display Name: Achieved Share
+        * * SQL Data Type: decimal(6, 4)
+        * * Description: The share of the cut at the ask that decided reductions actually achieved, for an ask of this depth: the calibration file's achievedShare.byDepth median for the band of (CurrentAV - IssueValue) / CurrentAV, capped at 1. NULL without an issue value.`),
+    ExpectedSavingsLow: z.number().nullable().describe(`
+        * * Field Name: ExpectedSavingsLow
+        * * Display Name: Expected Savings Low
+        * * SQL Data Type: decimal(14, 2)
+        * * Description: TaxAtIssue x AchievedShare x LikelihoodSoFar.`),
+    ExpectedSavingsBase: z.number().nullable().describe(`
+        * * Field Name: ExpectedSavingsBase
+        * * Display Name: Expected Savings Base
+        * * SQL Data Type: decimal(14, 2)
+        * * Description: TaxAtIssue x AchievedShare x LikelihoodDecided. The triage rank orders by this figure.`),
+    TriageRank: z.number().nullable().describe(`
+        * * Field Name: TriageRank
+        * * Display Name: Triage Rank
+        * * SQL Data Type: int
+        * * Description: 1 = the highest ExpectedSavingsBase among the year's current recommendations. NULL when ExpectedSavingsBase is NULL.`),
+    GeneratedAt: z.date().describe(`
+        * * Field Name: GeneratedAt
+        * * Display Name: Generated At
+        * * SQL Data Type: datetime2
+        * * Description: When build-appeal-triage.js wrote the row.`),
+    WorkableRank: z.number().nullable().describe(`
+        * * Field Name: WorkableRank
+        * * Display Name: Workable Rank
+        * * SQL Data Type: int
+        * * Description: 1 = the highest ExpectedSavingsBase among the year's current recommendations that can be worked (NotWorkableReason IS NULL). NULL when the subject is not workable or has no expected savings.`),
+    NotWorkableReason: z.union([z.literal('already-appealed'), z.literal('exempt')]).nullable().describe(`
+        * * Field Name: NotWorkableReason
+        * * Display Name: Not Workable Reason
+        * * SQL Data Type: nvarchar(20)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * already-appealed
+    *   * exempt
+        * * Description: Why the subject cannot be worked whatever its strength: exempt (an exemption on record) or already-appealed (an appeal already on file for the year, from the board record). NULL = workable. Representation by another firm is not a reason.`),
+    __mj_CreatedAt: z.date().describe(`
+        * * Field Name: __mj_CreatedAt
+        * * Display Name: Created At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    __mj_UpdatedAt: z.date().describe(`
+        * * Field Name: __mj_UpdatedAt
+        * * Display Name: Updated At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+});
+
+export type indianataxAppealTriageEntityType = z.infer<typeof indianataxAppealTriageSchema>;
 
 /**
  * zod schema definition for the entity APRA Request Events
@@ -15057,7 +15288,7 @@ export class indianataxAppealRecommendationEntity extends BaseEntity<indianataxA
 
     /**
     * * Field Name: IsCurrent
-    * * Display Name: Current
+    * * Display Name: Is Current
     * * SQL Data Type: bit
     * * Default Value: 1
     * * Description: 1 for the one current row per subject, year and methodology version (filtered unique indexes); older rows are kept as history with 0.
@@ -15312,15 +15543,16 @@ export class indianataxAppealRecommendationEntity extends BaseEntity<indianataxA
     * * SQL Data Type: nvarchar(20)
     * * Value List Type: List
     * * Possible Values 
+    *   * ask-floor
     *   * lowest-supported
     *   * own-sale-cap
     *   * prior-year-floor
-    * * Description: What set AskValue: lowest-supported (the AskPolicy pick), prior-year-floor (S6 with floor support), or own-sale-cap (raised to the S10 contrary sale price). NULL when there is no ask.
+    * * Description: What set AskValue: lowest-supported (the AskPolicy pick among the supporting indications at or above half the assessed value), prior-year-floor (S6 with floor support), ask-floor (every supporting indication lies under half the assessed value, so the ask is half the assessed value: from rule version signals-v2-2026-10-02), or own-sale-cap (an own sale at or above the assessment: no ask). NULL when there is no ask.
     */
-    get AskBasis(): 'lowest-supported' | 'own-sale-cap' | 'prior-year-floor' | null {
+    get AskBasis(): 'ask-floor' | 'lowest-supported' | 'own-sale-cap' | 'prior-year-floor' | null {
         return this.Get('AskBasis');
     }
-    set AskBasis(value: 'lowest-supported' | 'own-sale-cap' | 'prior-year-floor' | null) {
+    set AskBasis(value: 'ask-floor' | 'lowest-supported' | 'own-sale-cap' | 'prior-year-floor' | null) {
         this.Set('AskBasis', value);
     }
 
@@ -15410,7 +15642,7 @@ export class indianataxAppealRecommendationEntity extends BaseEntity<indianataxA
 
     /**
     * * Field Name: ExistingRep
-    * * Display Name: Existing Representative
+    * * Display Name: Existing Rep
     * * SQL Data Type: nvarchar(200)
     * * Description: Gate: the representative already on file for the subject (Owner Prospects; for a property, any member); NULL when none. Shown beside the verdict, never changes it.
     */
@@ -15495,7 +15727,7 @@ export class indianataxAppealRecommendationEntity extends BaseEntity<indianataxA
 
     /**
     * * Field Name: Parcel
-    * * Display Name: Parcel Name
+    * * Display Name: Parcel Display
     * * SQL Data Type: nvarchar(30)
     */
     get Parcel(): string | null {
@@ -16219,6 +16451,576 @@ export class indianataxAppealStageEntity extends BaseEntity<indianataxAppealStag
     */
     get SourceDocument(): string | null {
         return this.Get('SourceDocument');
+    }
+}
+
+
+/**
+ * Appeal Triage Lines - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: AppealTriageLine
+ * * Base View: vwAppealTriageLines
+ * * @description The line items behind an AppealTriage row: one Support line per ground that grades above 0, one Against line per contrary item. StrengthScore is the sum of the Support grades; AgainstScore is the sum of the Against grades.
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Appeal Triage Lines')
+export class indianataxAppealTriageLineEntity extends BaseEntity<indianataxAppealTriageLineEntityType> {
+    /**
+    * Loads the Appeal Triage Lines record from the database
+    * @param ID: string - primary key value to load the Appeal Triage Lines record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxAppealTriageLineEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: uniqueidentifier
+    * * Default Value: newsequentialid()
+    * * Description: Primary key.
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: AppealTriageID
+    * * Display Name: Appeal Triage
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Appeal Triages (vwAppealTriages.ID)
+    * * Description: The triage row this line belongs to; deleted with it.
+    */
+    get AppealTriageID(): string {
+        return this.Get('AppealTriageID');
+    }
+    set AppealTriageID(value: string) {
+        this.Set('AppealTriageID', value);
+    }
+
+    /**
+    * * Field Name: Side
+    * * Display Name: Side
+    * * SQL Data Type: nvarchar(8)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * Against
+    *   * Support
+    * * Description: Support = evidence for a lower value (a ground); Against = contrary evidence (a counterweight item).
+    */
+    get Side(): 'Against' | 'Support' {
+        return this.Get('Side');
+    }
+    set Side(value: 'Against' | 'Support') {
+        this.Set('Side', value);
+    }
+
+    /**
+    * * Field Name: Code
+    * * Display Name: Code
+    * * SQL Data Type: nvarchar(24)
+    * * Description: Support: ASSESS, SALES, INCOME, BOARD, THRESHOLD, OWNSALE, OWNBOARD, INCREASE or PEERS. Against: OWN-SALE-AT-OR-ABOVE, NEW-IMPROVEMENT, BOARD-SUSTAINED, ASSESS-ABOVE, SALES-ABOVE or BOARD-ABOVE.
+    */
+    get Code(): string {
+        return this.Get('Code');
+    }
+    set Code(value: string) {
+        this.Set('Code', value);
+    }
+
+    /**
+    * * Field Name: Grade
+    * * Display Name: Grade
+    * * SQL Data Type: tinyint
+    * * Description: Support: the ground's grade, 1 to 5. Against: the item's weight.
+    */
+    get Grade(): number {
+        return this.Get('Grade');
+    }
+    set Grade(value: number) {
+        this.Set('Grade', value);
+    }
+
+    /**
+    * * Field Name: Tested
+    * * Display Name: Tested
+    * * SQL Data Type: bit
+    * * Description: 1 when the line feeds the likelihood: a back-tested ground, or any Against line. 0 for a ground the back-test cannot measure (income, class threshold, the increase flag).
+    */
+    get Tested(): boolean {
+        return this.Get('Tested');
+    }
+    set Tested(value: boolean) {
+        this.Set('Tested', value);
+    }
+
+    /**
+    * * Field Name: SourceSignal
+    * * Display Name: Source Signal
+    * * SQL Data Type: nvarchar(4)
+    * * Description: The signal (S1-S11) of the recommendation the line was read from.
+    */
+    get SourceSignal(): string | null {
+        return this.Get('SourceSignal');
+    }
+    set SourceSignal(value: string | null) {
+        this.Set('SourceSignal', value);
+    }
+
+    /**
+    * * Field Name: IndicatedValue
+    * * Display Name: Indicated Value
+    * * SQL Data Type: decimal(18, 2)
+    * * Description: The source signal's indicated value, where the line reads one.
+    */
+    get IndicatedValue(): number | null {
+        return this.Get('IndicatedValue');
+    }
+    set IndicatedValue(value: number | null) {
+        this.Set('IndicatedValue', value);
+    }
+
+    /**
+    * * Field Name: RatioToAV
+    * * Display Name: Ratio to AV
+    * * SQL Data Type: decimal(9, 4)
+    * * Description: IndicatedValue over the recommendation's CurrentAV; stored at most 99999.9999.
+    */
+    get RatioToAV(): number | null {
+        return this.Get('RatioToAV');
+    }
+    set RatioToAV(value: number | null) {
+        this.Set('RatioToAV', value);
+    }
+
+    /**
+    * * Field Name: ThinSimilarity
+    * * Display Name: Thin Similarity
+    * * SQL Data Type: bit
+    * * Default Value: 0
+    * * Description: BOARD lines only: 1 when the grade was capped because fewer than 3 board decisions resemble the subject.
+    */
+    get ThinSimilarity(): boolean {
+        return this.Get('ThinSimilarity');
+    }
+    set ThinSimilarity(value: boolean) {
+        this.Set('ThinSimilarity', value);
+    }
+
+    /**
+    * * Field Name: BelowBand
+    * * Display Name: Below Band
+    * * SQL Data Type: bit
+    * * Default Value: 0
+    * * Description: Support lines only: 1 when the grade rests on an indication under half the assessed value, which the verdict, floor and ask do not use.
+    */
+    get BelowBand(): boolean {
+        return this.Get('BelowBand');
+    }
+    set BelowBand(value: boolean) {
+        this.Set('BelowBand', value);
+    }
+
+    /**
+    * * Field Name: Note
+    * * Display Name: Note
+    * * SQL Data Type: nvarchar(400)
+    * * Description: The line in words: what was read, the grade or weight, and any cap or caveat.
+    */
+    get Note(): string {
+        return this.Get('Note');
+    }
+    set Note(value: string) {
+        this.Set('Note', value);
+    }
+
+    /**
+    * * Field Name: __mj_CreatedAt
+    * * Display Name: Created At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_CreatedAt(): Date {
+        return this.Get('__mj_CreatedAt');
+    }
+
+    /**
+    * * Field Name: __mj_UpdatedAt
+    * * Display Name: Updated At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_UpdatedAt(): Date {
+        return this.Get('__mj_UpdatedAt');
+    }
+}
+
+
+/**
+ * Appeal Triages - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: AppealTriage
+ * * Base View: vwAppealTriages
+ * * @description One row per current appeal recommendation that could be evaluated: the graded strength of support, the separate weight against, two likelihood figures, the tax at issue and the expected savings, and a triage rank. A layer over the recommendation: it never changes the verdict, the floor or the ask. Practitioner only. Rebuilt whole by Indiana_Tax_Expert/scripts/build-appeal-triage.js; rule owner mj-indiana-tax packages/core/src/recommend/triage-rules.ts.
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Appeal Triages')
+export class indianataxAppealTriageEntity extends BaseEntity<indianataxAppealTriageEntityType> {
+    /**
+    * Loads the Appeal Triages record from the database
+    * @param ID: string - primary key value to load the Appeal Triages record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxAppealTriageEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: uniqueidentifier
+    * * Default Value: newsequentialid()
+    * * Description: Primary key.
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: AppealRecommendationID
+    * * Display Name: Appeal Recommendation
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Appeal Recommendations (vwAppealRecommendations.ID)
+    * * Description: The recommendation this triage row grades. One triage row per recommendation; deleted with it.
+    */
+    get AppealRecommendationID(): string {
+        return this.Get('AppealRecommendationID');
+    }
+    set AppealRecommendationID(value: string) {
+        this.Set('AppealRecommendationID', value);
+    }
+
+    /**
+    * * Field Name: TriageVersion
+    * * Display Name: Triage Version
+    * * SQL Data Type: nvarchar(40)
+    * * Description: The triage rule version (TRIAGE_RULES.version) the row was computed under. It moves on any change to the triage rules.
+    */
+    get TriageVersion(): string {
+        return this.Get('TriageVersion');
+    }
+    set TriageVersion(value: string) {
+        this.Set('TriageVersion', value);
+    }
+
+    /**
+    * * Field Name: CalibrationFittedAt
+    * * Display Name: Calibration Fitted At
+    * * SQL Data Type: datetime2
+    * * Description: When the likelihood calibration used for this row was fitted (the fittedAt of docs/analysis/appeal-triage-calibration-<version>.json).
+    */
+    get CalibrationFittedAt(): Date | null {
+        return this.Get('CalibrationFittedAt');
+    }
+    set CalibrationFittedAt(value: Date | null) {
+        this.Set('CalibrationFittedAt', value);
+    }
+
+    /**
+    * * Field Name: StrengthScore
+    * * Display Name: Strength Score
+    * * SQL Data Type: tinyint
+    * * Description: Strength of support: the sum of the grades of every ground (its Support lines). Contrary evidence never lowers it.
+    */
+    get StrengthScore(): number {
+        return this.Get('StrengthScore');
+    }
+    set StrengthScore(value: number) {
+        this.Set('StrengthScore', value);
+    }
+
+    /**
+    * * Field Name: StrengthMax
+    * * Display Name: Strength Maximum
+    * * SQL Data Type: tinyint
+    * * Description: The highest StrengthScore the rule version allows (36 under triage-v1-2026-10-02).
+    */
+    get StrengthMax(): number {
+        return this.Get('StrengthMax');
+    }
+    set StrengthMax(value: number) {
+        this.Set('StrengthMax', value);
+    }
+
+    /**
+    * * Field Name: TestedStrength
+    * * Display Name: Tested Strength
+    * * SQL Data Type: tinyint
+    * * Description: The sum of the grades of the back-tested grounds only (Support lines with Tested = 1). The only strength figure the likelihood reads.
+    */
+    get TestedStrength(): number {
+        return this.Get('TestedStrength');
+    }
+    set TestedStrength(value: number) {
+        this.Set('TestedStrength', value);
+    }
+
+    /**
+    * * Field Name: AgainstScore
+    * * Display Name: Against Score
+    * * SQL Data Type: tinyint
+    * * Description: Weight against: the sum of the weights of the contrary items (its Against lines). A separate line item; it does not change StrengthScore.
+    */
+    get AgainstScore(): number {
+        return this.Get('AgainstScore');
+    }
+    set AgainstScore(value: number) {
+        this.Set('AgainstScore', value);
+    }
+
+    /**
+    * * Field Name: AgainstLevel
+    * * Display Name: Against Level
+    * * SQL Data Type: nvarchar(10)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * heavy
+    *   * light
+    *   * moderate
+    *   * none
+    * * Description: AgainstScore as a level: none (0), light (1-2), moderate (3-4), heavy (5 or more).
+    */
+    get AgainstLevel(): 'heavy' | 'light' | 'moderate' | 'none' {
+        return this.Get('AgainstLevel');
+    }
+    set AgainstLevel(value: 'heavy' | 'light' | 'moderate' | 'none') {
+        this.Set('AgainstLevel', value);
+    }
+
+    /**
+    * * Field Name: BoardSimilarCount
+    * * Display Name: Board Similar Count
+    * * SQL Data Type: int
+    * * Description: How many of the board decisions behind signal S7 resemble the subject (size within half to twice the subject's, effective year within 15 years, both years on record). Fewer than 3 caps the board ground at grade 2. NULL when S7 had no decision pool.
+    */
+    get BoardSimilarCount(): number | null {
+        return this.Get('BoardSimilarCount');
+    }
+    set BoardSimilarCount(value: number | null) {
+        this.Set('BoardSimilarCount', value);
+    }
+
+    /**
+    * * Field Name: LikelihoodSoFar
+    * * Display Name: Likelihood So Far
+    * * SQL Data Type: decimal(5, 4)
+    * * Description: The lower likelihood of a reduction: the fitted share of ALL subjects on the county's list of appeals for the calibration year, with this tested strength and weight against, that have a reduction so far. Appeals still undecided count as not reduced. Conditional on appealing.
+    */
+    get LikelihoodSoFar(): number | null {
+        return this.Get('LikelihoodSoFar');
+    }
+    set LikelihoodSoFar(value: number | null) {
+        this.Set('LikelihoodSoFar', value);
+    }
+
+    /**
+    * * Field Name: LikelihoodDecided
+    * * Display Name: Likelihood Decided
+    * * SQL Data Type: decimal(5, 4)
+    * * Description: The upper likelihood of a reduction: the fitted share of DECIDED appeals with this tested strength and weight against that were reduced. Undecided appeals are left out. Conditional on appealing. The triage rank uses this figure.
+    */
+    get LikelihoodDecided(): number | null {
+        return this.Get('LikelihoodDecided');
+    }
+    set LikelihoodDecided(value: number | null) {
+        this.Set('LikelihoodDecided', value);
+    }
+
+    /**
+    * * Field Name: IssueValue
+    * * Display Name: Issue Value
+    * * SQL Data Type: decimal(18, 2)
+    * * Description: The value the tax at issue is measured to: the recommendation's ask, or, where an own sale removed the ask, the ask the rule would have set from the supporting indications (IssueBasis says which). NULL when there is no supporting indication.
+    */
+    get IssueValue(): number | null {
+        return this.Get('IssueValue');
+    }
+    set IssueValue(value: number | null) {
+        this.Set('IssueValue', value);
+    }
+
+    /**
+    * * Field Name: IssueBasis
+    * * Display Name: Issue Basis
+    * * SQL Data Type: nvarchar(24)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * ask
+    *   * ask-before-own-sale
+    * * Description: ask = the recommendation's AskValue; ask-before-own-sale = the ask before the own-sale cap removed it.
+    */
+    get IssueBasis(): 'ask' | 'ask-before-own-sale' | null {
+        return this.Get('IssueBasis');
+    }
+    set IssueBasis(value: 'ask' | 'ask-before-own-sale' | null) {
+        this.Set('IssueBasis', value);
+    }
+
+    /**
+    * * Field Name: TaxAtIssue
+    * * Display Name: Tax At Issue
+    * * SQL Data Type: decimal(14, 2)
+    * * Description: (CurrentAV - IssueValue) x EffectiveTaxRate of the recommendation: one year of tax. NULL without an issue value or a tax rate.
+    */
+    get TaxAtIssue(): number | null {
+        return this.Get('TaxAtIssue');
+    }
+    set TaxAtIssue(value: number | null) {
+        this.Set('TaxAtIssue', value);
+    }
+
+    /**
+    * * Field Name: AchievedShare
+    * * Display Name: Achieved Share
+    * * SQL Data Type: decimal(6, 4)
+    * * Description: The share of the cut at the ask that decided reductions actually achieved, for an ask of this depth: the calibration file's achievedShare.byDepth median for the band of (CurrentAV - IssueValue) / CurrentAV, capped at 1. NULL without an issue value.
+    */
+    get AchievedShare(): number | null {
+        return this.Get('AchievedShare');
+    }
+    set AchievedShare(value: number | null) {
+        this.Set('AchievedShare', value);
+    }
+
+    /**
+    * * Field Name: ExpectedSavingsLow
+    * * Display Name: Expected Savings Low
+    * * SQL Data Type: decimal(14, 2)
+    * * Description: TaxAtIssue x AchievedShare x LikelihoodSoFar.
+    */
+    get ExpectedSavingsLow(): number | null {
+        return this.Get('ExpectedSavingsLow');
+    }
+    set ExpectedSavingsLow(value: number | null) {
+        this.Set('ExpectedSavingsLow', value);
+    }
+
+    /**
+    * * Field Name: ExpectedSavingsBase
+    * * Display Name: Expected Savings Base
+    * * SQL Data Type: decimal(14, 2)
+    * * Description: TaxAtIssue x AchievedShare x LikelihoodDecided. The triage rank orders by this figure.
+    */
+    get ExpectedSavingsBase(): number | null {
+        return this.Get('ExpectedSavingsBase');
+    }
+    set ExpectedSavingsBase(value: number | null) {
+        this.Set('ExpectedSavingsBase', value);
+    }
+
+    /**
+    * * Field Name: TriageRank
+    * * Display Name: Triage Rank
+    * * SQL Data Type: int
+    * * Description: 1 = the highest ExpectedSavingsBase among the year's current recommendations. NULL when ExpectedSavingsBase is NULL.
+    */
+    get TriageRank(): number | null {
+        return this.Get('TriageRank');
+    }
+    set TriageRank(value: number | null) {
+        this.Set('TriageRank', value);
+    }
+
+    /**
+    * * Field Name: GeneratedAt
+    * * Display Name: Generated At
+    * * SQL Data Type: datetime2
+    * * Description: When build-appeal-triage.js wrote the row.
+    */
+    get GeneratedAt(): Date {
+        return this.Get('GeneratedAt');
+    }
+    set GeneratedAt(value: Date) {
+        this.Set('GeneratedAt', value);
+    }
+
+    /**
+    * * Field Name: WorkableRank
+    * * Display Name: Workable Rank
+    * * SQL Data Type: int
+    * * Description: 1 = the highest ExpectedSavingsBase among the year's current recommendations that can be worked (NotWorkableReason IS NULL). NULL when the subject is not workable or has no expected savings.
+    */
+    get WorkableRank(): number | null {
+        return this.Get('WorkableRank');
+    }
+    set WorkableRank(value: number | null) {
+        this.Set('WorkableRank', value);
+    }
+
+    /**
+    * * Field Name: NotWorkableReason
+    * * Display Name: Not Workable Reason
+    * * SQL Data Type: nvarchar(20)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * already-appealed
+    *   * exempt
+    * * Description: Why the subject cannot be worked whatever its strength: exempt (an exemption on record) or already-appealed (an appeal already on file for the year, from the board record). NULL = workable. Representation by another firm is not a reason.
+    */
+    get NotWorkableReason(): 'already-appealed' | 'exempt' | null {
+        return this.Get('NotWorkableReason');
+    }
+    set NotWorkableReason(value: 'already-appealed' | 'exempt' | null) {
+        this.Set('NotWorkableReason', value);
+    }
+
+    /**
+    * * Field Name: __mj_CreatedAt
+    * * Display Name: Created At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_CreatedAt(): Date {
+        return this.Get('__mj_CreatedAt');
+    }
+
+    /**
+    * * Field Name: __mj_UpdatedAt
+    * * Display Name: Updated At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_UpdatedAt(): Date {
+        return this.Get('__mj_UpdatedAt');
     }
 }
 

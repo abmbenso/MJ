@@ -28,6 +28,8 @@ import { indianataxAppealRecommendationFormComponent } from "./Entities/indianat
 import { indianataxAppealStagePlaybookNoteFormComponent } from "./Entities/indianataxAppealStagePlaybookNote/indianataxappealstageplaybooknote.form.component";
 import { indianataxAppealStageStatuteFormComponent } from "./Entities/indianataxAppealStageStatute/indianataxappealstagestatute.form.component";
 import { indianataxAppealStageFormComponent } from "./Entities/indianataxAppealStage/indianataxappealstage.form.component";
+import { indianataxAppealTriageLineFormComponent } from "./Entities/indianataxAppealTriageLine/indianataxappealtriageline.form.component";
+import { indianataxAppealTriageFormComponent } from "./Entities/indianataxAppealTriage/indianataxappealtriage.form.component";
 import { indianataxAPRARequestEventFormComponent } from "./Entities/indianataxAPRARequestEvent/indianataxaprarequestevent.form.component";
 import { indianataxAPRARequestFormComponent } from "./Entities/indianataxAPRARequest/indianataxaprarequest.form.component";
 import { indianataxAPRAResponseFileFormComponent } from "./Entities/indianataxAPRAResponseFile/indianataxapraresponsefile.form.component";
@@ -135,13 +137,13 @@ declarations: [
     indianataxAppealStagePlaybookNoteFormComponent,
     indianataxAppealStageStatuteFormComponent,
     indianataxAppealStageFormComponent,
+    indianataxAppealTriageLineFormComponent,
+    indianataxAppealTriageFormComponent,
     indianataxAPRARequestEventFormComponent,
     indianataxAPRARequestFormComponent,
     indianataxAPRAResponseFileFormComponent,
     indianataxAssessmentNoticeFormComponent,
-    indianataxAssessmentFormComponent,
-    indianataxBoardDecisionFormComponent,
-    indianataxCardImprovementFormComponent],
+    indianataxAssessmentFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -158,6 +160,8 @@ export class GeneratedForms_SubModule_0 { }
 
 @NgModule({
 declarations: [
+    indianataxBoardDecisionFormComponent,
+    indianataxCardImprovementFormComponent,
     indianataxCardNoteFormComponent,
     indianataxCardSummaryFormComponent,
     indianataxCardValuationColumnFormComponent,
@@ -175,9 +179,7 @@ declarations: [
     indianataxComparableAssessmentSetFormComponent,
     indianataxCountyFormComponent,
     indianataxCountyAssessmentCycleFormComponent,
-    indianataxCountyAssessorImprovementSegmentFormComponent,
-    indianataxCountyAssessorImprovementFormComponent,
-    indianataxCountyAssessorRecordFormComponent],
+    indianataxCountyAssessorImprovementSegmentFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -194,6 +196,8 @@ export class GeneratedForms_SubModule_1 { }
 
 @NgModule({
 declarations: [
+    indianataxCountyAssessorImprovementFormComponent,
+    indianataxCountyAssessorRecordFormComponent,
     indianataxCountyAssessorSaleHistoryFormComponent,
     indianataxCountyContactFormComponent,
     indianataxCountyResourceFormComponent,
@@ -211,9 +215,7 @@ declarations: [
     indianataxIBTRDecisionCitationFormComponent,
     indianataxIBTRDecisionHoldingFormComponent,
     indianataxIBTRDecisionIssueFormComponent,
-    indianataxIBTRDecisionPartyFormComponent,
-    indianataxJurisdictionDeadlineAnchorFormComponent,
-    indianataxLegalAuthorityFormComponent],
+    indianataxIBTRDecisionPartyFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -230,6 +232,8 @@ export class GeneratedForms_SubModule_2 { }
 
 @NgModule({
 declarations: [
+    indianataxJurisdictionDeadlineAnchorFormComponent,
+    indianataxLegalAuthorityFormComponent,
     indianataxLegalAuthorityChunkFormComponent,
     indianataxLegalAuthoritySectionFormComponent,
     indianataxMarketAssumptionFormComponent,
@@ -247,9 +251,7 @@ declarations: [
     indianataxPropertyParcelFormComponent,
     indianataxPropertySuggestionEvidenceFormComponent,
     indianataxProspectActivityFormComponent,
-    indianataxProspectContactFormComponent,
-    indianataxProspectParcelFormComponent,
-    indianataxProspectSnapshotFormComponent],
+    indianataxProspectContactFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -266,6 +268,8 @@ export class GeneratedForms_SubModule_3 { }
 
 @NgModule({
 declarations: [
+    indianataxProspectParcelFormComponent,
+    indianataxProspectSnapshotFormComponent,
     indianataxProspectTaskFormComponent,
     indianataxProspectFormComponent,
     indianataxPTABOAAppealFormComponent,
@@ -283,9 +287,7 @@ declarations: [
     bigboxretailvwStoreYearFormComponent,
     bigboxretailStoreFormComponent,
     indianataxTaxAdjustmentFormComponent,
-    indianataxTaxBillFormComponent,
-    indianataxTaxCourtCaseFormComponent,
-    indianataxTaxCourtIBTRLinkFormComponent],
+    indianataxTaxBillFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -302,6 +304,8 @@ export class GeneratedForms_SubModule_4 { }
 
 @NgModule({
 declarations: [
+    indianataxTaxCourtCaseFormComponent,
+    indianataxTaxCourtIBTRLinkFormComponent,
     indianataxTaxHistoryYearFormComponent,
     indianataxValuationAnalysisFormComponent,
     indianataxValuationCompFormComponent],

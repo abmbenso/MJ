@@ -17,7 +17,7 @@ import { MaxLength } from 'class-validator';
 import * as mj_core_schema_server_object_types from '@memberjunction/server'
 
 
-import { indianataxAdjustmentCodeEntity, indianataxAppealAnalysisEntity, indianataxAppealAnalysisAssumptionEntity, indianataxAppealAnalysisCompDecisionEntity, indianataxAppealAnalysisIndicationEntity, indianataxAppealLeadEntity, indianataxAppealOutcomeEntity, indianataxAppealRecommendationParcelEntity, indianataxAppealRecommendationSignalEntity, indianataxAppealRecommendationEntity, indianataxAppealStagePlaybookNoteEntity, indianataxAppealStageStatuteEntity, indianataxAppealStageEntity, indianataxAPRARequestEventEntity, indianataxAPRARequestEntity, indianataxAPRAResponseFileEntity, indianataxAssessmentNoticeEntity, indianataxAssessmentEntity, indianataxBoardDecisionEntity, indianataxCardImprovementEntity, indianataxCardNoteEntity, indianataxCardSummaryEntity, indianataxCardValuationColumnEntity, indianataxClientAppealStatusEntity, indianataxClientAppealEntity, indianataxClientAuthorizationEntity, indianataxClientContactEntity, indianataxClientImportEntity, indianataxClientPropertyEntity, indianataxClientTaskEntity, indianataxClientEntity, indianataxCoStarIncomeInputEntity, indianataxCoStarPropertyEntity, indianataxComparableAssessmentMemberEntity, indianataxComparableAssessmentSetEntity, indianataxCountyEntity, indianataxCountyAssessmentCycleEntity, indianataxCountyAssessorImprovementSegmentEntity, indianataxCountyAssessorImprovementEntity, indianataxCountyAssessorRecordEntity, indianataxCountyAssessorSaleHistoryEntity, indianataxCountyContactEntity, indianataxCountyResourceEntity, indianataxDataSourceEntity, indianataxDLGFBuildingDetailEntity, indianataxDLGFBuildingEntity, indianataxDLGFImprovementEntity, indianataxDLGFLandEntity, indianataxDocumentAcquisitionEntity, indianataxDocumentCatalogEntity, indianataxFairAndAccurateLeadEntity, indianataxFormCatalogEntity, indianataxIBTRAppealEntity, indianataxIBTRDecisionChunkEntity, indianataxIBTRDecisionCitationEntity, indianataxIBTRDecisionHoldingEntity, indianataxIBTRDecisionIssueEntity, indianataxIBTRDecisionPartyEntity, indianataxJurisdictionDeadlineAnchorEntity, indianataxLegalAuthorityEntity, indianataxLegalAuthorityChunkEntity, indianataxLegalAuthoritySectionEntity, indianataxMarketAssumptionEntity, indianataxOwnerPortfolioParcelEntity, indianataxOwnerPortfolioRunEntity, indianataxOwnerPortfolioEntity, bigboxretailParcelBurdenShiftEntity, indianataxParcelIndexEntity, bigboxretailParcelSettlementEntity, bigboxretailParcelTransferEntity, indianataxParcelYearHeadlineEntity, indianataxParcelEntity, indianataxPropertyEntity, indianataxPropertyClassMapEntity, indianataxPropertyParcelEntity, indianataxPropertySuggestionEvidenceEntity, indianataxProspectActivityEntity, indianataxProspectContactEntity, indianataxProspectParcelEntity, indianataxProspectSnapshotEntity, indianataxProspectTaskEntity, indianataxProspectEntity, indianataxPTABOAAppealEntity, indianataxResearchTaskEntity, indianataxSaleConveyanceMemberEntity, indianataxSaleConveyanceEntity, indianataxSaleReassessmentScenarioProbabilityEntity, indianataxSaleTransactionEntity, indianataxSourceDocumentEntity, indianataxSourceRegistryEntity, indianataxStatuteSectionEntity, bigboxretailvwStoreAnalysisEntity, bigboxretailStoreAssessmentEntity, bigboxretailStoreTaxEntity, bigboxretailvwStoreYearEntity, bigboxretailStoreEntity, indianataxTaxAdjustmentEntity, indianataxTaxBillEntity, indianataxTaxCourtCaseEntity, indianataxTaxCourtIBTRLinkEntity, indianataxTaxHistoryYearEntity, indianataxValuationAnalysisEntity, indianataxValuationCompEntity } from 'mj_generatedentities';
+import { indianataxAdjustmentCodeEntity, indianataxAppealAnalysisEntity, indianataxAppealAnalysisAssumptionEntity, indianataxAppealAnalysisCompDecisionEntity, indianataxAppealAnalysisIndicationEntity, indianataxAppealLeadEntity, indianataxAppealOutcomeEntity, indianataxAppealRecommendationParcelEntity, indianataxAppealRecommendationSignalEntity, indianataxAppealRecommendationEntity, indianataxAppealStagePlaybookNoteEntity, indianataxAppealStageStatuteEntity, indianataxAppealStageEntity, indianataxAppealTriageLineEntity, indianataxAppealTriageEntity, indianataxAPRARequestEventEntity, indianataxAPRARequestEntity, indianataxAPRAResponseFileEntity, indianataxAssessmentNoticeEntity, indianataxAssessmentEntity, indianataxBoardDecisionEntity, indianataxCardImprovementEntity, indianataxCardNoteEntity, indianataxCardSummaryEntity, indianataxCardValuationColumnEntity, indianataxClientAppealStatusEntity, indianataxClientAppealEntity, indianataxClientAuthorizationEntity, indianataxClientContactEntity, indianataxClientImportEntity, indianataxClientPropertyEntity, indianataxClientTaskEntity, indianataxClientEntity, indianataxCoStarIncomeInputEntity, indianataxCoStarPropertyEntity, indianataxComparableAssessmentMemberEntity, indianataxComparableAssessmentSetEntity, indianataxCountyEntity, indianataxCountyAssessmentCycleEntity, indianataxCountyAssessorImprovementSegmentEntity, indianataxCountyAssessorImprovementEntity, indianataxCountyAssessorRecordEntity, indianataxCountyAssessorSaleHistoryEntity, indianataxCountyContactEntity, indianataxCountyResourceEntity, indianataxDataSourceEntity, indianataxDLGFBuildingDetailEntity, indianataxDLGFBuildingEntity, indianataxDLGFImprovementEntity, indianataxDLGFLandEntity, indianataxDocumentAcquisitionEntity, indianataxDocumentCatalogEntity, indianataxFairAndAccurateLeadEntity, indianataxFormCatalogEntity, indianataxIBTRAppealEntity, indianataxIBTRDecisionChunkEntity, indianataxIBTRDecisionCitationEntity, indianataxIBTRDecisionHoldingEntity, indianataxIBTRDecisionIssueEntity, indianataxIBTRDecisionPartyEntity, indianataxJurisdictionDeadlineAnchorEntity, indianataxLegalAuthorityEntity, indianataxLegalAuthorityChunkEntity, indianataxLegalAuthoritySectionEntity, indianataxMarketAssumptionEntity, indianataxOwnerPortfolioParcelEntity, indianataxOwnerPortfolioRunEntity, indianataxOwnerPortfolioEntity, bigboxretailParcelBurdenShiftEntity, indianataxParcelIndexEntity, bigboxretailParcelSettlementEntity, bigboxretailParcelTransferEntity, indianataxParcelYearHeadlineEntity, indianataxParcelEntity, indianataxPropertyEntity, indianataxPropertyClassMapEntity, indianataxPropertyParcelEntity, indianataxPropertySuggestionEvidenceEntity, indianataxProspectActivityEntity, indianataxProspectContactEntity, indianataxProspectParcelEntity, indianataxProspectSnapshotEntity, indianataxProspectTaskEntity, indianataxProspectEntity, indianataxPTABOAAppealEntity, indianataxResearchTaskEntity, indianataxSaleConveyanceMemberEntity, indianataxSaleConveyanceEntity, indianataxSaleReassessmentScenarioProbabilityEntity, indianataxSaleTransactionEntity, indianataxSourceDocumentEntity, indianataxSourceRegistryEntity, indianataxStatuteSectionEntity, bigboxretailvwStoreAnalysisEntity, bigboxretailStoreAssessmentEntity, bigboxretailStoreTaxEntity, bigboxretailvwStoreYearEntity, bigboxretailStoreEntity, indianataxTaxAdjustmentEntity, indianataxTaxBillEntity, indianataxTaxCourtCaseEntity, indianataxTaxCourtIBTRLinkEntity, indianataxTaxHistoryYearEntity, indianataxValuationAnalysisEntity, indianataxValuationCompEntity } from 'mj_generatedentities';
     
 
 //****************************************************************************
@@ -2525,7 +2525,7 @@ export class indianataxAppealRecommendation_ {
     @MaxLength(16)
     AskPolicy: string;
         
-    @Field({nullable: true, description: `What set AskValue: lowest-supported (the AskPolicy pick), prior-year-floor (S6 with floor support), or own-sale-cap (raised to the S10 contrary sale price). NULL when there is no ask.`}) 
+    @Field({nullable: true, description: `What set AskValue: lowest-supported (the AskPolicy pick among the supporting indications at or above half the assessed value), prior-year-floor (S6 with floor support), ask-floor (every supporting indication lies under half the assessed value, so the ask is half the assessed value: from rule version signals-v2-2026-10-02), or own-sale-cap (an own sale at or above the assessment: no ask). NULL when there is no ask.`}) 
     @MaxLength(20)
     AskBasis?: string;
         
@@ -2583,6 +2583,9 @@ export class indianataxAppealRecommendation_ {
     
     @Field(() => [indianataxAppealRecommendationSignal_])
     indianataxAppealRecommendationSignals_AppealRecommendationIDArray: indianataxAppealRecommendationSignal_[]; // Link to indianataxAppealRecommendationSignals
+    
+    @Field(() => [indianataxAppealTriage_])
+    indianataxAppealTriages_AppealRecommendationIDArray: indianataxAppealTriage_[]; // Link to indianataxAppealTriages
     
 }
 
@@ -2898,6 +2901,16 @@ export class indianataxAppealRecommendationResolver extends ResolverBase {
         const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealRecommendationSignals')} WHERE ${provider.QuoteIdentifier('AppealRecommendationID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Recommendation Signals', userPayload, EntityPermissionType.Read, 'AND');
         const rows = await provider.ExecuteSQL(sSQL, [indianataxappealrecommendation_.ID], undefined, this.GetUserFromPayload(userPayload));
         const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Recommendation Signals', rows, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+        
+    @FieldResolver(() => [indianataxAppealTriage_])
+    async indianataxAppealTriages_AppealRecommendationIDArray(@Root() indianataxappealrecommendation_: indianataxAppealRecommendation_, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        this.CheckUserReadPermissions('Appeal Triages', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealTriages')} WHERE ${provider.QuoteIdentifier('AppealRecommendationID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Triages', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [indianataxappealrecommendation_.ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Triages', rows, this.GetUserFromPayload(userPayload));
         return result;
     }
         
@@ -3717,6 +3730,579 @@ export class indianataxAppealStageResolver extends ResolverBase {
         const provider = GetReadWriteProvider(providers);
         const key = new CompositeKey([{FieldName: 'ID', Value: ID}]);
         return this.DeleteRecord('Appeal Stages', key, options, provider, userPayload, pubSub);
+    }
+    
+}
+
+//****************************************************************************
+// ENTITY CLASS for Appeal Triage Lines
+//****************************************************************************
+@ObjectType({ description: `The line items behind an AppealTriage row: one Support line per ground that grades above 0, one Against line per contrary item. StrengthScore is the sum of the Support grades; AgainstScore is the sum of the Against grades.` })
+export class indianataxAppealTriageLine_ {
+    @Field({description: `Primary key.`}) 
+    @MaxLength(36)
+    ID: string;
+        
+    @Field({description: `The triage row this line belongs to; deleted with it.`}) 
+    @MaxLength(36)
+    AppealTriageID: string;
+        
+    @Field({description: `Support = evidence for a lower value (a ground); Against = contrary evidence (a counterweight item).`}) 
+    @MaxLength(8)
+    Side: string;
+        
+    @Field({description: `Support: ASSESS, SALES, INCOME, BOARD, THRESHOLD, OWNSALE, OWNBOARD, INCREASE or PEERS. Against: OWN-SALE-AT-OR-ABOVE, NEW-IMPROVEMENT, BOARD-SUSTAINED, ASSESS-ABOVE, SALES-ABOVE or BOARD-ABOVE.`}) 
+    @MaxLength(24)
+    Code: string;
+        
+    @Field(() => Int, {description: `Support: the ground's grade, 1 to 5. Against: the item's weight.`}) 
+    Grade: number;
+        
+    @Field(() => Boolean, {description: `1 when the line feeds the likelihood: a back-tested ground, or any Against line. 0 for a ground the back-test cannot measure (income, class threshold, the increase flag).`}) 
+    Tested: boolean;
+        
+    @Field({nullable: true, description: `The signal (S1-S11) of the recommendation the line was read from.`}) 
+    @MaxLength(4)
+    SourceSignal?: string;
+        
+    @Field(() => Float, {nullable: true, description: `The source signal's indicated value, where the line reads one.`}) 
+    IndicatedValue?: number;
+        
+    @Field(() => Float, {nullable: true, description: `IndicatedValue over the recommendation's CurrentAV; stored at most 99999.9999.`}) 
+    RatioToAV?: number;
+        
+    @Field(() => Boolean, {description: `BOARD lines only: 1 when the grade was capped because fewer than 3 board decisions resemble the subject.`}) 
+    ThinSimilarity: boolean;
+        
+    @Field(() => Boolean, {description: `Support lines only: 1 when the grade rests on an indication under half the assessed value, which the verdict, floor and ask do not use.`}) 
+    BelowBand: boolean;
+        
+    @Field({description: `The line in words: what was read, the grade or weight, and any cap or caveat.`}) 
+    @MaxLength(400)
+    Note: string;
+        
+    @Field() 
+    _mj__CreatedAt: Date;
+        
+    @Field() 
+    _mj__UpdatedAt: Date;
+        
+}
+
+//****************************************************************************
+// INPUT TYPE for Appeal Triage Lines
+//****************************************************************************
+@InputType()
+export class CreateindianataxAppealTriageLineInput {
+    @Field({ nullable: true })
+    ID?: string;
+
+    @Field({ nullable: true })
+    AppealTriageID?: string;
+
+    @Field({ nullable: true })
+    Side?: string;
+
+    @Field({ nullable: true })
+    Code?: string;
+
+    @Field(() => Int, { nullable: true })
+    Grade?: number;
+
+    @Field(() => Boolean, { nullable: true })
+    Tested?: boolean;
+
+    @Field({ nullable: true })
+    SourceSignal: string | null;
+
+    @Field(() => Float, { nullable: true })
+    IndicatedValue: number | null;
+
+    @Field(() => Float, { nullable: true })
+    RatioToAV: number | null;
+
+    @Field(() => Boolean, { nullable: true })
+    ThinSimilarity?: boolean;
+
+    @Field(() => Boolean, { nullable: true })
+    BelowBand?: boolean;
+
+    @Field({ nullable: true })
+    Note?: string;
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+
+//****************************************************************************
+// INPUT TYPE for Appeal Triage Lines
+//****************************************************************************
+@InputType()
+export class UpdateindianataxAppealTriageLineInput {
+    @Field()
+    ID: string;
+
+    @Field({ nullable: true })
+    AppealTriageID?: string;
+
+    @Field({ nullable: true })
+    Side?: string;
+
+    @Field({ nullable: true })
+    Code?: string;
+
+    @Field(() => Int, { nullable: true })
+    Grade?: number;
+
+    @Field(() => Boolean, { nullable: true })
+    Tested?: boolean;
+
+    @Field({ nullable: true })
+    SourceSignal?: string | null;
+
+    @Field(() => Float, { nullable: true })
+    IndicatedValue?: number | null;
+
+    @Field(() => Float, { nullable: true })
+    RatioToAV?: number | null;
+
+    @Field(() => Boolean, { nullable: true })
+    ThinSimilarity?: boolean;
+
+    @Field(() => Boolean, { nullable: true })
+    BelowBand?: boolean;
+
+    @Field({ nullable: true })
+    Note?: string;
+
+    @Field(() => [KeyValuePairInput], { nullable: true })
+    OldValues___?: KeyValuePairInput[];
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+//****************************************************************************
+// RESOLVER for Appeal Triage Lines
+//****************************************************************************
+@ObjectType()
+export class RunindianataxAppealTriageLineViewResult {
+    @Field(() => [indianataxAppealTriageLine_])
+    Results: indianataxAppealTriageLine_[];
+
+    @Field(() => String, {nullable: true})
+    UserViewRunID?: string;
+
+    @Field(() => Int, {nullable: true})
+    RowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    TotalRowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    ExecutionTime: number;
+
+    @Field({nullable: true})
+    ErrorMessage?: string;
+
+    @Field(() => Boolean, {nullable: false})
+    Success: boolean;
+}
+
+@Resolver(indianataxAppealTriageLine_)
+export class indianataxAppealTriageLineResolver extends ResolverBase {
+    @Query(() => RunindianataxAppealTriageLineViewResult)
+    async RunindianataxAppealTriageLineViewByID(@Arg('input', () => RunViewByIDInput) input: RunViewByIDInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByIDGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxAppealTriageLineViewResult)
+    async RunindianataxAppealTriageLineViewByName(@Arg('input', () => RunViewByNameInput) input: RunViewByNameInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByNameGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxAppealTriageLineViewResult)
+    async RunindianataxAppealTriageLineDynamicView(@Arg('input', () => RunDynamicViewInput) input: RunDynamicViewInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        input.EntityName = 'Appeal Triage Lines';
+        return super.RunDynamicViewGeneric(input, provider, userPayload, pubSub);
+    }
+    @Query(() => indianataxAppealTriageLine_, { nullable: true })
+    async indianataxAppealTriageLine(@Arg('ID', () => String) ID: string, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine): Promise<indianataxAppealTriageLine_ | null> {
+        this.CheckUserReadPermissions('Appeal Triage Lines', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealTriageLines')} WHERE ${provider.QuoteIdentifier('ID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Triage Lines', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.MapFieldNamesToCodeNames('Appeal Triage Lines', rows && rows.length > 0 ? rows[0] : null, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+    
+    @Mutation(() => indianataxAppealTriageLine_)
+    async CreateindianataxAppealTriageLine(
+        @Arg('input', () => CreateindianataxAppealTriageLineInput) input: CreateindianataxAppealTriageLineInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.CreateRecord('Appeal Triage Lines', input, provider, userPayload, pubSub)
+    }
+        
+    @Mutation(() => indianataxAppealTriageLine_)
+    async UpdateindianataxAppealTriageLine(
+        @Arg('input', () => UpdateindianataxAppealTriageLineInput) input: UpdateindianataxAppealTriageLineInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.UpdateRecord('Appeal Triage Lines', input, provider, userPayload, pubSub);
+    }
+    
+    @Mutation(() => indianataxAppealTriageLine_)
+    async DeleteindianataxAppealTriageLine(@Arg('ID', () => String) ID: string, @Arg('options___', () => DeleteOptionsInput) options: DeleteOptionsInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadWriteProvider(providers);
+        const key = new CompositeKey([{FieldName: 'ID', Value: ID}]);
+        return this.DeleteRecord('Appeal Triage Lines', key, options, provider, userPayload, pubSub);
+    }
+    
+}
+
+//****************************************************************************
+// ENTITY CLASS for Appeal Triages
+//****************************************************************************
+@ObjectType({ description: `One row per current appeal recommendation that could be evaluated: the graded strength of support, the separate weight against, two likelihood figures, the tax at issue and the expected savings, and a triage rank. A layer over the recommendation: it never changes the verdict, the floor or the ask. Practitioner only. Rebuilt whole by Indiana_Tax_Expert/scripts/build-appeal-triage.js; rule owner mj-indiana-tax packages/core/src/recommend/triage-rules.ts.` })
+export class indianataxAppealTriage_ {
+    @Field({description: `Primary key.`}) 
+    @MaxLength(36)
+    ID: string;
+        
+    @Field({description: `The recommendation this triage row grades. One triage row per recommendation; deleted with it.`}) 
+    @MaxLength(36)
+    AppealRecommendationID: string;
+        
+    @Field({description: `The triage rule version (TRIAGE_RULES.version) the row was computed under. It moves on any change to the triage rules.`}) 
+    @MaxLength(40)
+    TriageVersion: string;
+        
+    @Field({nullable: true, description: `When the likelihood calibration used for this row was fitted (the fittedAt of docs/analysis/appeal-triage-calibration-<version>.json).`}) 
+    CalibrationFittedAt?: Date;
+        
+    @Field(() => Int, {description: `Strength of support: the sum of the grades of every ground (its Support lines). Contrary evidence never lowers it.`}) 
+    StrengthScore: number;
+        
+    @Field(() => Int, {description: `The highest StrengthScore the rule version allows (36 under triage-v1-2026-10-02).`}) 
+    StrengthMax: number;
+        
+    @Field(() => Int, {description: `The sum of the grades of the back-tested grounds only (Support lines with Tested = 1). The only strength figure the likelihood reads.`}) 
+    TestedStrength: number;
+        
+    @Field(() => Int, {description: `Weight against: the sum of the weights of the contrary items (its Against lines). A separate line item; it does not change StrengthScore.`}) 
+    AgainstScore: number;
+        
+    @Field({description: `AgainstScore as a level: none (0), light (1-2), moderate (3-4), heavy (5 or more).`}) 
+    @MaxLength(10)
+    AgainstLevel: string;
+        
+    @Field(() => Int, {nullable: true, description: `How many of the board decisions behind signal S7 resemble the subject (size within half to twice the subject's, effective year within 15 years, both years on record). Fewer than 3 caps the board ground at grade 2. NULL when S7 had no decision pool.`}) 
+    BoardSimilarCount?: number;
+        
+    @Field(() => Float, {nullable: true, description: `The lower likelihood of a reduction: the fitted share of ALL subjects on the county's list of appeals for the calibration year, with this tested strength and weight against, that have a reduction so far. Appeals still undecided count as not reduced. Conditional on appealing.`}) 
+    LikelihoodSoFar?: number;
+        
+    @Field(() => Float, {nullable: true, description: `The upper likelihood of a reduction: the fitted share of DECIDED appeals with this tested strength and weight against that were reduced. Undecided appeals are left out. Conditional on appealing. The triage rank uses this figure.`}) 
+    LikelihoodDecided?: number;
+        
+    @Field(() => Float, {nullable: true, description: `The value the tax at issue is measured to: the recommendation's ask, or, where an own sale removed the ask, the ask the rule would have set from the supporting indications (IssueBasis says which). NULL when there is no supporting indication.`}) 
+    IssueValue?: number;
+        
+    @Field({nullable: true, description: `ask = the recommendation's AskValue; ask-before-own-sale = the ask before the own-sale cap removed it.`}) 
+    @MaxLength(24)
+    IssueBasis?: string;
+        
+    @Field(() => Float, {nullable: true, description: `(CurrentAV - IssueValue) x EffectiveTaxRate of the recommendation: one year of tax. NULL without an issue value or a tax rate.`}) 
+    TaxAtIssue?: number;
+        
+    @Field(() => Float, {nullable: true, description: `The share of the cut at the ask that decided reductions actually achieved, for an ask of this depth: the calibration file's achievedShare.byDepth median for the band of (CurrentAV - IssueValue) / CurrentAV, capped at 1. NULL without an issue value.`}) 
+    AchievedShare?: number;
+        
+    @Field(() => Float, {nullable: true, description: `TaxAtIssue x AchievedShare x LikelihoodSoFar.`}) 
+    ExpectedSavingsLow?: number;
+        
+    @Field(() => Float, {nullable: true, description: `TaxAtIssue x AchievedShare x LikelihoodDecided. The triage rank orders by this figure.`}) 
+    ExpectedSavingsBase?: number;
+        
+    @Field(() => Int, {nullable: true, description: `1 = the highest ExpectedSavingsBase among the year's current recommendations. NULL when ExpectedSavingsBase is NULL.`}) 
+    TriageRank?: number;
+        
+    @Field({description: `When build-appeal-triage.js wrote the row.`}) 
+    GeneratedAt: Date;
+        
+    @Field(() => Int, {nullable: true, description: `1 = the highest ExpectedSavingsBase among the year's current recommendations that can be worked (NotWorkableReason IS NULL). NULL when the subject is not workable or has no expected savings.`}) 
+    WorkableRank?: number;
+        
+    @Field({nullable: true, description: `Why the subject cannot be worked whatever its strength: exempt (an exemption on record) or already-appealed (an appeal already on file for the year, from the board record). NULL = workable. Representation by another firm is not a reason.`}) 
+    @MaxLength(20)
+    NotWorkableReason?: string;
+        
+    @Field() 
+    _mj__CreatedAt: Date;
+        
+    @Field() 
+    _mj__UpdatedAt: Date;
+        
+    @Field(() => [indianataxAppealTriageLine_])
+    indianataxAppealTriageLines_AppealTriageIDArray: indianataxAppealTriageLine_[]; // Link to indianataxAppealTriageLines
+    
+}
+
+//****************************************************************************
+// INPUT TYPE for Appeal Triages
+//****************************************************************************
+@InputType()
+export class CreateindianataxAppealTriageInput {
+    @Field({ nullable: true })
+    ID?: string;
+
+    @Field({ nullable: true })
+    AppealRecommendationID?: string;
+
+    @Field({ nullable: true })
+    TriageVersion?: string;
+
+    @Field({ nullable: true })
+    CalibrationFittedAt: Date | null;
+
+    @Field(() => Int, { nullable: true })
+    StrengthScore?: number;
+
+    @Field(() => Int, { nullable: true })
+    StrengthMax?: number;
+
+    @Field(() => Int, { nullable: true })
+    TestedStrength?: number;
+
+    @Field(() => Int, { nullable: true })
+    AgainstScore?: number;
+
+    @Field({ nullable: true })
+    AgainstLevel?: string;
+
+    @Field(() => Int, { nullable: true })
+    BoardSimilarCount: number | null;
+
+    @Field(() => Float, { nullable: true })
+    LikelihoodSoFar: number | null;
+
+    @Field(() => Float, { nullable: true })
+    LikelihoodDecided: number | null;
+
+    @Field(() => Float, { nullable: true })
+    IssueValue: number | null;
+
+    @Field({ nullable: true })
+    IssueBasis: string | null;
+
+    @Field(() => Float, { nullable: true })
+    TaxAtIssue: number | null;
+
+    @Field(() => Float, { nullable: true })
+    AchievedShare: number | null;
+
+    @Field(() => Float, { nullable: true })
+    ExpectedSavingsLow: number | null;
+
+    @Field(() => Float, { nullable: true })
+    ExpectedSavingsBase: number | null;
+
+    @Field(() => Int, { nullable: true })
+    TriageRank: number | null;
+
+    @Field({ nullable: true })
+    GeneratedAt?: Date;
+
+    @Field(() => Int, { nullable: true })
+    WorkableRank: number | null;
+
+    @Field({ nullable: true })
+    NotWorkableReason: string | null;
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+
+//****************************************************************************
+// INPUT TYPE for Appeal Triages
+//****************************************************************************
+@InputType()
+export class UpdateindianataxAppealTriageInput {
+    @Field()
+    ID: string;
+
+    @Field({ nullable: true })
+    AppealRecommendationID?: string;
+
+    @Field({ nullable: true })
+    TriageVersion?: string;
+
+    @Field({ nullable: true })
+    CalibrationFittedAt?: Date | null;
+
+    @Field(() => Int, { nullable: true })
+    StrengthScore?: number;
+
+    @Field(() => Int, { nullable: true })
+    StrengthMax?: number;
+
+    @Field(() => Int, { nullable: true })
+    TestedStrength?: number;
+
+    @Field(() => Int, { nullable: true })
+    AgainstScore?: number;
+
+    @Field({ nullable: true })
+    AgainstLevel?: string;
+
+    @Field(() => Int, { nullable: true })
+    BoardSimilarCount?: number | null;
+
+    @Field(() => Float, { nullable: true })
+    LikelihoodSoFar?: number | null;
+
+    @Field(() => Float, { nullable: true })
+    LikelihoodDecided?: number | null;
+
+    @Field(() => Float, { nullable: true })
+    IssueValue?: number | null;
+
+    @Field({ nullable: true })
+    IssueBasis?: string | null;
+
+    @Field(() => Float, { nullable: true })
+    TaxAtIssue?: number | null;
+
+    @Field(() => Float, { nullable: true })
+    AchievedShare?: number | null;
+
+    @Field(() => Float, { nullable: true })
+    ExpectedSavingsLow?: number | null;
+
+    @Field(() => Float, { nullable: true })
+    ExpectedSavingsBase?: number | null;
+
+    @Field(() => Int, { nullable: true })
+    TriageRank?: number | null;
+
+    @Field({ nullable: true })
+    GeneratedAt?: Date;
+
+    @Field(() => Int, { nullable: true })
+    WorkableRank?: number | null;
+
+    @Field({ nullable: true })
+    NotWorkableReason?: string | null;
+
+    @Field(() => [KeyValuePairInput], { nullable: true })
+    OldValues___?: KeyValuePairInput[];
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+//****************************************************************************
+// RESOLVER for Appeal Triages
+//****************************************************************************
+@ObjectType()
+export class RunindianataxAppealTriageViewResult {
+    @Field(() => [indianataxAppealTriage_])
+    Results: indianataxAppealTriage_[];
+
+    @Field(() => String, {nullable: true})
+    UserViewRunID?: string;
+
+    @Field(() => Int, {nullable: true})
+    RowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    TotalRowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    ExecutionTime: number;
+
+    @Field({nullable: true})
+    ErrorMessage?: string;
+
+    @Field(() => Boolean, {nullable: false})
+    Success: boolean;
+}
+
+@Resolver(indianataxAppealTriage_)
+export class indianataxAppealTriageResolver extends ResolverBase {
+    @Query(() => RunindianataxAppealTriageViewResult)
+    async RunindianataxAppealTriageViewByID(@Arg('input', () => RunViewByIDInput) input: RunViewByIDInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByIDGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxAppealTriageViewResult)
+    async RunindianataxAppealTriageViewByName(@Arg('input', () => RunViewByNameInput) input: RunViewByNameInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByNameGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxAppealTriageViewResult)
+    async RunindianataxAppealTriageDynamicView(@Arg('input', () => RunDynamicViewInput) input: RunDynamicViewInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        input.EntityName = 'Appeal Triages';
+        return super.RunDynamicViewGeneric(input, provider, userPayload, pubSub);
+    }
+    @Query(() => indianataxAppealTriage_, { nullable: true })
+    async indianataxAppealTriage(@Arg('ID', () => String) ID: string, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine): Promise<indianataxAppealTriage_ | null> {
+        this.CheckUserReadPermissions('Appeal Triages', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealTriages')} WHERE ${provider.QuoteIdentifier('ID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Triages', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.MapFieldNamesToCodeNames('Appeal Triages', rows && rows.length > 0 ? rows[0] : null, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+    
+    @FieldResolver(() => [indianataxAppealTriageLine_])
+    async indianataxAppealTriageLines_AppealTriageIDArray(@Root() indianataxappealtriage_: indianataxAppealTriage_, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        this.CheckUserReadPermissions('Appeal Triage Lines', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealTriageLines')} WHERE ${provider.QuoteIdentifier('AppealTriageID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Triage Lines', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [indianataxappealtriage_.ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Triage Lines', rows, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+        
+    @Mutation(() => indianataxAppealTriage_)
+    async CreateindianataxAppealTriage(
+        @Arg('input', () => CreateindianataxAppealTriageInput) input: CreateindianataxAppealTriageInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.CreateRecord('Appeal Triages', input, provider, userPayload, pubSub)
+    }
+        
+    @Mutation(() => indianataxAppealTriage_)
+    async UpdateindianataxAppealTriage(
+        @Arg('input', () => UpdateindianataxAppealTriageInput) input: UpdateindianataxAppealTriageInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.UpdateRecord('Appeal Triages', input, provider, userPayload, pubSub);
+    }
+    
+    @Mutation(() => indianataxAppealTriage_)
+    async DeleteindianataxAppealTriage(@Arg('ID', () => String) ID: string, @Arg('options___', () => DeleteOptionsInput) options: DeleteOptionsInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadWriteProvider(providers);
+        const key = new CompositeKey([{FieldName: 'ID', Value: ID}]);
+        return this.DeleteRecord('Appeal Triages', key, options, provider, userPayload, pubSub);
     }
     
 }
