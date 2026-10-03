@@ -17,7 +17,7 @@ import { MaxLength } from 'class-validator';
 import * as mj_core_schema_server_object_types from '@memberjunction/server'
 
 
-import { indianataxAdjustmentCodeEntity, indianataxAppealAnalysisEntity, indianataxAppealAnalysisAssumptionEntity, indianataxAppealAnalysisCompDecisionEntity, indianataxAppealAnalysisIndicationEntity, indianataxAppealLeadEntity, indianataxAppealOutcomeEntity, indianataxAppealRecommendationEvidenceEntity, indianataxAppealRecommendationParcelEntity, indianataxAppealRecommendationSignalEntity, indianataxAppealRecommendationEntity, indianataxAppealStagePlaybookNoteEntity, indianataxAppealStageStatuteEntity, indianataxAppealStageEntity, indianataxAppealTriageLineEntity, indianataxAppealTriageEntity, indianataxAPRARequestEventEntity, indianataxAPRARequestEntity, indianataxAPRAResponseFileEntity, indianataxAssessmentNoticeEntity, indianataxAssessmentEntity, indianataxBoardDecisionEntity, indianataxCardImprovementEntity, indianataxCardNoteEntity, indianataxCardSummaryEntity, indianataxCardValuationColumnEntity, indianataxClientAppealStatusEntity, indianataxClientAppealEntity, indianataxClientAuthorizationEntity, indianataxClientContactEntity, indianataxClientImportEntity, indianataxClientPropertyEntity, indianataxClientTaskEntity, indianataxClientEntity, indianataxCoStarIncomeInputEntity, indianataxCoStarPropertyEntity, indianataxComparableAssessmentMemberEntity, indianataxComparableAssessmentSetEntity, indianataxCountyEntity, indianataxCountyAssessmentCycleEntity, indianataxCountyAssessorImprovementSegmentEntity, indianataxCountyAssessorImprovementEntity, indianataxCountyAssessorRecordEntity, indianataxCountyAssessorSaleHistoryEntity, indianataxCountyContactEntity, indianataxCountyResourceEntity, indianataxDataSourceEntity, indianataxDLGFBuildingDetailEntity, indianataxDLGFBuildingEntity, indianataxDLGFImprovementEntity, indianataxDLGFLandEntity, indianataxDocumentAcquisitionEntity, indianataxDocumentCatalogEntity, indianataxFairAndAccurateLeadEntity, indianataxFormCatalogEntity, indianataxIBTRAppealEntity, indianataxIBTRDecisionChunkEntity, indianataxIBTRDecisionCitationEntity, indianataxIBTRDecisionHoldingEntity, indianataxIBTRDecisionIssueEntity, indianataxIBTRDecisionPartyEntity, indianataxJurisdictionDeadlineAnchorEntity, indianataxLegalAuthorityEntity, indianataxLegalAuthorityChunkEntity, indianataxLegalAuthoritySectionEntity, indianataxMarketAssumptionEntity, indianataxOwnerPortfolioParcelEntity, indianataxOwnerPortfolioRunEntity, indianataxOwnerPortfolioEntity, bigboxretailParcelBurdenShiftEntity, indianataxParcelIndexEntity, bigboxretailParcelSettlementEntity, bigboxretailParcelTransferEntity, indianataxParcelYearHeadlineEntity, indianataxParcelEntity, indianataxPropertyEntity, indianataxPropertyClassMapEntity, indianataxPropertyParcelEntity, indianataxPropertySuggestionEvidenceEntity, indianataxProspectActivityEntity, indianataxProspectContactEntity, indianataxProspectParcelEntity, indianataxProspectSnapshotEntity, indianataxProspectTaskEntity, indianataxProspectEntity, indianataxPTABOAAppealEntity, indianataxResearchTaskEntity, indianataxSaleConveyanceMemberEntity, indianataxSaleConveyanceEntity, indianataxSaleReassessmentScenarioProbabilityEntity, indianataxSaleTransactionEntity, indianataxSourceDocumentEntity, indianataxSourceRegistryEntity, indianataxStatuteSectionEntity, bigboxretailvwStoreAnalysisEntity, bigboxretailStoreAssessmentEntity, bigboxretailStoreTaxEntity, bigboxretailvwStoreYearEntity, bigboxretailStoreEntity, indianataxTaxAdjustmentEntity, indianataxTaxBillEntity, indianataxTaxCourtCaseEntity, indianataxTaxCourtIBTRLinkEntity, indianataxTaxHistoryYearEntity, indianataxValuationAnalysisEntity, indianataxValuationCompEntity } from 'mj_generatedentities';
+import { indianataxAdjustmentCodeEntity, indianataxAppealAnalysisEntity, indianataxAppealAnalysisAssumptionEntity, indianataxAppealAnalysisCompDecisionEntity, indianataxAppealAnalysisIndicationEntity, indianataxAppealLeadEntity, indianataxAppealOutcomeEntity, indianataxAppealRecommendationEvidenceEntity, indianataxAppealRecommendationParcelEntity, indianataxAppealRecommendationSignalEntity, indianataxAppealRecommendationEntity, indianataxAppealStagePlaybookNoteEntity, indianataxAppealStageStatuteEntity, indianataxAppealStageEntity, indianataxAppealTriageLineEntity, indianataxAppealTriageEntity, indianataxAPRARequestEventEntity, indianataxAPRARequestEntity, indianataxAPRAResponseFileEntity, indianataxAssessmentNoticeEntity, indianataxAssessmentEntity, indianataxBoardDecisionEntity, indianataxCardImprovementEntity, indianataxCardNoteEntity, indianataxCardSummaryEntity, indianataxCardValuationColumnEntity, indianataxClientAppealStatusEntity, indianataxClientAppealEntity, indianataxClientAuthorizationEntity, indianataxClientContactEntity, indianataxClientImportEntity, indianataxClientPropertyEntity, indianataxClientTaskEntity, indianataxClientEntity, indianataxCoStarIncomeInputEntity, indianataxCoStarPropertyEntity, indianataxComparableAssessmentMemberEntity, indianataxComparableAssessmentSetEntity, indianataxCountyEntity, indianataxCountyAssessmentCycleEntity, indianataxCountyAssessorImprovementSegmentEntity, indianataxCountyAssessorImprovementEntity, indianataxCountyAssessorRecordEntity, indianataxCountyAssessorSaleHistoryEntity, indianataxCountyContactEntity, indianataxCountyResourceEntity, indianataxDataSourceEntity, indianataxDLGFBuildingDetailEntity, indianataxDLGFBuildingEntity, indianataxDLGFImprovementEntity, indianataxDLGFLandEntity, indianataxDocumentAcquisitionEntity, indianataxDocumentCatalogEntity, indianataxFairAndAccurateLeadEntity, indianataxFormCatalogEntity, indianataxIBTRAppealEntity, indianataxIBTRDecisionChunkEntity, indianataxIBTRDecisionCitationEntity, indianataxIBTRDecisionHoldingEntity, indianataxIBTRDecisionIssueEntity, indianataxIBTRDecisionPartyEntity, indianataxJurisdictionDeadlineAnchorEntity, indianataxLegalAuthorityEntity, indianataxLegalAuthorityChunkEntity, indianataxLegalAuthoritySectionEntity, indianataxMarketAssumptionEntity, indianataxOwnerPortfolioParcelEntity, indianataxOwnerPortfolioRunEntity, indianataxOwnerPortfolioEntity, bigboxretailParcelBurdenShiftEntity, indianataxParcelIndexEntity, bigboxretailParcelSettlementEntity, bigboxretailParcelTransferEntity, indianataxParcelYearHeadlineEntity, indianataxParcelEntity, indianataxPropertyEntity, indianataxPropertyClassMapEntity, indianataxPropertyParcelEntity, indianataxPropertySuggestionEvidenceEntity, indianataxProspectActivityEntity, indianataxProspectContactEntity, indianataxProspectParcelEntity, indianataxProspectSnapshotEntity, indianataxProspectTaskEntity, indianataxProspectEntity, indianataxPTABOAAppealBasisEntity, indianataxPTABOAAppealEntity, indianataxResearchTaskEntity, indianataxSaleConveyanceMemberEntity, indianataxSaleConveyanceEntity, indianataxSaleReassessmentScenarioProbabilityEntity, indianataxSaleTransactionEntity, indianataxSourceDocumentEntity, indianataxSourceRegistryEntity, indianataxStatuteSectionEntity, bigboxretailvwStoreAnalysisEntity, bigboxretailStoreAssessmentEntity, bigboxretailStoreTaxEntity, bigboxretailvwStoreYearEntity, bigboxretailStoreEntity, indianataxTaxAdjustmentEntity, indianataxTaxBillEntity, indianataxTaxCourtCaseEntity, indianataxTaxCourtIBTRLinkEntity, indianataxTaxHistoryYearEntity, indianataxValuationAnalysisEntity, indianataxValuationCompEntity } from 'mj_generatedentities';
     
 
 //****************************************************************************
@@ -2066,6 +2066,14 @@ export class indianataxAppealRecommendationEvidence_ {
     @Field() 
     _mj__UpdatedAt: Date;
         
+    @Field({nullable: true, description: `For a board decision read from a Marion PTABOA agenda: the bases its note states, comma-separated in order (PTABOAAppealBasis codes; NONE where it states none). NULL for other evidence and for decisions from another record.`}) 
+    @MaxLength(100)
+    BasisCodes?: string;
+        
+    @Field({nullable: true, description: `For a board decision read from a Marion PTABOA agenda: the note's own reason, without its boilerplate, as the board wrote it. NULL otherwise.`}) 
+    @MaxLength(400)
+    BasisText?: string;
+        
     @Field({nullable: true}) 
     @MaxLength(30)
     Parcel?: string;
@@ -2135,6 +2143,12 @@ export class CreateindianataxAppealRecommendationEvidenceInput {
     @Field({ nullable: true })
     Note: string | null;
 
+    @Field({ nullable: true })
+    BasisCodes: string | null;
+
+    @Field({ nullable: true })
+    BasisText: string | null;
+
     @Field(() => RestoreContextInput, { nullable: true })
     RestoreContext___?: RestoreContextInput;
 }
@@ -2198,6 +2212,12 @@ export class UpdateindianataxAppealRecommendationEvidenceInput {
 
     @Field({ nullable: true })
     Note?: string | null;
+
+    @Field({ nullable: true })
+    BasisCodes?: string | null;
+
+    @Field({ nullable: true })
+    BasisText?: string | null;
 
     @Field(() => [KeyValuePairInput], { nullable: true })
     OldValues___?: KeyValuePairInput[];
@@ -25637,6 +25657,189 @@ export class indianataxProspectResolver extends ResolverBase {
 }
 
 //****************************************************************************
+// ENTITY CLASS for PTABOA Appeal Basis
+//****************************************************************************
+@ObjectType({ description: `The board\'s stated basis for each Marion PTABOA agenda appeal, read from the agenda note by core classifyBoardNote: one row per appeal and basis, in the order the note states them; NONE where it states none. Informational; never an input to a grade, the likelihood or the verdict. Rebuilt by Indiana_Tax_Expert/scripts/build-board-note-basis.js.` })
+export class indianataxPTABOAAppealBasis_ {
+    @Field({description: `Primary key.`}) 
+    @MaxLength(36)
+    ID: string;
+        
+    @Field({description: `The agenda appeal whose note states this basis.`}) 
+    @MaxLength(36)
+    PTABOAAppealID: string;
+        
+    @Field({description: `SALES (comparable sales), OWN_SALE, COMPARABLES (comparable assessments), INCOME, APPRAISAL, CONDITION, VACANCY, LAND, FACTOR (a market factor or adjustment removed), RECORD (a record correction), BURDEN (the 5% rule), PRIOR (a prior value or settlement), ASSESSOR (the assessor's own correction before the hearing), or NONE.`}) 
+    @MaxLength(12)
+    Basis: string;
+        
+    @Field(() => Int, {description: `The basis's place in the note, from 1 (first stated).`}) 
+    Position: number;
+        
+    @Field(() => Boolean, {description: `1 for the first basis the note states.`}) 
+    IsPrimary: boolean;
+        
+    @Field({description: `The classifier version that read the note (core BOARD_BASIS_VERSION).`}) 
+    @MaxLength(40)
+    RuleVersion: string;
+        
+    @Field() 
+    _mj__CreatedAt: Date;
+        
+    @Field() 
+    _mj__UpdatedAt: Date;
+        
+    @Field({nullable: true}) 
+    @MaxLength(50)
+    PTABOAAppeal?: string;
+        
+}
+
+//****************************************************************************
+// INPUT TYPE for PTABOA Appeal Basis
+//****************************************************************************
+@InputType()
+export class CreateindianataxPTABOAAppealBasisInput {
+    @Field({ nullable: true })
+    ID?: string;
+
+    @Field({ nullable: true })
+    PTABOAAppealID?: string;
+
+    @Field({ nullable: true })
+    Basis?: string;
+
+    @Field(() => Int, { nullable: true })
+    Position?: number;
+
+    @Field(() => Boolean, { nullable: true })
+    IsPrimary?: boolean;
+
+    @Field({ nullable: true })
+    RuleVersion?: string;
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+
+//****************************************************************************
+// INPUT TYPE for PTABOA Appeal Basis
+//****************************************************************************
+@InputType()
+export class UpdateindianataxPTABOAAppealBasisInput {
+    @Field()
+    ID: string;
+
+    @Field({ nullable: true })
+    PTABOAAppealID?: string;
+
+    @Field({ nullable: true })
+    Basis?: string;
+
+    @Field(() => Int, { nullable: true })
+    Position?: number;
+
+    @Field(() => Boolean, { nullable: true })
+    IsPrimary?: boolean;
+
+    @Field({ nullable: true })
+    RuleVersion?: string;
+
+    @Field(() => [KeyValuePairInput], { nullable: true })
+    OldValues___?: KeyValuePairInput[];
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+//****************************************************************************
+// RESOLVER for PTABOA Appeal Basis
+//****************************************************************************
+@ObjectType()
+export class RunindianataxPTABOAAppealBasisViewResult {
+    @Field(() => [indianataxPTABOAAppealBasis_])
+    Results: indianataxPTABOAAppealBasis_[];
+
+    @Field(() => String, {nullable: true})
+    UserViewRunID?: string;
+
+    @Field(() => Int, {nullable: true})
+    RowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    TotalRowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    ExecutionTime: number;
+
+    @Field({nullable: true})
+    ErrorMessage?: string;
+
+    @Field(() => Boolean, {nullable: false})
+    Success: boolean;
+}
+
+@Resolver(indianataxPTABOAAppealBasis_)
+export class indianataxPTABOAAppealBasisResolver extends ResolverBase {
+    @Query(() => RunindianataxPTABOAAppealBasisViewResult)
+    async RunindianataxPTABOAAppealBasisViewByID(@Arg('input', () => RunViewByIDInput) input: RunViewByIDInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByIDGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxPTABOAAppealBasisViewResult)
+    async RunindianataxPTABOAAppealBasisViewByName(@Arg('input', () => RunViewByNameInput) input: RunViewByNameInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByNameGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxPTABOAAppealBasisViewResult)
+    async RunindianataxPTABOAAppealBasisDynamicView(@Arg('input', () => RunDynamicViewInput) input: RunDynamicViewInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        input.EntityName = 'PTABOA Appeal Basis';
+        return super.RunDynamicViewGeneric(input, provider, userPayload, pubSub);
+    }
+    @Query(() => indianataxPTABOAAppealBasis_, { nullable: true })
+    async indianataxPTABOAAppealBasis(@Arg('ID', () => String) ID: string, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine): Promise<indianataxPTABOAAppealBasis_ | null> {
+        this.CheckUserReadPermissions('PTABOA Appeal Basis', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwPTABOAAppealBasis')} WHERE ${provider.QuoteIdentifier('ID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'PTABOA Appeal Basis', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.MapFieldNamesToCodeNames('PTABOA Appeal Basis', rows && rows.length > 0 ? rows[0] : null, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+    
+    @Mutation(() => indianataxPTABOAAppealBasis_)
+    async CreateindianataxPTABOAAppealBasis(
+        @Arg('input', () => CreateindianataxPTABOAAppealBasisInput) input: CreateindianataxPTABOAAppealBasisInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.CreateRecord('PTABOA Appeal Basis', input, provider, userPayload, pubSub)
+    }
+        
+    @Mutation(() => indianataxPTABOAAppealBasis_)
+    async UpdateindianataxPTABOAAppealBasis(
+        @Arg('input', () => UpdateindianataxPTABOAAppealBasisInput) input: UpdateindianataxPTABOAAppealBasisInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.UpdateRecord('PTABOA Appeal Basis', input, provider, userPayload, pubSub);
+    }
+    
+    @Mutation(() => indianataxPTABOAAppealBasis_)
+    async DeleteindianataxPTABOAAppealBasis(@Arg('ID', () => String) ID: string, @Arg('options___', () => DeleteOptionsInput) options: DeleteOptionsInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadWriteProvider(providers);
+        const key = new CompositeKey([{FieldName: 'ID', Value: ID}]);
+        return this.DeleteRecord('PTABOA Appeal Basis', key, options, provider, userPayload, pubSub);
+    }
+    
+}
+
+//****************************************************************************
 // ENTITY CLASS for PTABOA Appeals
 //****************************************************************************
 @ObjectType({ description: `A county Property Tax Assessment Board of Appeals (PTABOA) case for a parcel — a row here means an appeal was filed. Distinct from BoardDecision, which is a state-level IBTR ruling.` })
@@ -25736,6 +25939,9 @@ export class indianataxPTABOAAppeal_ {
     
     @Field(() => [indianataxAppealOutcome_])
     indianataxAppealOutcomes_PTABOAAppealIDArray: indianataxAppealOutcome_[]; // Link to indianataxAppealOutcomes
+    
+    @Field(() => [indianataxPTABOAAppealBasis_])
+    indianataxPTABOAAppealBasis_PTABOAAppealIDArray: indianataxPTABOAAppealBasis_[]; // Link to indianataxPTABOAAppealBasis
     
 }
 
@@ -25961,6 +26167,16 @@ export class indianataxPTABOAAppealResolver extends ResolverBase {
         const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealOutcomes')} WHERE ${provider.QuoteIdentifier('PTABOAAppealID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Outcomes', userPayload, EntityPermissionType.Read, 'AND');
         const rows = await provider.ExecuteSQL(sSQL, [indianataxptaboaappeal_.ID], undefined, this.GetUserFromPayload(userPayload));
         const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Outcomes', rows, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+        
+    @FieldResolver(() => [indianataxPTABOAAppealBasis_])
+    async indianataxPTABOAAppealBasis_PTABOAAppealIDArray(@Root() indianataxptaboaappeal_: indianataxPTABOAAppeal_, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        this.CheckUserReadPermissions('PTABOA Appeal Basis', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwPTABOAAppealBasis')} WHERE ${provider.QuoteIdentifier('PTABOAAppealID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'PTABOA Appeal Basis', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [indianataxptaboaappeal_.ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.ArrayMapFieldNamesToCodeNames('PTABOA Appeal Basis', rows, this.GetUserFromPayload(userPayload));
         return result;
     }
         

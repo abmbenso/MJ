@@ -885,6 +885,16 @@ export const indianataxAppealRecommendationEvidenceSchema = z.object({
         * * Display Name: Updated At
         * * SQL Data Type: datetimeoffset
         * * Default Value: getutcdate()`),
+    BasisCodes: z.string().nullable().describe(`
+        * * Field Name: BasisCodes
+        * * Display Name: Basis Codes
+        * * SQL Data Type: nvarchar(100)
+        * * Description: For a board decision read from a Marion PTABOA agenda: the bases its note states, comma-separated in order (PTABOAAppealBasis codes; NONE where it states none). NULL for other evidence and for decisions from another record.`),
+    BasisText: z.string().nullable().describe(`
+        * * Field Name: BasisText
+        * * Display Name: Basis Text
+        * * SQL Data Type: nvarchar(400)
+        * * Description: For a board decision read from a Marion PTABOA agenda: the note's own reason, without its boilerplate, as the board wrote it. NULL otherwise.`),
     Parcel: z.string().nullable().describe(`
         * * Field Name: Parcel
         * * Display Name: Parcel Number
@@ -10129,6 +10139,76 @@ export const indianataxProspectSchema = z.object({
 export type indianataxProspectEntityType = z.infer<typeof indianataxProspectSchema>;
 
 /**
+ * zod schema definition for the entity PTABOA Appeal Basis
+ */
+export const indianataxPTABOAAppealBasisSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: uniqueidentifier
+        * * Default Value: newsequentialid()
+        * * Description: Primary key.`),
+    PTABOAAppealID: z.string().describe(`
+        * * Field Name: PTABOAAppealID
+        * * Display Name: PTABOA Appeal
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: PTABOA Appeals (vwPTABOAAppeals.ID)
+        * * Description: The agenda appeal whose note states this basis.`),
+    Basis: z.union([z.literal('APPRAISAL'), z.literal('ASSESSOR'), z.literal('BURDEN'), z.literal('COMPARABLES'), z.literal('CONDITION'), z.literal('FACTOR'), z.literal('INCOME'), z.literal('LAND'), z.literal('NONE'), z.literal('OWN_SALE'), z.literal('PRIOR'), z.literal('RECORD'), z.literal('SALES'), z.literal('VACANCY')]).describe(`
+        * * Field Name: Basis
+        * * Display Name: Basis
+        * * SQL Data Type: nvarchar(12)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * APPRAISAL
+    *   * ASSESSOR
+    *   * BURDEN
+    *   * COMPARABLES
+    *   * CONDITION
+    *   * FACTOR
+    *   * INCOME
+    *   * LAND
+    *   * NONE
+    *   * OWN_SALE
+    *   * PRIOR
+    *   * RECORD
+    *   * SALES
+    *   * VACANCY
+        * * Description: SALES (comparable sales), OWN_SALE, COMPARABLES (comparable assessments), INCOME, APPRAISAL, CONDITION, VACANCY, LAND, FACTOR (a market factor or adjustment removed), RECORD (a record correction), BURDEN (the 5% rule), PRIOR (a prior value or settlement), ASSESSOR (the assessor's own correction before the hearing), or NONE.`),
+    Position: z.number().describe(`
+        * * Field Name: Position
+        * * Display Name: Position
+        * * SQL Data Type: int
+        * * Description: The basis's place in the note, from 1 (first stated).`),
+    IsPrimary: z.boolean().describe(`
+        * * Field Name: IsPrimary
+        * * Display Name: Is Primary
+        * * SQL Data Type: bit
+        * * Description: 1 for the first basis the note states.`),
+    RuleVersion: z.string().describe(`
+        * * Field Name: RuleVersion
+        * * Display Name: Rule Version
+        * * SQL Data Type: nvarchar(40)
+        * * Description: The classifier version that read the note (core BOARD_BASIS_VERSION).`),
+    __mj_CreatedAt: z.date().describe(`
+        * * Field Name: __mj_CreatedAt
+        * * Display Name: Created At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    __mj_UpdatedAt: z.date().describe(`
+        * * Field Name: __mj_UpdatedAt
+        * * Display Name: Updated At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    PTABOAAppeal: z.string().nullable().describe(`
+        * * Field Name: PTABOAAppeal
+        * * Display Name: PTABOA Appeal Details
+        * * SQL Data Type: nvarchar(50)`),
+});
+
+export type indianataxPTABOAAppealBasisEntityType = z.infer<typeof indianataxPTABOAAppealBasisSchema>;
+
+/**
  * zod schema definition for the entity PTABOA Appeals
  */
 export const indianataxPTABOAAppealSchema = z.object({
@@ -15143,6 +15223,32 @@ export class indianataxAppealRecommendationEvidenceEntity extends BaseEntity<ind
     */
     get __mj_UpdatedAt(): Date {
         return this.Get('__mj_UpdatedAt');
+    }
+
+    /**
+    * * Field Name: BasisCodes
+    * * Display Name: Basis Codes
+    * * SQL Data Type: nvarchar(100)
+    * * Description: For a board decision read from a Marion PTABOA agenda: the bases its note states, comma-separated in order (PTABOAAppealBasis codes; NONE where it states none). NULL for other evidence and for decisions from another record.
+    */
+    get BasisCodes(): string | null {
+        return this.Get('BasisCodes');
+    }
+    set BasisCodes(value: string | null) {
+        this.Set('BasisCodes', value);
+    }
+
+    /**
+    * * Field Name: BasisText
+    * * Display Name: Basis Text
+    * * SQL Data Type: nvarchar(400)
+    * * Description: For a board decision read from a Marion PTABOA agenda: the note's own reason, without its boilerplate, as the board wrote it. NULL otherwise.
+    */
+    get BasisText(): string | null {
+        return this.Get('BasisText');
+    }
+    set BasisText(value: string | null) {
+        this.Set('BasisText', value);
     }
 
     /**
@@ -38779,6 +38885,200 @@ export class indianataxProspectEntity extends BaseEntity<indianataxProspectEntit
     */
     get __mj_UpdatedAt(): Date {
         return this.Get('__mj_UpdatedAt');
+    }
+}
+
+
+/**
+ * PTABOA Appeal Basis - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: PTABOAAppealBasis
+ * * Base View: vwPTABOAAppealBasis
+ * * @description The board's stated basis for each Marion PTABOA agenda appeal, read from the agenda note by core classifyBoardNote: one row per appeal and basis, in the order the note states them; NONE where it states none. Informational; never an input to a grade, the likelihood or the verdict. Rebuilt by Indiana_Tax_Expert/scripts/build-board-note-basis.js.
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'PTABOA Appeal Basis')
+export class indianataxPTABOAAppealBasisEntity extends BaseEntity<indianataxPTABOAAppealBasisEntityType> {
+    /**
+    * Loads the PTABOA Appeal Basis record from the database
+    * @param ID: string - primary key value to load the PTABOA Appeal Basis record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxPTABOAAppealBasisEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * Validate() method override for PTABOA Appeal Basis entity. This is an auto-generated method that invokes the generated validators for this entity for the following fields:
+    * * Table-Level: The primary appeal basis must be in position 1, and any non-primary basis must be in position 2 or higher. This ensures there is exactly one primary basis per appeal and all additional bases are ordered sequentially after it.
+    * @public
+    * @method
+    * @override
+    */
+    public override Validate(): ValidationResult {
+        const result = super.Validate();
+        this.ValidatePositionAndPrimaryStatus(result);
+        result.Success = result.Success && (result.Errors.length === 0);
+
+        return result;
+    }
+
+    /**
+    * The primary appeal basis must be in position 1, and any non-primary basis must be in position 2 or higher. This ensures there is exactly one primary basis per appeal and all additional bases are ordered sequentially after it.
+    * @param result - the ValidationResult object to add any errors or warnings to
+    * @public
+    * @method
+    */
+    public ValidatePositionAndPrimaryStatus(result: ValidationResult) {
+    	const isPositionOne = this.Position === 1;
+    	const isPrimary = this.IsPrimary;
+    	
+    	const isValid = (isPositionOne && isPrimary) || (!isPrimary && this.Position > 1);
+    	
+    	if (!isValid) {
+    		result.Errors.push(new ValidationErrorInfo(
+    			"Position",
+    			"Primary basis must be in position 1. Non-primary bases must be in position 2 or higher.",
+    			this.Position,
+    			ValidationErrorType.Failure
+    		));
+    	}
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: uniqueidentifier
+    * * Default Value: newsequentialid()
+    * * Description: Primary key.
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: PTABOAAppealID
+    * * Display Name: PTABOA Appeal
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: PTABOA Appeals (vwPTABOAAppeals.ID)
+    * * Description: The agenda appeal whose note states this basis.
+    */
+    get PTABOAAppealID(): string {
+        return this.Get('PTABOAAppealID');
+    }
+    set PTABOAAppealID(value: string) {
+        this.Set('PTABOAAppealID', value);
+    }
+
+    /**
+    * * Field Name: Basis
+    * * Display Name: Basis
+    * * SQL Data Type: nvarchar(12)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * APPRAISAL
+    *   * ASSESSOR
+    *   * BURDEN
+    *   * COMPARABLES
+    *   * CONDITION
+    *   * FACTOR
+    *   * INCOME
+    *   * LAND
+    *   * NONE
+    *   * OWN_SALE
+    *   * PRIOR
+    *   * RECORD
+    *   * SALES
+    *   * VACANCY
+    * * Description: SALES (comparable sales), OWN_SALE, COMPARABLES (comparable assessments), INCOME, APPRAISAL, CONDITION, VACANCY, LAND, FACTOR (a market factor or adjustment removed), RECORD (a record correction), BURDEN (the 5% rule), PRIOR (a prior value or settlement), ASSESSOR (the assessor's own correction before the hearing), or NONE.
+    */
+    get Basis(): 'APPRAISAL' | 'ASSESSOR' | 'BURDEN' | 'COMPARABLES' | 'CONDITION' | 'FACTOR' | 'INCOME' | 'LAND' | 'NONE' | 'OWN_SALE' | 'PRIOR' | 'RECORD' | 'SALES' | 'VACANCY' {
+        return this.Get('Basis');
+    }
+    set Basis(value: 'APPRAISAL' | 'ASSESSOR' | 'BURDEN' | 'COMPARABLES' | 'CONDITION' | 'FACTOR' | 'INCOME' | 'LAND' | 'NONE' | 'OWN_SALE' | 'PRIOR' | 'RECORD' | 'SALES' | 'VACANCY') {
+        this.Set('Basis', value);
+    }
+
+    /**
+    * * Field Name: Position
+    * * Display Name: Position
+    * * SQL Data Type: int
+    * * Description: The basis's place in the note, from 1 (first stated).
+    */
+    get Position(): number {
+        return this.Get('Position');
+    }
+    set Position(value: number) {
+        this.Set('Position', value);
+    }
+
+    /**
+    * * Field Name: IsPrimary
+    * * Display Name: Is Primary
+    * * SQL Data Type: bit
+    * * Description: 1 for the first basis the note states.
+    */
+    get IsPrimary(): boolean {
+        return this.Get('IsPrimary');
+    }
+    set IsPrimary(value: boolean) {
+        this.Set('IsPrimary', value);
+    }
+
+    /**
+    * * Field Name: RuleVersion
+    * * Display Name: Rule Version
+    * * SQL Data Type: nvarchar(40)
+    * * Description: The classifier version that read the note (core BOARD_BASIS_VERSION).
+    */
+    get RuleVersion(): string {
+        return this.Get('RuleVersion');
+    }
+    set RuleVersion(value: string) {
+        this.Set('RuleVersion', value);
+    }
+
+    /**
+    * * Field Name: __mj_CreatedAt
+    * * Display Name: Created At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_CreatedAt(): Date {
+        return this.Get('__mj_CreatedAt');
+    }
+
+    /**
+    * * Field Name: __mj_UpdatedAt
+    * * Display Name: Updated At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_UpdatedAt(): Date {
+        return this.Get('__mj_UpdatedAt');
+    }
+
+    /**
+    * * Field Name: PTABOAAppeal
+    * * Display Name: PTABOA Appeal Details
+    * * SQL Data Type: nvarchar(50)
+    */
+    get PTABOAAppeal(): string | null {
+        return this.Get('PTABOAAppeal');
     }
 }
 

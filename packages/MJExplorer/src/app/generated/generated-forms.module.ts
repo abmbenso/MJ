@@ -100,6 +100,7 @@ import { indianataxProspectParcelFormComponent } from "./Entities/indianataxPros
 import { indianataxProspectSnapshotFormComponent } from "./Entities/indianataxProspectSnapshot/indianataxprospectsnapshot.form.component";
 import { indianataxProspectTaskFormComponent } from "./Entities/indianataxProspectTask/indianataxprospecttask.form.component";
 import { indianataxProspectFormComponent } from "./Entities/indianataxProspect/indianataxprospect.form.component";
+import { indianataxPTABOAAppealBasisFormComponent } from "./Entities/indianataxPTABOAAppealBasis/indianataxptaboaappealbasis.form.component";
 import { indianataxPTABOAAppealFormComponent } from "./Entities/indianataxPTABOAAppeal/indianataxptaboaappeal.form.component";
 import { indianataxResearchTaskFormComponent } from "./Entities/indianataxResearchTask/indianataxresearchtask.form.component";
 import { indianataxSaleConveyanceMemberFormComponent } from "./Entities/indianataxSaleConveyanceMember/indianataxsaleconveyancemember.form.component";
@@ -274,6 +275,7 @@ declarations: [
     indianataxProspectSnapshotFormComponent,
     indianataxProspectTaskFormComponent,
     indianataxProspectFormComponent,
+    indianataxPTABOAAppealBasisFormComponent,
     indianataxPTABOAAppealFormComponent,
     indianataxResearchTaskFormComponent,
     indianataxSaleConveyanceMemberFormComponent,
@@ -287,8 +289,7 @@ declarations: [
     bigboxretailStoreAssessmentFormComponent,
     bigboxretailStoreTaxFormComponent,
     bigboxretailvwStoreYearFormComponent,
-    bigboxretailStoreFormComponent,
-    indianataxTaxAdjustmentFormComponent],
+    bigboxretailStoreFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -305,6 +306,7 @@ export class GeneratedForms_SubModule_4 { }
 
 @NgModule({
 declarations: [
+    indianataxTaxAdjustmentFormComponent,
     indianataxTaxBillFormComponent,
     indianataxTaxCourtCaseFormComponent,
     indianataxTaxCourtIBTRLinkFormComponent,

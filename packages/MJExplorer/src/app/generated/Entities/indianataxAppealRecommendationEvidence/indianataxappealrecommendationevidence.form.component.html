@@ -14,7 +14,7 @@
     <mj-collapsible-panel
         SectionKey="recommendationReference"
         SectionName="Recommendation Reference"
-        Icon="fa fa-link"
+        Icon="fa fa-info-circle"
         [Form]="this"
         [FormContext]="formContext">
         <mj-form-field 
@@ -33,7 +33,7 @@
     <mj-collapsible-panel
         SectionKey="evidenceClassification"
         SectionName="Evidence Classification"
-        Icon="fa fa-tag"
+        Icon="fa fa-info-circle"
         [Form]="this"
         [FormContext]="formContext">
         <mj-form-field 
@@ -75,7 +75,7 @@
     <mj-collapsible-panel
         SectionKey="parcelInformation"
         SectionName="Parcel Information"
-        Icon="fa fa-map-marker-alt"
+        Icon="fa fa-info-circle"
         [Form]="this"
         [FormContext]="formContext">
         <mj-form-field 
@@ -102,7 +102,7 @@
     <mj-collapsible-panel
         SectionKey="eventDetails"
         SectionName="Event Details"
-        Icon="fa fa-calendar"
+        Icon="fa fa-align-left"
         [Form]="this"
         [FormContext]="formContext">
         <mj-form-field 
@@ -128,7 +128,7 @@
     <mj-collapsible-panel
         SectionKey="valuationDetails"
         SectionName="Valuation Details"
-        Icon="fa fa-dollar-sign"
+        Icon="fa fa-align-left"
         [Form]="this"
         [FormContext]="formContext">
         <mj-form-field 
@@ -178,7 +178,7 @@
     <mj-collapsible-panel
         SectionKey="sourceDocumentation"
         SectionName="Source Documentation"
-        Icon="fa fa-file-invoice"
+        Icon="fa fa-info-circle"
         [Form]="this"
         [FormContext]="formContext">
         <mj-form-field 
@@ -202,6 +202,32 @@
             [Record]="record"
             [ShowLabel]="true"
             FieldName="Note"
+            Type="textbox"
+            [EditMode]="EditMode"
+            [FormContext]="formContext"
+        ></mj-form-field>
+
+    </mj-collapsible-panel>
+
+    <!-- Board Decision Details Section -->
+    <mj-collapsible-panel
+        SectionKey="boardDecisionDetails"
+        SectionName="Board Decision Details"
+        Icon="fa fa-gavel"
+        [Form]="this"
+        [FormContext]="formContext">
+        <mj-form-field 
+            [Record]="record"
+            [ShowLabel]="true"
+            FieldName="BasisCodes"
+            Type="code"
+            [EditMode]="EditMode"
+            [FormContext]="formContext"
+        ></mj-form-field>
+        <mj-form-field 
+            [Record]="record"
+            [ShowLabel]="true"
+            FieldName="BasisText"
             Type="textbox"
             [EditMode]="EditMode"
             [FormContext]="formContext"

@@ -21,6 +21,7 @@ export class indianataxAppealRecommendationEvidenceFormComponent extends BaseFor
             { sectionKey: 'eventDetails', sectionName: 'Event Details', isExpanded: true },
             { sectionKey: 'valuationDetails', sectionName: 'Valuation Details', isExpanded: true },
             { sectionKey: 'sourceDocumentation', sectionName: 'Source Documentation', isExpanded: true },
+            { sectionKey: 'boardDecisionDetails', sectionName: 'Board Decision Details', isExpanded: true },
             { sectionKey: 'systemMetadata', sectionName: 'System Metadata', isExpanded: false }
         ]);
     }
