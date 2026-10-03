@@ -25,7 +25,9 @@ export class indianataxPropertyFormComponent extends BaseFormComponent {
             { sectionKey: 'propertyParcels', sectionName: 'Property Parcels', isExpanded: false },
             { sectionKey: 'clientProperties', sectionName: 'Client Properties', isExpanded: false },
             { sectionKey: 'appealRecommendations', sectionName: 'Appeal Recommendations', isExpanded: false },
-            { sectionKey: 'propertySuggestionEvidences', sectionName: 'Property Suggestion Evidences', isExpanded: false }
+            { sectionKey: 'propertySuggestionEvidences', sectionName: 'Property Suggestion Evidences', isExpanded: false },
+            { sectionKey: 'appealRecommendationNotes', sectionName: 'Appeal Recommendation Notes', isExpanded: false },
+            { sectionKey: 'appealRecommendationDecisions', sectionName: 'Appeal Recommendation Decisions', isExpanded: false }
         ]);
     }
 }

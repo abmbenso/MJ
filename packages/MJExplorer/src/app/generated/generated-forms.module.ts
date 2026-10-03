@@ -20,9 +20,13 @@ import { indianataxAppealAnalysisFormComponent } from "./Entities/indianataxAppe
 import { indianataxAppealAnalysisAssumptionFormComponent } from "./Entities/indianataxAppealAnalysisAssumption/indianataxappealanalysisassumption.form.component";
 import { indianataxAppealAnalysisCompDecisionFormComponent } from "./Entities/indianataxAppealAnalysisCompDecision/indianataxappealanalysiscompdecision.form.component";
 import { indianataxAppealAnalysisIndicationFormComponent } from "./Entities/indianataxAppealAnalysisIndication/indianataxappealanalysisindication.form.component";
+import { indianataxAppealFilingFormComponent } from "./Entities/indianataxAppealFiling/indianataxappealfiling.form.component";
 import { indianataxAppealLeadFormComponent } from "./Entities/indianataxAppealLead/indianataxappeallead.form.component";
 import { indianataxAppealOutcomeFormComponent } from "./Entities/indianataxAppealOutcome/indianataxappealoutcome.form.component";
+import { indianataxAppealRecommendationDecisionFormComponent } from "./Entities/indianataxAppealRecommendationDecision/indianataxappealrecommendationdecision.form.component";
 import { indianataxAppealRecommendationEvidenceFormComponent } from "./Entities/indianataxAppealRecommendationEvidence/indianataxappealrecommendationevidence.form.component";
+import { indianataxvwAppealRecommendationListFormComponent } from "./Entities/indianataxvwAppealRecommendationList/indianataxvwappealrecommendationlist.form.component";
+import { indianataxAppealRecommendationNoteFormComponent } from "./Entities/indianataxAppealRecommendationNote/indianataxappealrecommendationnote.form.component";
 import { indianataxAppealRecommendationParcelFormComponent } from "./Entities/indianataxAppealRecommendationParcel/indianataxappealrecommendationparcel.form.component";
 import { indianataxAppealRecommendationSignalFormComponent } from "./Entities/indianataxAppealRecommendationSignal/indianataxappealrecommendationsignal.form.component";
 import { indianataxAppealRecommendationFormComponent } from "./Entities/indianataxAppealRecommendation/indianataxappealrecommendation.form.component";
@@ -84,9 +88,11 @@ import { indianataxMarketAssumptionFormComponent } from "./Entities/indianataxMa
 import { indianataxOwnerPortfolioParcelFormComponent } from "./Entities/indianataxOwnerPortfolioParcel/indianataxownerportfolioparcel.form.component";
 import { indianataxOwnerPortfolioRunFormComponent } from "./Entities/indianataxOwnerPortfolioRun/indianataxownerportfoliorun.form.component";
 import { indianataxOwnerPortfolioFormComponent } from "./Entities/indianataxOwnerPortfolio/indianataxownerportfolio.form.component";
+import { indianataxvwParcelAppealStatusFormComponent } from "./Entities/indianataxvwParcelAppealStatus/indianataxvwparcelappealstatus.form.component";
 import { bigboxretailParcelBurdenShiftFormComponent } from "./Entities/bigboxretailParcelBurdenShift/bigboxretailparcelburdenshift.form.component";
 import { indianataxParcelIndexFormComponent } from "./Entities/indianataxParcelIndex/indianataxparcelindex.form.component";
 import { bigboxretailParcelSettlementFormComponent } from "./Entities/bigboxretailParcelSettlement/bigboxretailparcelsettlement.form.component";
+import { indianataxvwParcelSourceDocumentFormComponent } from "./Entities/indianataxvwParcelSourceDocument/indianataxvwparcelsourcedocument.form.component";
 import { bigboxretailParcelTransferFormComponent } from "./Entities/bigboxretailParcelTransfer/bigboxretailparceltransfer.form.component";
 import { indianataxParcelYearHeadlineFormComponent } from "./Entities/indianataxParcelYearHeadline/indianataxparcelyearheadline.form.component";
 import { indianataxParcelFormComponent } from "./Entities/indianataxParcel/indianataxparcel.form.component";
@@ -131,9 +137,13 @@ declarations: [
     indianataxAppealAnalysisAssumptionFormComponent,
     indianataxAppealAnalysisCompDecisionFormComponent,
     indianataxAppealAnalysisIndicationFormComponent,
+    indianataxAppealFilingFormComponent,
     indianataxAppealLeadFormComponent,
     indianataxAppealOutcomeFormComponent,
+    indianataxAppealRecommendationDecisionFormComponent,
     indianataxAppealRecommendationEvidenceFormComponent,
+    indianataxvwAppealRecommendationListFormComponent,
+    indianataxAppealRecommendationNoteFormComponent,
     indianataxAppealRecommendationParcelFormComponent,
     indianataxAppealRecommendationSignalFormComponent,
     indianataxAppealRecommendationFormComponent,
@@ -141,11 +151,7 @@ declarations: [
     indianataxAppealStageStatuteFormComponent,
     indianataxAppealStageFormComponent,
     indianataxAppealTriageLineFormComponent,
-    indianataxAppealTriageFormComponent,
-    indianataxAPRARequestEventFormComponent,
-    indianataxAPRARequestFormComponent,
-    indianataxAPRAResponseFileFormComponent,
-    indianataxAssessmentNoticeFormComponent],
+    indianataxAppealTriageFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -162,6 +168,10 @@ export class GeneratedForms_SubModule_0 { }
 
 @NgModule({
 declarations: [
+    indianataxAPRARequestEventFormComponent,
+    indianataxAPRARequestFormComponent,
+    indianataxAPRAResponseFileFormComponent,
+    indianataxAssessmentNoticeFormComponent,
     indianataxAssessmentFormComponent,
     indianataxBoardDecisionFormComponent,
     indianataxCardImprovementFormComponent,
@@ -177,11 +187,7 @@ declarations: [
     indianataxClientTaskFormComponent,
     indianataxClientFormComponent,
     indianataxCoStarIncomeInputFormComponent,
-    indianataxCoStarPropertyFormComponent,
-    indianataxComparableAssessmentMemberFormComponent,
-    indianataxComparableAssessmentSetFormComponent,
-    indianataxCountyFormComponent,
-    indianataxCountyAssessmentCycleFormComponent],
+    indianataxCoStarPropertyFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -198,6 +204,10 @@ export class GeneratedForms_SubModule_1 { }
 
 @NgModule({
 declarations: [
+    indianataxComparableAssessmentMemberFormComponent,
+    indianataxComparableAssessmentSetFormComponent,
+    indianataxCountyFormComponent,
+    indianataxCountyAssessmentCycleFormComponent,
     indianataxCountyAssessorImprovementSegmentFormComponent,
     indianataxCountyAssessorImprovementFormComponent,
     indianataxCountyAssessorRecordFormComponent,
@@ -213,11 +223,7 @@ declarations: [
     indianataxDocumentCatalogFormComponent,
     indianataxFairAndAccurateLeadFormComponent,
     indianataxFormCatalogFormComponent,
-    indianataxIBTRAppealFormComponent,
-    indianataxIBTRDecisionChunkFormComponent,
-    indianataxIBTRDecisionCitationFormComponent,
-    indianataxIBTRDecisionHoldingFormComponent,
-    indianataxIBTRDecisionIssueFormComponent],
+    indianataxIBTRAppealFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -234,6 +240,10 @@ export class GeneratedForms_SubModule_2 { }
 
 @NgModule({
 declarations: [
+    indianataxIBTRDecisionChunkFormComponent,
+    indianataxIBTRDecisionCitationFormComponent,
+    indianataxIBTRDecisionHoldingFormComponent,
+    indianataxIBTRDecisionIssueFormComponent,
     indianataxIBTRDecisionPartyFormComponent,
     indianataxJurisdictionDeadlineAnchorFormComponent,
     indianataxLegalAuthorityFormComponent,
@@ -243,17 +253,13 @@ declarations: [
     indianataxOwnerPortfolioParcelFormComponent,
     indianataxOwnerPortfolioRunFormComponent,
     indianataxOwnerPortfolioFormComponent,
+    indianataxvwParcelAppealStatusFormComponent,
     bigboxretailParcelBurdenShiftFormComponent,
     indianataxParcelIndexFormComponent,
     bigboxretailParcelSettlementFormComponent,
+    indianataxvwParcelSourceDocumentFormComponent,
     bigboxretailParcelTransferFormComponent,
-    indianataxParcelYearHeadlineFormComponent,
-    indianataxParcelFormComponent,
-    indianataxPropertyFormComponent,
-    indianataxPropertyClassMapFormComponent,
-    indianataxPropertyParcelFormComponent,
-    indianataxPropertySuggestionEvidenceFormComponent,
-    indianataxProspectActivityFormComponent],
+    indianataxParcelYearHeadlineFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -270,6 +276,12 @@ export class GeneratedForms_SubModule_3 { }
 
 @NgModule({
 declarations: [
+    indianataxParcelFormComponent,
+    indianataxPropertyFormComponent,
+    indianataxPropertyClassMapFormComponent,
+    indianataxPropertyParcelFormComponent,
+    indianataxPropertySuggestionEvidenceFormComponent,
+    indianataxProspectActivityFormComponent,
     indianataxProspectContactFormComponent,
     indianataxProspectParcelFormComponent,
     indianataxProspectSnapshotFormComponent,
@@ -283,13 +295,7 @@ declarations: [
     indianataxSaleReassessmentScenarioProbabilityFormComponent,
     indianataxSaleTransactionFormComponent,
     indianataxSourceDocumentFormComponent,
-    indianataxSourceRegistryFormComponent,
-    indianataxStatuteSectionFormComponent,
-    bigboxretailvwStoreAnalysisFormComponent,
-    bigboxretailStoreAssessmentFormComponent,
-    bigboxretailStoreTaxFormComponent,
-    bigboxretailvwStoreYearFormComponent,
-    bigboxretailStoreFormComponent],
+    indianataxSourceRegistryFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -306,6 +312,12 @@ export class GeneratedForms_SubModule_4 { }
 
 @NgModule({
 declarations: [
+    indianataxStatuteSectionFormComponent,
+    bigboxretailvwStoreAnalysisFormComponent,
+    bigboxretailStoreAssessmentFormComponent,
+    bigboxretailStoreTaxFormComponent,
+    bigboxretailvwStoreYearFormComponent,
+    bigboxretailStoreFormComponent,
     indianataxTaxAdjustmentFormComponent,
     indianataxTaxBillFormComponent,
     indianataxTaxCourtCaseFormComponent,

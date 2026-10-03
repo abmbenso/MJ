@@ -1271,6 +1271,81 @@
         }
     </mj-collapsible-panel>
 
+    <!-- Appeal Recommendation Notes Section -->
+    <mj-collapsible-panel
+        SectionKey="appealRecommendationNotes"
+        SectionName="Appeal Recommendation Notes"
+        Icon="fa fa-sticky-note"
+        Variant="related-entity"
+        [Form]="this"
+        [FormContext]="formContext"
+        [BadgeCount]="GetSectionRowCount('appealRecommendationNotes')"
+        [DefaultExpanded]="false">
+        @if (record.IsSaved) {
+        <div>
+            <mj-explorer-entity-data-grid
+                [Params]="BuildRelationshipViewParamsByEntityName('Appeal Recommendation Notes','ParcelID')"
+                [NewRecordValues]="NewRecordValues('Appeal Recommendation Notes')"
+                [AllowLoad]="IsSectionExpanded('appealRecommendationNotes')"
+                [ShowToolbar]="false"
+                (Navigate)="OnFormNavigate($event)"
+                (AfterDataLoad)="SetSectionRowCount('appealRecommendationNotes', $event.totalRowCount)"
+                >
+            </mj-explorer-entity-data-grid>
+        </div>
+        }
+    </mj-collapsible-panel>
+
+    <!-- Appeal Recommendation Decisions Section -->
+    <mj-collapsible-panel
+        SectionKey="appealRecommendationDecisions"
+        SectionName="Appeal Recommendation Decisions"
+        Icon="fa fa-gavel"
+        Variant="related-entity"
+        [Form]="this"
+        [FormContext]="formContext"
+        [BadgeCount]="GetSectionRowCount('appealRecommendationDecisions')"
+        [DefaultExpanded]="false">
+        @if (record.IsSaved) {
+        <div>
+            <mj-explorer-entity-data-grid
+                [Params]="BuildRelationshipViewParamsByEntityName('Appeal Recommendation Decisions','ParcelID')"
+                [NewRecordValues]="NewRecordValues('Appeal Recommendation Decisions')"
+                [AllowLoad]="IsSectionExpanded('appealRecommendationDecisions')"
+                [ShowToolbar]="false"
+                (Navigate)="OnFormNavigate($event)"
+                (AfterDataLoad)="SetSectionRowCount('appealRecommendationDecisions', $event.totalRowCount)"
+                >
+            </mj-explorer-entity-data-grid>
+        </div>
+        }
+    </mj-collapsible-panel>
+
+    <!-- Appeal Filings Section -->
+    <mj-collapsible-panel
+        SectionKey="appealFilings"
+        SectionName="Appeal Filings"
+        Icon="fa fa-file-alt"
+        Variant="related-entity"
+        [Form]="this"
+        [FormContext]="formContext"
+        [BadgeCount]="GetSectionRowCount('appealFilings')"
+        [DefaultExpanded]="false">
+        @if (record.IsSaved) {
+        <div>
+            <mj-explorer-entity-data-grid
+                [Params]="BuildRelationshipViewParamsByEntityName('Appeal Filings','ParcelID')"
+                [NewRecordValues]="NewRecordValues('Appeal Filings')"
+                [AllowLoad]="IsSectionExpanded('appealFilings')"
+                [ShowToolbar]="false"
+                (Navigate)="OnFormNavigate($event)"
+                (AfterDataLoad)="SetSectionRowCount('appealFilings', $event.totalRowCount)"
+                >
+            </mj-explorer-entity-data-grid>
+        </div>
+        }
+    </mj-collapsible-panel>
+
     <mj-form-panel-slot Entity="{{record.EntityInfo.Name}}" Slot="after-related" [Record]="record" [FormComponent]="this" [FormContext]="formContext"></mj-form-panel-slot>
 </mj-record-form-container>
         

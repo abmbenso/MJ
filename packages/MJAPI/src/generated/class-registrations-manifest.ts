@@ -20,7 +20,7 @@ import {
     ParcelRundownBuildServerOperation,
 } from '@abmbenso/mj-indiana-tax-server';
 
-// mj_generatedentities (107 classes)
+// mj_generatedentities (113 classes)
 import {
     bigboxretailParcelBurdenShiftEntity,
     bigboxretailParcelSettlementEntity,
@@ -38,10 +38,13 @@ import {
     indianataxAppealAnalysisCompDecisionEntity,
     indianataxAppealAnalysisEntity,
     indianataxAppealAnalysisIndicationEntity,
+    indianataxAppealFilingEntity,
     indianataxAppealLeadEntity,
     indianataxAppealOutcomeEntity,
+    indianataxAppealRecommendationDecisionEntity,
     indianataxAppealRecommendationEntity,
     indianataxAppealRecommendationEvidenceEntity,
+    indianataxAppealRecommendationNoteEntity,
     indianataxAppealRecommendationParcelEntity,
     indianataxAppealRecommendationSignalEntity,
     indianataxAppealStageEntity,
@@ -129,6 +132,9 @@ import {
     indianataxTaxHistoryYearEntity,
     indianataxValuationAnalysisEntity,
     indianataxValuationCompEntity,
+    indianataxvwAppealRecommendationListEntity,
+    indianataxvwParcelAppealStatusEntity,
+    indianataxvwParcelSourceDocumentEntity,
 } from 'mj_generatedentities';
 
 /**
@@ -158,10 +164,13 @@ export const CLASS_REGISTRATIONS: any[] = [
     indianataxAppealAnalysisCompDecisionEntity,
     indianataxAppealAnalysisEntity,
     indianataxAppealAnalysisIndicationEntity,
+    indianataxAppealFilingEntity,
     indianataxAppealLeadEntity,
     indianataxAppealOutcomeEntity,
+    indianataxAppealRecommendationDecisionEntity,
     indianataxAppealRecommendationEntity,
     indianataxAppealRecommendationEvidenceEntity,
+    indianataxAppealRecommendationNoteEntity,
     indianataxAppealRecommendationParcelEntity,
     indianataxAppealRecommendationSignalEntity,
     indianataxAppealStageEntity,
@@ -249,13 +258,16 @@ export const CLASS_REGISTRATIONS: any[] = [
     indianataxTaxHistoryYearEntity,
     indianataxValuationAnalysisEntity,
     indianataxValuationCompEntity,
+    indianataxvwAppealRecommendationListEntity,
+    indianataxvwParcelAppealStatusEntity,
+    indianataxvwParcelSourceDocumentEntity,
 ];
 
 /** Marker constant indicating the manifest has been loaded. */
 export const CLASS_REGISTRATIONS_MANIFEST_LOADED = true;
 
 /** Total @RegisterClass decorated classes discovered in dependency tree */
-export const CLASS_REGISTRATIONS_COUNT = 112;
+export const CLASS_REGISTRATIONS_COUNT = 118;
 
 /** Packages imported by this manifest */
 export const CLASS_REGISTRATIONS_PACKAGES = [

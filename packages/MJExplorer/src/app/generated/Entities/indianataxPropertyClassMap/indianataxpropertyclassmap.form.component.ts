@@ -16,6 +16,7 @@ export class indianataxPropertyClassMapFormComponent extends BaseFormComponent {
         await super.ngOnInit();
         this.initSections([
             { sectionKey: 'propertyClassification', sectionName: 'Property Classification', isExpanded: true },
+            { sectionKey: 'coStarMapping', sectionName: 'CoStar Mapping', isExpanded: true },
             { sectionKey: 'systemMetadata', sectionName: 'System Metadata', isExpanded: false }
         ]);
     }

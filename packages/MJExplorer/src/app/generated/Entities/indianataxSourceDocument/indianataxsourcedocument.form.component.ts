@@ -66,7 +66,8 @@ export class indianataxSourceDocumentFormComponent extends BaseFormComponent {
             { sectionKey: 'clientTasks', sectionName: 'Client Tasks', isExpanded: false },
             { sectionKey: 'appealOutcomes', sectionName: 'Appeal Outcomes', isExpanded: false },
             { sectionKey: 'parcelIndexes', sectionName: 'Parcel Indexes', isExpanded: false },
-            { sectionKey: 'appealRecommendationEvidences', sectionName: 'Appeal Recommendation Evidences', isExpanded: false }
+            { sectionKey: 'appealRecommendationEvidences', sectionName: 'Appeal Recommendation Evidences', isExpanded: false },
+            { sectionKey: 'appealFilings', sectionName: 'Appeal Filings', isExpanded: false }
         ]);
     }
 }

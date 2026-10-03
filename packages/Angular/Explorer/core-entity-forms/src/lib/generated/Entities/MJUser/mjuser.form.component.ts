@@ -131,7 +131,8 @@ export class MJUserFormComponent extends BaseFormComponent {
             { sectionKey: 'mJUserRoutines', sectionName: 'User Routines', isExpanded: false },
             { sectionKey: 'mJUserRoutineRecipients', sectionName: 'User Routine Recipients', isExpanded: false },
             { sectionKey: 'properties', sectionName: 'Properties', isExpanded: false },
-            { sectionKey: 'clientImports', sectionName: 'Client Imports', isExpanded: false }
+            { sectionKey: 'clientImports', sectionName: 'Client Imports', isExpanded: false },
+            { sectionKey: 'appealRecommendationDecisions', sectionName: 'Appeal Recommendation Decisions', isExpanded: false }
         ]);
     }
 }

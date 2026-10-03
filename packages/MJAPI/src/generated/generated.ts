@@ -17,7 +17,7 @@ import { MaxLength } from 'class-validator';
 import * as mj_core_schema_server_object_types from '@memberjunction/server'
 
 
-import { indianataxAdjustmentCodeEntity, indianataxAppealAnalysisEntity, indianataxAppealAnalysisAssumptionEntity, indianataxAppealAnalysisCompDecisionEntity, indianataxAppealAnalysisIndicationEntity, indianataxAppealLeadEntity, indianataxAppealOutcomeEntity, indianataxAppealRecommendationEvidenceEntity, indianataxAppealRecommendationParcelEntity, indianataxAppealRecommendationSignalEntity, indianataxAppealRecommendationEntity, indianataxAppealStagePlaybookNoteEntity, indianataxAppealStageStatuteEntity, indianataxAppealStageEntity, indianataxAppealTriageLineEntity, indianataxAppealTriageEntity, indianataxAPRARequestEventEntity, indianataxAPRARequestEntity, indianataxAPRAResponseFileEntity, indianataxAssessmentNoticeEntity, indianataxAssessmentEntity, indianataxBoardDecisionEntity, indianataxCardImprovementEntity, indianataxCardNoteEntity, indianataxCardSummaryEntity, indianataxCardValuationColumnEntity, indianataxClientAppealStatusEntity, indianataxClientAppealEntity, indianataxClientAuthorizationEntity, indianataxClientContactEntity, indianataxClientImportEntity, indianataxClientPropertyEntity, indianataxClientTaskEntity, indianataxClientEntity, indianataxCoStarIncomeInputEntity, indianataxCoStarPropertyEntity, indianataxComparableAssessmentMemberEntity, indianataxComparableAssessmentSetEntity, indianataxCountyEntity, indianataxCountyAssessmentCycleEntity, indianataxCountyAssessorImprovementSegmentEntity, indianataxCountyAssessorImprovementEntity, indianataxCountyAssessorRecordEntity, indianataxCountyAssessorSaleHistoryEntity, indianataxCountyContactEntity, indianataxCountyResourceEntity, indianataxDataSourceEntity, indianataxDLGFBuildingDetailEntity, indianataxDLGFBuildingEntity, indianataxDLGFImprovementEntity, indianataxDLGFLandEntity, indianataxDocumentAcquisitionEntity, indianataxDocumentCatalogEntity, indianataxFairAndAccurateLeadEntity, indianataxFormCatalogEntity, indianataxIBTRAppealEntity, indianataxIBTRDecisionChunkEntity, indianataxIBTRDecisionCitationEntity, indianataxIBTRDecisionHoldingEntity, indianataxIBTRDecisionIssueEntity, indianataxIBTRDecisionPartyEntity, indianataxJurisdictionDeadlineAnchorEntity, indianataxLegalAuthorityEntity, indianataxLegalAuthorityChunkEntity, indianataxLegalAuthoritySectionEntity, indianataxMarketAssumptionEntity, indianataxOwnerPortfolioParcelEntity, indianataxOwnerPortfolioRunEntity, indianataxOwnerPortfolioEntity, bigboxretailParcelBurdenShiftEntity, indianataxParcelIndexEntity, bigboxretailParcelSettlementEntity, bigboxretailParcelTransferEntity, indianataxParcelYearHeadlineEntity, indianataxParcelEntity, indianataxPropertyEntity, indianataxPropertyClassMapEntity, indianataxPropertyParcelEntity, indianataxPropertySuggestionEvidenceEntity, indianataxProspectActivityEntity, indianataxProspectContactEntity, indianataxProspectParcelEntity, indianataxProspectSnapshotEntity, indianataxProspectTaskEntity, indianataxProspectEntity, indianataxPTABOAAppealBasisEntity, indianataxPTABOAAppealEntity, indianataxResearchTaskEntity, indianataxSaleConveyanceMemberEntity, indianataxSaleConveyanceEntity, indianataxSaleReassessmentScenarioProbabilityEntity, indianataxSaleTransactionEntity, indianataxSourceDocumentEntity, indianataxSourceRegistryEntity, indianataxStatuteSectionEntity, bigboxretailvwStoreAnalysisEntity, bigboxretailStoreAssessmentEntity, bigboxretailStoreTaxEntity, bigboxretailvwStoreYearEntity, bigboxretailStoreEntity, indianataxTaxAdjustmentEntity, indianataxTaxBillEntity, indianataxTaxCourtCaseEntity, indianataxTaxCourtIBTRLinkEntity, indianataxTaxHistoryYearEntity, indianataxValuationAnalysisEntity, indianataxValuationCompEntity } from 'mj_generatedentities';
+import { indianataxAdjustmentCodeEntity, indianataxAppealAnalysisEntity, indianataxAppealAnalysisAssumptionEntity, indianataxAppealAnalysisCompDecisionEntity, indianataxAppealAnalysisIndicationEntity, indianataxAppealFilingEntity, indianataxAppealLeadEntity, indianataxAppealOutcomeEntity, indianataxAppealRecommendationDecisionEntity, indianataxAppealRecommendationEvidenceEntity, indianataxvwAppealRecommendationListEntity, indianataxAppealRecommendationNoteEntity, indianataxAppealRecommendationParcelEntity, indianataxAppealRecommendationSignalEntity, indianataxAppealRecommendationEntity, indianataxAppealStagePlaybookNoteEntity, indianataxAppealStageStatuteEntity, indianataxAppealStageEntity, indianataxAppealTriageLineEntity, indianataxAppealTriageEntity, indianataxAPRARequestEventEntity, indianataxAPRARequestEntity, indianataxAPRAResponseFileEntity, indianataxAssessmentNoticeEntity, indianataxAssessmentEntity, indianataxBoardDecisionEntity, indianataxCardImprovementEntity, indianataxCardNoteEntity, indianataxCardSummaryEntity, indianataxCardValuationColumnEntity, indianataxClientAppealStatusEntity, indianataxClientAppealEntity, indianataxClientAuthorizationEntity, indianataxClientContactEntity, indianataxClientImportEntity, indianataxClientPropertyEntity, indianataxClientTaskEntity, indianataxClientEntity, indianataxCoStarIncomeInputEntity, indianataxCoStarPropertyEntity, indianataxComparableAssessmentMemberEntity, indianataxComparableAssessmentSetEntity, indianataxCountyEntity, indianataxCountyAssessmentCycleEntity, indianataxCountyAssessorImprovementSegmentEntity, indianataxCountyAssessorImprovementEntity, indianataxCountyAssessorRecordEntity, indianataxCountyAssessorSaleHistoryEntity, indianataxCountyContactEntity, indianataxCountyResourceEntity, indianataxDataSourceEntity, indianataxDLGFBuildingDetailEntity, indianataxDLGFBuildingEntity, indianataxDLGFImprovementEntity, indianataxDLGFLandEntity, indianataxDocumentAcquisitionEntity, indianataxDocumentCatalogEntity, indianataxFairAndAccurateLeadEntity, indianataxFormCatalogEntity, indianataxIBTRAppealEntity, indianataxIBTRDecisionChunkEntity, indianataxIBTRDecisionCitationEntity, indianataxIBTRDecisionHoldingEntity, indianataxIBTRDecisionIssueEntity, indianataxIBTRDecisionPartyEntity, indianataxJurisdictionDeadlineAnchorEntity, indianataxLegalAuthorityEntity, indianataxLegalAuthorityChunkEntity, indianataxLegalAuthoritySectionEntity, indianataxMarketAssumptionEntity, indianataxOwnerPortfolioParcelEntity, indianataxOwnerPortfolioRunEntity, indianataxOwnerPortfolioEntity, indianataxvwParcelAppealStatusEntity, bigboxretailParcelBurdenShiftEntity, indianataxParcelIndexEntity, bigboxretailParcelSettlementEntity, indianataxvwParcelSourceDocumentEntity, bigboxretailParcelTransferEntity, indianataxParcelYearHeadlineEntity, indianataxParcelEntity, indianataxPropertyEntity, indianataxPropertyClassMapEntity, indianataxPropertyParcelEntity, indianataxPropertySuggestionEvidenceEntity, indianataxProspectActivityEntity, indianataxProspectContactEntity, indianataxProspectParcelEntity, indianataxProspectSnapshotEntity, indianataxProspectTaskEntity, indianataxProspectEntity, indianataxPTABOAAppealBasisEntity, indianataxPTABOAAppealEntity, indianataxResearchTaskEntity, indianataxSaleConveyanceMemberEntity, indianataxSaleConveyanceEntity, indianataxSaleReassessmentScenarioProbabilityEntity, indianataxSaleTransactionEntity, indianataxSourceDocumentEntity, indianataxSourceRegistryEntity, indianataxStatuteSectionEntity, bigboxretailvwStoreAnalysisEntity, bigboxretailStoreAssessmentEntity, bigboxretailStoreTaxEntity, bigboxretailvwStoreYearEntity, bigboxretailStoreEntity, indianataxTaxAdjustmentEntity, indianataxTaxBillEntity, indianataxTaxCourtCaseEntity, indianataxTaxCourtIBTRLinkEntity, indianataxTaxHistoryYearEntity, indianataxValuationAnalysisEntity, indianataxValuationCompEntity } from 'mj_generatedentities';
     
 
 //****************************************************************************
@@ -1263,6 +1263,241 @@ export class indianataxAppealAnalysisIndicationResolver extends ResolverBase {
 }
 
 //****************************************************************************
+// ENTITY CLASS for Appeal Filings
+//****************************************************************************
+@ObjectType({ description: `One row per row of a county list of appealed parcels, as received. Shown beside the appeal recommendation through vwParcelAppealStatus; never an input to the recommendation, the triage or any figure.` })
+export class indianataxAppealFiling_ {
+    @Field({description: `Primary key.`}) 
+    @MaxLength(36)
+    ID: string;
+        
+    @Field({description: `The county file (DocumentType APRAResponse) the row was read from.`}) 
+    @MaxLength(36)
+    SourceDocumentID: string;
+        
+    @Field(() => Int, {description: `The assessment year (January 1 valuation date) the list covers.`}) 
+    AssessmentYear: number;
+        
+    @Field(() => Int, {description: `The row's line in the file (header = 1).`}) 
+    RowNumber: number;
+        
+    @Field({description: `The parcel or account number as the county wrote it (Marion: the 7-digit local number; letter-prefixed values are personal-property accounts).`}) 
+    @MaxLength(40)
+    LocalParcelNumber: string;
+        
+    @Field({nullable: true, description: `The matched parcel (Marion Parcel.GISParcelNumber); NULL for accounts not in indiana_tax.Parcel (residential, exempt, utility, personal property).`}) 
+    @MaxLength(36)
+    ParcelID?: string;
+        
+    @Field({description: `The form as written: Form 130 SUBJ, Form 130 OBJ, Form 136, Form 136 CO/U.`}) 
+    @MaxLength(40)
+    AppealType: string;
+        
+    @Field({description: `Valuation (Form 130) or Exemption (Form 136): an exemption application is not an appeal of value.`}) 
+    @MaxLength(12)
+    FormKind: string;
+        
+    @Field({description: `The county's status code: A open, I closed, D a superseded or duplicate entry (read from a cross-check against the board record; the county sent no code list).`}) 
+    @MaxLength(1)
+    ListStatus: string;
+        
+    @Field(() => Float, {nullable: true, description: `The value appealed (the as-noticed value).`}) 
+    AssessmentBefore?: number;
+        
+    @Field(() => Float, {nullable: true, description: `The value now entered on the appeal; equal to AssessmentBefore when no change is entered.`}) 
+    AssessmentAfter?: number;
+        
+    @Field() 
+    _mj__CreatedAt: Date;
+        
+    @Field() 
+    _mj__UpdatedAt: Date;
+        
+    @Field() 
+    @MaxLength(500)
+    SourceDocument: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(30)
+    Parcel?: string;
+        
+}
+
+//****************************************************************************
+// INPUT TYPE for Appeal Filings
+//****************************************************************************
+@InputType()
+export class CreateindianataxAppealFilingInput {
+    @Field({ nullable: true })
+    ID?: string;
+
+    @Field({ nullable: true })
+    SourceDocumentID?: string;
+
+    @Field(() => Int, { nullable: true })
+    AssessmentYear?: number;
+
+    @Field(() => Int, { nullable: true })
+    RowNumber?: number;
+
+    @Field({ nullable: true })
+    LocalParcelNumber?: string;
+
+    @Field({ nullable: true })
+    ParcelID: string | null;
+
+    @Field({ nullable: true })
+    AppealType?: string;
+
+    @Field({ nullable: true })
+    FormKind?: string;
+
+    @Field({ nullable: true })
+    ListStatus?: string;
+
+    @Field(() => Float, { nullable: true })
+    AssessmentBefore: number | null;
+
+    @Field(() => Float, { nullable: true })
+    AssessmentAfter: number | null;
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+
+//****************************************************************************
+// INPUT TYPE for Appeal Filings
+//****************************************************************************
+@InputType()
+export class UpdateindianataxAppealFilingInput {
+    @Field()
+    ID: string;
+
+    @Field({ nullable: true })
+    SourceDocumentID?: string;
+
+    @Field(() => Int, { nullable: true })
+    AssessmentYear?: number;
+
+    @Field(() => Int, { nullable: true })
+    RowNumber?: number;
+
+    @Field({ nullable: true })
+    LocalParcelNumber?: string;
+
+    @Field({ nullable: true })
+    ParcelID?: string | null;
+
+    @Field({ nullable: true })
+    AppealType?: string;
+
+    @Field({ nullable: true })
+    FormKind?: string;
+
+    @Field({ nullable: true })
+    ListStatus?: string;
+
+    @Field(() => Float, { nullable: true })
+    AssessmentBefore?: number | null;
+
+    @Field(() => Float, { nullable: true })
+    AssessmentAfter?: number | null;
+
+    @Field(() => [KeyValuePairInput], { nullable: true })
+    OldValues___?: KeyValuePairInput[];
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+//****************************************************************************
+// RESOLVER for Appeal Filings
+//****************************************************************************
+@ObjectType()
+export class RunindianataxAppealFilingViewResult {
+    @Field(() => [indianataxAppealFiling_])
+    Results: indianataxAppealFiling_[];
+
+    @Field(() => String, {nullable: true})
+    UserViewRunID?: string;
+
+    @Field(() => Int, {nullable: true})
+    RowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    TotalRowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    ExecutionTime: number;
+
+    @Field({nullable: true})
+    ErrorMessage?: string;
+
+    @Field(() => Boolean, {nullable: false})
+    Success: boolean;
+}
+
+@Resolver(indianataxAppealFiling_)
+export class indianataxAppealFilingResolver extends ResolverBase {
+    @Query(() => RunindianataxAppealFilingViewResult)
+    async RunindianataxAppealFilingViewByID(@Arg('input', () => RunViewByIDInput) input: RunViewByIDInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByIDGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxAppealFilingViewResult)
+    async RunindianataxAppealFilingViewByName(@Arg('input', () => RunViewByNameInput) input: RunViewByNameInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByNameGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxAppealFilingViewResult)
+    async RunindianataxAppealFilingDynamicView(@Arg('input', () => RunDynamicViewInput) input: RunDynamicViewInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        input.EntityName = 'Appeal Filings';
+        return super.RunDynamicViewGeneric(input, provider, userPayload, pubSub);
+    }
+    @Query(() => indianataxAppealFiling_, { nullable: true })
+    async indianataxAppealFiling(@Arg('ID', () => String) ID: string, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine): Promise<indianataxAppealFiling_ | null> {
+        this.CheckUserReadPermissions('Appeal Filings', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealFilings')} WHERE ${provider.QuoteIdentifier('ID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Filings', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.MapFieldNamesToCodeNames('Appeal Filings', rows && rows.length > 0 ? rows[0] : null, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+    
+    @Mutation(() => indianataxAppealFiling_)
+    async CreateindianataxAppealFiling(
+        @Arg('input', () => CreateindianataxAppealFilingInput) input: CreateindianataxAppealFilingInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.CreateRecord('Appeal Filings', input, provider, userPayload, pubSub)
+    }
+        
+    @Mutation(() => indianataxAppealFiling_)
+    async UpdateindianataxAppealFiling(
+        @Arg('input', () => UpdateindianataxAppealFilingInput) input: UpdateindianataxAppealFilingInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.UpdateRecord('Appeal Filings', input, provider, userPayload, pubSub);
+    }
+    
+    @Mutation(() => indianataxAppealFiling_)
+    async DeleteindianataxAppealFiling(@Arg('ID', () => String) ID: string, @Arg('options___', () => DeleteOptionsInput) options: DeleteOptionsInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadWriteProvider(providers);
+        const key = new CompositeKey([{FieldName: 'ID', Value: ID}]);
+        return this.DeleteRecord('Appeal Filings', key, options, provider, userPayload, pubSub);
+    }
+    
+}
+
+//****************************************************************************
 // ENTITY CLASS for Appeal Leads
 //****************************************************************************
 @ObjectType({ description: `A scored appeal-candidate lead: a parcel flagged as likely over-assessed via peer-group improvement AV/sqft outlier detection, a year-over-year jump, and historical PTABOA win-rate by property class. Ranked by estimated dollar excess AV. Statistical screen, not a substitute for reviewing the flagged parcel. KNOWN GAP: current rows use total building sqft (including garage space) in the comparison -- see MethodologyVersion and the corresponding ResearchTask.` })
@@ -1992,6 +2227,238 @@ export class indianataxAppealOutcomeResolver extends ResolverBase {
 }
 
 //****************************************************************************
+// ENTITY CLASS for Appeal Recommendation Decisions
+//****************************************************************************
+@ObjectType({ description: `The practitioner\'s own Yes / No / Maybe (the Rep Rec) on one appeal-recommendation subject and year, apart from the rule\'s (the Auto Rec). Keyed like the loader keys a subject, so it survives every rebuild. Never an input to a figure, a grade or a verdict.` })
+export class indianataxAppealRecommendationDecision_ {
+    @Field({description: `Primary key.`}) 
+    @MaxLength(36)
+    ID: string;
+        
+    @Field({description: `Parcel (a standalone parcel or a provisional group, keyed by AppealRecommendation.ParcelID) or Property (a confirmed property).`}) 
+    @MaxLength(10)
+    SubjectKind: string;
+        
+    @Field({nullable: true, description: `AppealRecommendation.ParcelID of the subject, for SubjectKind Parcel.`}) 
+    @MaxLength(36)
+    ParcelID?: string;
+        
+    @Field({nullable: true, description: `The confirmed property, for SubjectKind Property.`}) 
+    @MaxLength(36)
+    PropertyID?: string;
+        
+    @Field(() => Int, {description: `The assessment year the call is for.`}) 
+    AssessmentYear: number;
+        
+    @Field({description: `Yes, No or Maybe.`}) 
+    @MaxLength(10)
+    Decision: string;
+        
+    @Field({nullable: true, description: `Why the call differs from the rule, when it does: owner-information, condition-or-vacancy, recent-sale, value-already-agreed, data-error, evidence-stronger-than-rule, evidence-weaker-than-rule, client-relationship, other. NULL for a bulk call or a call that agrees.`}) 
+    @MaxLength(40)
+    ReasonCode?: string;
+        
+    @Field({description: `The rule's verdict when the call was made (Appeal, Consider, No, not-available).`}) 
+    @MaxLength(20)
+    RuleVerdictAtDecision: string;
+        
+    @Field({description: `The rule version (MethodologyVersion) when the call was made.`}) 
+    @MaxLength(60)
+    RuleVersionAtDecision: string;
+        
+    @Field({nullable: true, description: `The user who made the call.`}) 
+    @MaxLength(36)
+    DecidedByUserID?: string;
+        
+    @Field() 
+    _mj__CreatedAt: Date;
+        
+    @Field() 
+    _mj__UpdatedAt: Date;
+        
+    @Field({nullable: true}) 
+    @MaxLength(30)
+    Parcel?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(200)
+    Property?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(100)
+    DecidedByUser?: string;
+        
+}
+
+//****************************************************************************
+// INPUT TYPE for Appeal Recommendation Decisions
+//****************************************************************************
+@InputType()
+export class CreateindianataxAppealRecommendationDecisionInput {
+    @Field({ nullable: true })
+    ID?: string;
+
+    @Field({ nullable: true })
+    SubjectKind?: string;
+
+    @Field({ nullable: true })
+    ParcelID: string | null;
+
+    @Field({ nullable: true })
+    PropertyID: string | null;
+
+    @Field(() => Int, { nullable: true })
+    AssessmentYear?: number;
+
+    @Field({ nullable: true })
+    Decision?: string;
+
+    @Field({ nullable: true })
+    ReasonCode: string | null;
+
+    @Field({ nullable: true })
+    RuleVerdictAtDecision?: string;
+
+    @Field({ nullable: true })
+    RuleVersionAtDecision?: string;
+
+    @Field({ nullable: true })
+    DecidedByUserID: string | null;
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+
+//****************************************************************************
+// INPUT TYPE for Appeal Recommendation Decisions
+//****************************************************************************
+@InputType()
+export class UpdateindianataxAppealRecommendationDecisionInput {
+    @Field()
+    ID: string;
+
+    @Field({ nullable: true })
+    SubjectKind?: string;
+
+    @Field({ nullable: true })
+    ParcelID?: string | null;
+
+    @Field({ nullable: true })
+    PropertyID?: string | null;
+
+    @Field(() => Int, { nullable: true })
+    AssessmentYear?: number;
+
+    @Field({ nullable: true })
+    Decision?: string;
+
+    @Field({ nullable: true })
+    ReasonCode?: string | null;
+
+    @Field({ nullable: true })
+    RuleVerdictAtDecision?: string;
+
+    @Field({ nullable: true })
+    RuleVersionAtDecision?: string;
+
+    @Field({ nullable: true })
+    DecidedByUserID?: string | null;
+
+    @Field(() => [KeyValuePairInput], { nullable: true })
+    OldValues___?: KeyValuePairInput[];
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+//****************************************************************************
+// RESOLVER for Appeal Recommendation Decisions
+//****************************************************************************
+@ObjectType()
+export class RunindianataxAppealRecommendationDecisionViewResult {
+    @Field(() => [indianataxAppealRecommendationDecision_])
+    Results: indianataxAppealRecommendationDecision_[];
+
+    @Field(() => String, {nullable: true})
+    UserViewRunID?: string;
+
+    @Field(() => Int, {nullable: true})
+    RowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    TotalRowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    ExecutionTime: number;
+
+    @Field({nullable: true})
+    ErrorMessage?: string;
+
+    @Field(() => Boolean, {nullable: false})
+    Success: boolean;
+}
+
+@Resolver(indianataxAppealRecommendationDecision_)
+export class indianataxAppealRecommendationDecisionResolver extends ResolverBase {
+    @Query(() => RunindianataxAppealRecommendationDecisionViewResult)
+    async RunindianataxAppealRecommendationDecisionViewByID(@Arg('input', () => RunViewByIDInput) input: RunViewByIDInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByIDGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxAppealRecommendationDecisionViewResult)
+    async RunindianataxAppealRecommendationDecisionViewByName(@Arg('input', () => RunViewByNameInput) input: RunViewByNameInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByNameGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxAppealRecommendationDecisionViewResult)
+    async RunindianataxAppealRecommendationDecisionDynamicView(@Arg('input', () => RunDynamicViewInput) input: RunDynamicViewInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        input.EntityName = 'Appeal Recommendation Decisions';
+        return super.RunDynamicViewGeneric(input, provider, userPayload, pubSub);
+    }
+    @Query(() => indianataxAppealRecommendationDecision_, { nullable: true })
+    async indianataxAppealRecommendationDecision(@Arg('ID', () => String) ID: string, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine): Promise<indianataxAppealRecommendationDecision_ | null> {
+        this.CheckUserReadPermissions('Appeal Recommendation Decisions', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealRecommendationDecisions')} WHERE ${provider.QuoteIdentifier('ID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Recommendation Decisions', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.MapFieldNamesToCodeNames('Appeal Recommendation Decisions', rows && rows.length > 0 ? rows[0] : null, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+    
+    @Mutation(() => indianataxAppealRecommendationDecision_)
+    async CreateindianataxAppealRecommendationDecision(
+        @Arg('input', () => CreateindianataxAppealRecommendationDecisionInput) input: CreateindianataxAppealRecommendationDecisionInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.CreateRecord('Appeal Recommendation Decisions', input, provider, userPayload, pubSub)
+    }
+        
+    @Mutation(() => indianataxAppealRecommendationDecision_)
+    async UpdateindianataxAppealRecommendationDecision(
+        @Arg('input', () => UpdateindianataxAppealRecommendationDecisionInput) input: UpdateindianataxAppealRecommendationDecisionInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.UpdateRecord('Appeal Recommendation Decisions', input, provider, userPayload, pubSub);
+    }
+    
+    @Mutation(() => indianataxAppealRecommendationDecision_)
+    async DeleteindianataxAppealRecommendationDecision(@Arg('ID', () => String) ID: string, @Arg('options___', () => DeleteOptionsInput) options: DeleteOptionsInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadWriteProvider(providers);
+        const key = new CompositeKey([{FieldName: 'ID', Value: ID}]);
+        return this.DeleteRecord('Appeal Recommendation Decisions', key, options, provider, userPayload, pubSub);
+    }
+    
+}
+
+//****************************************************************************
 // ENTITY CLASS for Appeal Recommendation Evidences
 //****************************************************************************
 @ObjectType({ description: `The evidence behind each signal of an appeal recommendation, as the rule counted it: comparable assessments (S1, S2), selected sales (S3, S4), the board decisions closest to the subject (S7, 15 at most), the subject\'s own sale (S10) and its own board determination (S11). Written by Indiana_Tax_Expert/scripts/build-appeal-recommendations.js with the recommendation; deleted with it. Practitioner only: sale prices here are mostly confidential under IC 6-1.1-35-9.` })
@@ -2308,6 +2775,539 @@ export class indianataxAppealRecommendationEvidenceResolver extends ResolverBase
         const provider = GetReadWriteProvider(providers);
         const key = new CompositeKey([{FieldName: 'ID', Value: ID}]);
         return this.DeleteRecord('Appeal Recommendation Evidences', key, options, provider, userPayload, pubSub);
+    }
+    
+}
+
+//****************************************************************************
+// ENTITY CLASS for Appeal Recommendation List
+//****************************************************************************
+@ObjectType()
+export class indianataxvwAppealRecommendationList_ {
+    @Field({description: `Unique identifier for this appeal recommendation record`}) 
+    @MaxLength(36)
+    ID: string;
+        
+    @Field(() => Int) 
+    AssessmentYear: number;
+        
+    @Field() 
+    @MaxLength(10)
+    SubjectKind: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    SubjectParcelID?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    PropertyID?: string;
+        
+    @Field() 
+    @MaxLength(20)
+    GroupingStatus: string;
+        
+    @Field() 
+    @MaxLength(16)
+    Verdict: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(60)
+    NotAvailableReason?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(8)
+    ConfidenceTier?: string;
+        
+    @Field() 
+    @MaxLength(40)
+    MethodologyVersion: string;
+        
+    @Field(() => Float, {nullable: true}) 
+    CurrentAV?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    PriorAVAsDetermined?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    ChangePct?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(10)
+    UnitOfComparison?: string;
+        
+    @Field(() => Float, {nullable: true}) 
+    Denominator?: number;
+        
+    @Field(() => Boolean) 
+    DenominatorIsFallback: boolean;
+        
+    @Field(() => Float, {nullable: true}) 
+    AVPerUnit?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    AskValue?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    FloorValue?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    EstSavingsAtAsk?: number;
+        
+    @Field(() => Boolean) 
+    Exempt: boolean;
+        
+    @Field(() => Boolean) 
+    AlreadyAppealed: boolean;
+        
+    @Field({nullable: true}) 
+    @MaxLength(200)
+    ExistingRep?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    LeadParcelID?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(30)
+    LeadParcelNumber?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(300)
+    Address?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(300)
+    TaxpayerName?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(300)
+    EntityName?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(32)
+    Neighborhood?: string;
+        
+    @Field(() => Int, {nullable: true}) 
+    YearBuilt?: number;
+        
+    @Field(() => Int, {nullable: true}) 
+    EffectiveYear?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(20)
+    PropertyTypeGroup?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(120)
+    PropertyClassLabel?: string;
+        
+    @Field(() => Int, {nullable: true}) 
+    MemberCount?: number;
+        
+    @Field(() => Int, {nullable: true}) 
+    OwnerCount?: number;
+        
+    @Field(() => Int, {nullable: true}) 
+    EntityCount?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    AcresTotal?: number;
+        
+    @Field({nullable: true}) 
+    AllParcelNumbers?: string;
+        
+    @Field({nullable: true, description: `Each member's owner of record, in the order of AllParcelNumbers, separated by ' | '; an em dash where a member has none.`}) 
+    MemberOwners?: string;
+        
+    @Field({nullable: true, description: `Each member's parent owner (latest Marion owner-portfolio run), in the order of AllParcelNumbers, separated by ' | '; an em dash where a member is in no portfolio.`}) 
+    MemberEntities?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(200)
+    PropertyName?: string;
+        
+    @Field(() => Int, {nullable: true}) 
+    StrengthScore?: number;
+        
+    @Field(() => Int, {nullable: true}) 
+    StrengthMax?: number;
+        
+    @Field(() => Int, {nullable: true}) 
+    AgainstScore?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(10)
+    AgainstLevel?: string;
+        
+    @Field(() => Float, {nullable: true}) 
+    LikelihoodDecided?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    TaxAtIssue?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    ExpectedSavingsBase?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(20)
+    NotWorkableReason?: string;
+        
+    @Field(() => Int) 
+    IsWorkable: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    NoteID?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(2000)
+    Note?: string;
+        
+    @Field({nullable: true, description: `AppealRecommendationNote.MemberParcelIDs: the member parcel numbers the note was written for; differs from AllParcelNumbers when the group has changed since.`}) 
+    @MaxLength(400)
+    NoteMemberParcels?: string;
+        
+    @Field({nullable: true}) 
+    NoteUpdatedAt?: Date;
+        
+    @Field(() => Int, {nullable: true}) 
+    WorkOrder?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(30)
+    LeadGISParcelNumber?: string;
+        
+    @Field({nullable: true}) 
+    AllGISParcelNumbers?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(64)
+    PropertySubClass?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    DecisionID?: string;
+        
+    @Field({nullable: true, description: `The practitioner's own call (Rep Rec): Yes, No or Maybe; NULL when undecided.`}) 
+    @MaxLength(10)
+    Decision?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(40)
+    DecisionReason?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(20)
+    DecisionRuleVerdict?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(100)
+    DecidedBy?: string;
+        
+    @Field(() => Boolean, {nullable: true, description: `1 when the Rep Rec differs from the Auto Rec's current label (Appeal = Yes, Consider = Maybe, No = No).`}) 
+    DecisionDiffers?: boolean;
+        
+    @Field(() => Boolean, {nullable: true, description: `1 when the rule's verdict has changed since the Rep Rec was made.`}) 
+    DecisionRuleChanged?: boolean;
+        
+    @Field({nullable: true, description: `The confirmed property's name, else the CoStar property name, else NULL.`}) 
+    @MaxLength(200)
+    DisplayName?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(200)
+    CoStarPropertyName?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(50)
+    CoStarType?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(50)
+    CoStarSecondaryType?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(40)
+    ClassMappedType?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(60)
+    ClassMappedSecondaryType?: string;
+        
+    @Field(() => Boolean, {nullable: true}) 
+    ClassMappedNeedsReview?: boolean;
+        
+    @Field({nullable: true, description: `The CoStar property type where a member matched CoStar with a type, else the class code's mapped type (PropertyClassMap.MappedType). Display only; never a comparable-pool key.`}) 
+    @MaxLength(50)
+    DisplayType?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(60)
+    DisplaySecondaryType?: string;
+        
+    @Field({nullable: true, description: `CoStar or Class code: where DisplayType and DisplaySecondaryType come from.`}) 
+    @MaxLength(10)
+    TypeSource?: string;
+        
+    @Field(() => Boolean, {nullable: true, description: `1 when CoStar's type and the class code's mapped type name different kinds of property (first word compared).`}) 
+    TypeDisagrees?: boolean;
+        
+}
+//****************************************************************************
+// RESOLVER for Appeal Recommendation List
+//****************************************************************************
+@ObjectType()
+export class RunindianataxvwAppealRecommendationListViewResult {
+    @Field(() => [indianataxvwAppealRecommendationList_])
+    Results: indianataxvwAppealRecommendationList_[];
+
+    @Field(() => String, {nullable: true})
+    UserViewRunID?: string;
+
+    @Field(() => Int, {nullable: true})
+    RowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    TotalRowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    ExecutionTime: number;
+
+    @Field({nullable: true})
+    ErrorMessage?: string;
+
+    @Field(() => Boolean, {nullable: false})
+    Success: boolean;
+}
+
+@Resolver(indianataxvwAppealRecommendationList_)
+export class indianataxvwAppealRecommendationListResolver extends ResolverBase {
+    @Query(() => RunindianataxvwAppealRecommendationListViewResult)
+    async RunindianataxvwAppealRecommendationListViewByID(@Arg('input', () => RunViewByIDInput) input: RunViewByIDInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByIDGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxvwAppealRecommendationListViewResult)
+    async RunindianataxvwAppealRecommendationListViewByName(@Arg('input', () => RunViewByNameInput) input: RunViewByNameInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByNameGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxvwAppealRecommendationListViewResult)
+    async RunindianataxvwAppealRecommendationListDynamicView(@Arg('input', () => RunDynamicViewInput) input: RunDynamicViewInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        input.EntityName = 'Appeal Recommendation List';
+        return super.RunDynamicViewGeneric(input, provider, userPayload, pubSub);
+    }
+    @Query(() => indianataxvwAppealRecommendationList_, { nullable: true })
+    async indianataxvwAppealRecommendationList(@Arg('ID', () => String) ID: string, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine): Promise<indianataxvwAppealRecommendationList_ | null> {
+        this.CheckUserReadPermissions('Appeal Recommendation List', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealRecommendationList')} WHERE ${provider.QuoteIdentifier('ID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Recommendation List', userPayload, EntityPermissionType.Read, 'AND');
+        this.createRecordAccessAuditLogRecord(provider, userPayload, 'Appeal Recommendation List', ID)
+        const rows = await provider.ExecuteSQL(sSQL, [ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.MapFieldNamesToCodeNames('Appeal Recommendation List', rows && rows.length > 0 ? rows[0] : null, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+    
+}
+
+//****************************************************************************
+// ENTITY CLASS for Appeal Recommendation Notes
+//****************************************************************************
+@ObjectType({ description: `The practitioner\'s note on one appeal-recommendation subject for one assessment year, written on the Appeal Recommendation screen. Keyed like the loader keys a subject, so it survives every rebuild of the recommendations. Never an input to a figure, a grade or a verdict.` })
+export class indianataxAppealRecommendationNote_ {
+    @Field({description: `Primary key.`}) 
+    @MaxLength(36)
+    ID: string;
+        
+    @Field({description: `Parcel (a standalone parcel or a provisional group, keyed by its lead parcel) or Property (a confirmed property).`}) 
+    @MaxLength(10)
+    SubjectKind: string;
+        
+    @Field({nullable: true, description: `The subject's lead parcel, for SubjectKind Parcel; the same parcel AppealRecommendation.ParcelID names.`}) 
+    @MaxLength(36)
+    ParcelID?: string;
+        
+    @Field({nullable: true, description: `The confirmed property, for SubjectKind Property.`}) 
+    @MaxLength(36)
+    PropertyID?: string;
+        
+    @Field(() => Int, {description: `The assessment year (January 1 valuation date) the note is about.`}) 
+    AssessmentYear: number;
+        
+    @Field({description: `The note, as the practitioner wrote it.`}) 
+    @MaxLength(2000)
+    Note: string;
+        
+    @Field({nullable: true, description: `The subject's member parcel numbers when the note was saved, semicolon-separated, largest AV first, so a note whose group later changes can be re-attached.`}) 
+    @MaxLength(400)
+    MemberParcelIDs?: string;
+        
+    @Field() 
+    _mj__CreatedAt: Date;
+        
+    @Field() 
+    _mj__UpdatedAt: Date;
+        
+    @Field({nullable: true}) 
+    @MaxLength(30)
+    Parcel?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(200)
+    Property?: string;
+        
+}
+
+//****************************************************************************
+// INPUT TYPE for Appeal Recommendation Notes
+//****************************************************************************
+@InputType()
+export class CreateindianataxAppealRecommendationNoteInput {
+    @Field({ nullable: true })
+    ID?: string;
+
+    @Field({ nullable: true })
+    SubjectKind?: string;
+
+    @Field({ nullable: true })
+    ParcelID: string | null;
+
+    @Field({ nullable: true })
+    PropertyID: string | null;
+
+    @Field(() => Int, { nullable: true })
+    AssessmentYear?: number;
+
+    @Field({ nullable: true })
+    Note?: string;
+
+    @Field({ nullable: true })
+    MemberParcelIDs: string | null;
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+
+//****************************************************************************
+// INPUT TYPE for Appeal Recommendation Notes
+//****************************************************************************
+@InputType()
+export class UpdateindianataxAppealRecommendationNoteInput {
+    @Field()
+    ID: string;
+
+    @Field({ nullable: true })
+    SubjectKind?: string;
+
+    @Field({ nullable: true })
+    ParcelID?: string | null;
+
+    @Field({ nullable: true })
+    PropertyID?: string | null;
+
+    @Field(() => Int, { nullable: true })
+    AssessmentYear?: number;
+
+    @Field({ nullable: true })
+    Note?: string;
+
+    @Field({ nullable: true })
+    MemberParcelIDs?: string | null;
+
+    @Field(() => [KeyValuePairInput], { nullable: true })
+    OldValues___?: KeyValuePairInput[];
+
+    @Field(() => RestoreContextInput, { nullable: true })
+    RestoreContext___?: RestoreContextInput;
+}
+    
+//****************************************************************************
+// RESOLVER for Appeal Recommendation Notes
+//****************************************************************************
+@ObjectType()
+export class RunindianataxAppealRecommendationNoteViewResult {
+    @Field(() => [indianataxAppealRecommendationNote_])
+    Results: indianataxAppealRecommendationNote_[];
+
+    @Field(() => String, {nullable: true})
+    UserViewRunID?: string;
+
+    @Field(() => Int, {nullable: true})
+    RowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    TotalRowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    ExecutionTime: number;
+
+    @Field({nullable: true})
+    ErrorMessage?: string;
+
+    @Field(() => Boolean, {nullable: false})
+    Success: boolean;
+}
+
+@Resolver(indianataxAppealRecommendationNote_)
+export class indianataxAppealRecommendationNoteResolver extends ResolverBase {
+    @Query(() => RunindianataxAppealRecommendationNoteViewResult)
+    async RunindianataxAppealRecommendationNoteViewByID(@Arg('input', () => RunViewByIDInput) input: RunViewByIDInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByIDGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxAppealRecommendationNoteViewResult)
+    async RunindianataxAppealRecommendationNoteViewByName(@Arg('input', () => RunViewByNameInput) input: RunViewByNameInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByNameGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxAppealRecommendationNoteViewResult)
+    async RunindianataxAppealRecommendationNoteDynamicView(@Arg('input', () => RunDynamicViewInput) input: RunDynamicViewInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        input.EntityName = 'Appeal Recommendation Notes';
+        return super.RunDynamicViewGeneric(input, provider, userPayload, pubSub);
+    }
+    @Query(() => indianataxAppealRecommendationNote_, { nullable: true })
+    async indianataxAppealRecommendationNote(@Arg('ID', () => String) ID: string, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine): Promise<indianataxAppealRecommendationNote_ | null> {
+        this.CheckUserReadPermissions('Appeal Recommendation Notes', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealRecommendationNotes')} WHERE ${provider.QuoteIdentifier('ID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Recommendation Notes', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.MapFieldNamesToCodeNames('Appeal Recommendation Notes', rows && rows.length > 0 ? rows[0] : null, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+    
+    @Mutation(() => indianataxAppealRecommendationNote_)
+    async CreateindianataxAppealRecommendationNote(
+        @Arg('input', () => CreateindianataxAppealRecommendationNoteInput) input: CreateindianataxAppealRecommendationNoteInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.CreateRecord('Appeal Recommendation Notes', input, provider, userPayload, pubSub)
+    }
+        
+    @Mutation(() => indianataxAppealRecommendationNote_)
+    async UpdateindianataxAppealRecommendationNote(
+        @Arg('input', () => UpdateindianataxAppealRecommendationNoteInput) input: UpdateindianataxAppealRecommendationNoteInput,
+        @Ctx() { providers, userPayload }: AppContext,
+        @PubSub() pubSub: PubSubEngine
+    ) {
+        const provider = GetReadWriteProvider(providers);
+        return this.UpdateRecord('Appeal Recommendation Notes', input, provider, userPayload, pubSub);
+    }
+    
+    @Mutation(() => indianataxAppealRecommendationNote_)
+    async DeleteindianataxAppealRecommendationNote(@Arg('ID', () => String) ID: string, @Arg('options___', () => DeleteOptionsInput) options: DeleteOptionsInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadWriteProvider(providers);
+        const key = new CompositeKey([{FieldName: 'ID', Value: ID}]);
+        return this.DeleteRecord('Appeal Recommendation Notes', key, options, provider, userPayload, pubSub);
     }
     
 }
@@ -20917,6 +21917,152 @@ export class indianataxOwnerPortfolioResolver extends ResolverBase {
 }
 
 //****************************************************************************
+// ENTITY CLASS for Parcel Appeal Statuses
+//****************************************************************************
+@ObjectType()
+export class indianataxvwParcelAppealStatus_ {
+    @Field({nullable: true, description: `Composite key combining ParcelID and AssessmentYear, uniquely identifies an appeal status record`}) 
+    @MaxLength(50)
+    ID?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    ParcelID?: string;
+        
+    @Field(() => Int) 
+    AssessmentYear: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(30)
+    GISParcelNumber?: string;
+        
+    @Field() 
+    @MaxLength(22)
+    StatusCode: string;
+        
+    @Field() 
+    @MaxLength(209)
+    StatusText: string;
+        
+    @Field(() => Float, {nullable: true}) 
+    ChangePct?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(20)
+    Source?: string;
+        
+    @Field({nullable: true}) 
+    ListAsOf?: Date;
+        
+    @Field(() => Boolean, {nullable: true}) 
+    ListDisagrees?: boolean;
+        
+    @Field(() => Boolean, {nullable: true}) 
+    ExemptionFiled?: boolean;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    BoardSourceDocumentID?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    ListSourceDocumentID?: string;
+        
+    @Field(() => Float, {nullable: true}) 
+    BoardOriginal?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    BoardDetermined?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    ListBefore?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    ListAfter?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    AsNoticedValue?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    FinalValue?: number;
+        
+    @Field(() => Int) 
+    CountyNumber: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(1000)
+    BoardSourceURL?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(500)
+    ListSourceTitle?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(500)
+    BoardSourceTitle?: string;
+        
+}
+//****************************************************************************
+// RESOLVER for Parcel Appeal Statuses
+//****************************************************************************
+@ObjectType()
+export class RunindianataxvwParcelAppealStatusViewResult {
+    @Field(() => [indianataxvwParcelAppealStatus_])
+    Results: indianataxvwParcelAppealStatus_[];
+
+    @Field(() => String, {nullable: true})
+    UserViewRunID?: string;
+
+    @Field(() => Int, {nullable: true})
+    RowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    TotalRowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    ExecutionTime: number;
+
+    @Field({nullable: true})
+    ErrorMessage?: string;
+
+    @Field(() => Boolean, {nullable: false})
+    Success: boolean;
+}
+
+@Resolver(indianataxvwParcelAppealStatus_)
+export class indianataxvwParcelAppealStatusResolver extends ResolverBase {
+    @Query(() => RunindianataxvwParcelAppealStatusViewResult)
+    async RunindianataxvwParcelAppealStatusViewByID(@Arg('input', () => RunViewByIDInput) input: RunViewByIDInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByIDGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxvwParcelAppealStatusViewResult)
+    async RunindianataxvwParcelAppealStatusViewByName(@Arg('input', () => RunViewByNameInput) input: RunViewByNameInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByNameGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxvwParcelAppealStatusViewResult)
+    async RunindianataxvwParcelAppealStatusDynamicView(@Arg('input', () => RunDynamicViewInput) input: RunDynamicViewInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        input.EntityName = 'Parcel Appeal Statuses';
+        return super.RunDynamicViewGeneric(input, provider, userPayload, pubSub);
+    }
+    @Query(() => indianataxvwParcelAppealStatus_, { nullable: true })
+    async indianataxvwParcelAppealStatus(@Arg('ID', () => String) ID: string, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine): Promise<indianataxvwParcelAppealStatus_ | null> {
+        this.CheckUserReadPermissions('Parcel Appeal Statuses', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwParcelAppealStatus')} WHERE ${provider.QuoteIdentifier('ID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Parcel Appeal Statuses', userPayload, EntityPermissionType.Read, 'AND');
+        this.createRecordAccessAuditLogRecord(provider, userPayload, 'Parcel Appeal Statuses', ID)
+        const rows = await provider.ExecuteSQL(sSQL, [ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.MapFieldNamesToCodeNames('Parcel Appeal Statuses', rows && rows.length > 0 ? rows[0] : null, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+    
+}
+
+//****************************************************************************
 // ENTITY CLASS for Parcel Burden Shifts
 //****************************************************************************
 @ObjectType()
@@ -21728,6 +22874,106 @@ export class bigboxretailParcelSettlementResolver extends ResolverBase {
         const provider = GetReadWriteProvider(providers);
         const key = new CompositeKey([{FieldName: 'ID', Value: ID}]);
         return this.DeleteRecord('Parcel Settlements', key, options, provider, userPayload, pubSub);
+    }
+    
+}
+
+//****************************************************************************
+// ENTITY CLASS for Parcel Source Documents
+//****************************************************************************
+@ObjectType()
+export class indianataxvwParcelSourceDocument_ {
+    @Field({nullable: true, description: `Composite unique identifier combining Role, ParcelID, SourceDocumentID, and RoleYear to uniquely identify each parcel-document relationship`}) 
+    @MaxLength(140)
+    ID?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    ParcelID?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    SourceDocumentID?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(40)
+    Role?: string;
+        
+    @Field(() => Int, {nullable: true}) 
+    RoleYear?: number;
+        
+    @Field() 
+    @MaxLength(50)
+    DocumentType: string;
+        
+    @Field() 
+    @MaxLength(500)
+    Title: string;
+        
+    @Field({nullable: true}) 
+    DocumentDate?: Date;
+        
+    @Field({nullable: true}) 
+    @MaxLength(1000)
+    SourceURL?: string;
+        
+}
+//****************************************************************************
+// RESOLVER for Parcel Source Documents
+//****************************************************************************
+@ObjectType()
+export class RunindianataxvwParcelSourceDocumentViewResult {
+    @Field(() => [indianataxvwParcelSourceDocument_])
+    Results: indianataxvwParcelSourceDocument_[];
+
+    @Field(() => String, {nullable: true})
+    UserViewRunID?: string;
+
+    @Field(() => Int, {nullable: true})
+    RowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    TotalRowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    ExecutionTime: number;
+
+    @Field({nullable: true})
+    ErrorMessage?: string;
+
+    @Field(() => Boolean, {nullable: false})
+    Success: boolean;
+}
+
+@Resolver(indianataxvwParcelSourceDocument_)
+export class indianataxvwParcelSourceDocumentResolver extends ResolverBase {
+    @Query(() => RunindianataxvwParcelSourceDocumentViewResult)
+    async RunindianataxvwParcelSourceDocumentViewByID(@Arg('input', () => RunViewByIDInput) input: RunViewByIDInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByIDGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxvwParcelSourceDocumentViewResult)
+    async RunindianataxvwParcelSourceDocumentViewByName(@Arg('input', () => RunViewByNameInput) input: RunViewByNameInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByNameGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxvwParcelSourceDocumentViewResult)
+    async RunindianataxvwParcelSourceDocumentDynamicView(@Arg('input', () => RunDynamicViewInput) input: RunDynamicViewInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        input.EntityName = 'Parcel Source Documents';
+        return super.RunDynamicViewGeneric(input, provider, userPayload, pubSub);
+    }
+    @Query(() => indianataxvwParcelSourceDocument_, { nullable: true })
+    async indianataxvwParcelSourceDocument(@Arg('ID', () => String) ID: string, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine): Promise<indianataxvwParcelSourceDocument_ | null> {
+        this.CheckUserReadPermissions('Parcel Source Documents', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwParcelSourceDocument')} WHERE ${provider.QuoteIdentifier('ID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Parcel Source Documents', userPayload, EntityPermissionType.Read, 'AND');
+        this.createRecordAccessAuditLogRecord(provider, userPayload, 'Parcel Source Documents', ID)
+        const rows = await provider.ExecuteSQL(sSQL, [ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.MapFieldNamesToCodeNames('Parcel Source Documents', rows && rows.length > 0 ? rows[0] : null, this.GetUserFromPayload(userPayload));
+        return result;
     }
     
 }
@@ -22661,6 +23907,15 @@ export class indianataxParcel_ {
     @Field(() => [indianataxAppealRecommendationEvidence_])
     indianataxAppealRecommendationEvidences_ParcelIDArray: indianataxAppealRecommendationEvidence_[]; // Link to indianataxAppealRecommendationEvidences
     
+    @Field(() => [indianataxAppealRecommendationNote_])
+    indianataxAppealRecommendationNotes_ParcelIDArray: indianataxAppealRecommendationNote_[]; // Link to indianataxAppealRecommendationNotes
+    
+    @Field(() => [indianataxAppealRecommendationDecision_])
+    indianataxAppealRecommendationDecisions_ParcelIDArray: indianataxAppealRecommendationDecision_[]; // Link to indianataxAppealRecommendationDecisions
+    
+    @Field(() => [indianataxAppealFiling_])
+    indianataxAppealFilings_ParcelIDArray: indianataxAppealFiling_[]; // Link to indianataxAppealFilings
+    
 }
 
 //****************************************************************************
@@ -23272,6 +24527,36 @@ export class indianataxParcelResolver extends ResolverBase {
         return result;
     }
         
+    @FieldResolver(() => [indianataxAppealRecommendationNote_])
+    async indianataxAppealRecommendationNotes_ParcelIDArray(@Root() indianataxparcel_: indianataxParcel_, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        this.CheckUserReadPermissions('Appeal Recommendation Notes', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealRecommendationNotes')} WHERE ${provider.QuoteIdentifier('ParcelID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Recommendation Notes', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [indianataxparcel_.ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Recommendation Notes', rows, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+        
+    @FieldResolver(() => [indianataxAppealRecommendationDecision_])
+    async indianataxAppealRecommendationDecisions_ParcelIDArray(@Root() indianataxparcel_: indianataxParcel_, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        this.CheckUserReadPermissions('Appeal Recommendation Decisions', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealRecommendationDecisions')} WHERE ${provider.QuoteIdentifier('ParcelID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Recommendation Decisions', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [indianataxparcel_.ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Recommendation Decisions', rows, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+        
+    @FieldResolver(() => [indianataxAppealFiling_])
+    async indianataxAppealFilings_ParcelIDArray(@Root() indianataxparcel_: indianataxParcel_, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        this.CheckUserReadPermissions('Appeal Filings', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealFilings')} WHERE ${provider.QuoteIdentifier('ParcelID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Filings', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [indianataxparcel_.ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Filings', rows, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+        
     @Mutation(() => indianataxParcel_)
     async CreateindianataxParcel(
         @Arg('input', () => CreateindianataxParcelInput) input: CreateindianataxParcelInput,
@@ -23381,6 +24666,12 @@ export class indianataxProperty_ {
     
     @Field(() => [indianataxPropertySuggestionEvidence_])
     indianataxPropertySuggestionEvidences_PropertyIDArray: indianataxPropertySuggestionEvidence_[]; // Link to indianataxPropertySuggestionEvidences
+    
+    @Field(() => [indianataxAppealRecommendationNote_])
+    indianataxAppealRecommendationNotes_PropertyIDArray: indianataxAppealRecommendationNote_[]; // Link to indianataxAppealRecommendationNotes
+    
+    @Field(() => [indianataxAppealRecommendationDecision_])
+    indianataxAppealRecommendationDecisions_PropertyIDArray: indianataxAppealRecommendationDecision_[]; // Link to indianataxAppealRecommendationDecisions
     
 }
 
@@ -23587,6 +24878,26 @@ export class indianataxPropertyResolver extends ResolverBase {
         return result;
     }
         
+    @FieldResolver(() => [indianataxAppealRecommendationNote_])
+    async indianataxAppealRecommendationNotes_PropertyIDArray(@Root() indianataxproperty_: indianataxProperty_, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        this.CheckUserReadPermissions('Appeal Recommendation Notes', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealRecommendationNotes')} WHERE ${provider.QuoteIdentifier('PropertyID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Recommendation Notes', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [indianataxproperty_.ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Recommendation Notes', rows, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+        
+    @FieldResolver(() => [indianataxAppealRecommendationDecision_])
+    async indianataxAppealRecommendationDecisions_PropertyIDArray(@Root() indianataxproperty_: indianataxProperty_, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        this.CheckUserReadPermissions('Appeal Recommendation Decisions', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealRecommendationDecisions')} WHERE ${provider.QuoteIdentifier('PropertyID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Recommendation Decisions', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [indianataxproperty_.ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Recommendation Decisions', rows, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+        
     @Mutation(() => indianataxProperty_)
     async CreateindianataxProperty(
         @Arg('input', () => CreateindianataxPropertyInput) input: CreateindianataxPropertyInput,
@@ -23647,6 +24958,17 @@ export class indianataxPropertyClassMap_ {
     @MaxLength(20)
     StatutoryGroup?: string;
         
+    @Field({nullable: true, description: `The class code expressed as a CoStar-style property type (Multifamily, Industrial, Office, Retail, Hospitality, Health Care, Specialty, Flex, Sports & Entertainment, Land, Residential, Other). Display only; never a comparable-pool key.`}) 
+    @MaxLength(40)
+    MappedType?: string;
+        
+    @Field({nullable: true, description: `The class code expressed as a CoStar-style secondary type (Apartments, Warehouse, Low-Rise, Hotel, Self-Storage ...); NULL where none fits.`}) 
+    @MaxLength(60)
+    MappedSecondaryType?: string;
+        
+    @Field(() => Boolean, {description: `1 where the mapping is a judgment call the practitioner should confirm.`}) 
+    MappedNeedsReview: boolean;
+        
 }
 
 //****************************************************************************
@@ -23668,6 +24990,15 @@ export class CreateindianataxPropertyClassMapInput {
 
     @Field({ nullable: true })
     StatutoryGroup: string | null;
+
+    @Field({ nullable: true })
+    MappedType: string | null;
+
+    @Field({ nullable: true })
+    MappedSecondaryType: string | null;
+
+    @Field(() => Boolean, { nullable: true })
+    MappedNeedsReview?: boolean;
 
     @Field(() => RestoreContextInput, { nullable: true })
     RestoreContext___?: RestoreContextInput;
@@ -23693,6 +25024,15 @@ export class UpdateindianataxPropertyClassMapInput {
 
     @Field({ nullable: true })
     StatutoryGroup?: string | null;
+
+    @Field({ nullable: true })
+    MappedType?: string | null;
+
+    @Field({ nullable: true })
+    MappedSecondaryType?: string | null;
+
+    @Field(() => Boolean, { nullable: true })
+    MappedNeedsReview?: boolean;
 
     @Field(() => [KeyValuePairInput], { nullable: true })
     OldValues___?: KeyValuePairInput[];
@@ -27908,6 +29248,9 @@ export class indianataxSourceDocument_ {
     @Field(() => [indianataxAppealRecommendationEvidence_])
     indianataxAppealRecommendationEvidences_SourceDocumentIDArray: indianataxAppealRecommendationEvidence_[]; // Link to indianataxAppealRecommendationEvidences
     
+    @Field(() => [indianataxAppealFiling_])
+    indianataxAppealFilings_SourceDocumentIDArray: indianataxAppealFiling_[]; // Link to indianataxAppealFilings
+    
 }
 
 //****************************************************************************
@@ -28528,6 +29871,16 @@ export class indianataxSourceDocumentResolver extends ResolverBase {
         const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealRecommendationEvidences')} WHERE ${provider.QuoteIdentifier('SourceDocumentID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Recommendation Evidences', userPayload, EntityPermissionType.Read, 'AND');
         const rows = await provider.ExecuteSQL(sSQL, [indianataxsourcedocument_.ID], undefined, this.GetUserFromPayload(userPayload));
         const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Recommendation Evidences', rows, this.GetUserFromPayload(userPayload));
+        return result;
+    }
+        
+    @FieldResolver(() => [indianataxAppealFiling_])
+    async indianataxAppealFilings_SourceDocumentIDArray(@Root() indianataxsourcedocument_: indianataxSourceDocument_, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        this.CheckUserReadPermissions('Appeal Filings', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwAppealFilings')} WHERE ${provider.QuoteIdentifier('SourceDocumentID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Appeal Filings', userPayload, EntityPermissionType.Read, 'AND');
+        const rows = await provider.ExecuteSQL(sSQL, [indianataxsourcedocument_.ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.ArrayMapFieldNamesToCodeNames('Appeal Filings', rows, this.GetUserFromPayload(userPayload));
         return result;
     }
         

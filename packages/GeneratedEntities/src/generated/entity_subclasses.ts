@@ -441,6 +441,99 @@ export const indianataxAppealAnalysisIndicationSchema = z.object({
 export type indianataxAppealAnalysisIndicationEntityType = z.infer<typeof indianataxAppealAnalysisIndicationSchema>;
 
 /**
+ * zod schema definition for the entity Appeal Filings
+ */
+export const indianataxAppealFilingSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: uniqueidentifier
+        * * Default Value: newsequentialid()
+        * * Description: Primary key.`),
+    SourceDocumentID: z.string().describe(`
+        * * Field Name: SourceDocumentID
+        * * Display Name: Source Document
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Source Documents (vwSourceDocuments.ID)
+        * * Description: The county file (DocumentType APRAResponse) the row was read from.`),
+    AssessmentYear: z.number().describe(`
+        * * Field Name: AssessmentYear
+        * * Display Name: Assessment Year
+        * * SQL Data Type: int
+        * * Description: The assessment year (January 1 valuation date) the list covers.`),
+    RowNumber: z.number().describe(`
+        * * Field Name: RowNumber
+        * * Display Name: Row Number
+        * * SQL Data Type: int
+        * * Description: The row's line in the file (header = 1).`),
+    LocalParcelNumber: z.string().describe(`
+        * * Field Name: LocalParcelNumber
+        * * Display Name: Local Parcel Number
+        * * SQL Data Type: nvarchar(40)
+        * * Description: The parcel or account number as the county wrote it (Marion: the 7-digit local number; letter-prefixed values are personal-property accounts).`),
+    ParcelID: z.string().nullable().describe(`
+        * * Field Name: ParcelID
+        * * Display Name: Parcel
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+        * * Description: The matched parcel (Marion Parcel.GISParcelNumber); NULL for accounts not in indiana_tax.Parcel (residential, exempt, utility, personal property).`),
+    AppealType: z.string().describe(`
+        * * Field Name: AppealType
+        * * Display Name: Appeal Type
+        * * SQL Data Type: nvarchar(40)
+        * * Description: The form as written: Form 130 SUBJ, Form 130 OBJ, Form 136, Form 136 CO/U.`),
+    FormKind: z.union([z.literal('Exemption'), z.literal('Valuation')]).describe(`
+        * * Field Name: FormKind
+        * * Display Name: Form Kind
+        * * SQL Data Type: nvarchar(12)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * Exemption
+    *   * Valuation
+        * * Description: Valuation (Form 130) or Exemption (Form 136): an exemption application is not an appeal of value.`),
+    ListStatus: z.union([z.literal('A'), z.literal('D'), z.literal('I')]).describe(`
+        * * Field Name: ListStatus
+        * * Display Name: List Status
+        * * SQL Data Type: nchar(1)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * A
+    *   * D
+    *   * I
+        * * Description: The county's status code: A open, I closed, D a superseded or duplicate entry (read from a cross-check against the board record; the county sent no code list).`),
+    AssessmentBefore: z.number().nullable().describe(`
+        * * Field Name: AssessmentBefore
+        * * Display Name: Assessment Before
+        * * SQL Data Type: decimal(18, 2)
+        * * Description: The value appealed (the as-noticed value).`),
+    AssessmentAfter: z.number().nullable().describe(`
+        * * Field Name: AssessmentAfter
+        * * Display Name: Assessment After
+        * * SQL Data Type: decimal(18, 2)
+        * * Description: The value now entered on the appeal; equal to AssessmentBefore when no change is entered.`),
+    __mj_CreatedAt: z.date().describe(`
+        * * Field Name: __mj_CreatedAt
+        * * Display Name: Created At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    __mj_UpdatedAt: z.date().describe(`
+        * * Field Name: __mj_UpdatedAt
+        * * Display Name: Updated At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    SourceDocument: z.string().describe(`
+        * * Field Name: SourceDocument
+        * * Display Name: Source Document
+        * * SQL Data Type: nvarchar(500)`),
+    Parcel: z.string().nullable().describe(`
+        * * Field Name: Parcel
+        * * Display Name: Parcel
+        * * SQL Data Type: nvarchar(30)`),
+});
+
+export type indianataxAppealFilingEntityType = z.infer<typeof indianataxAppealFilingSchema>;
+
+/**
  * zod schema definition for the entity Appeal Leads
  */
 export const indianataxAppealLeadSchema = z.object({
@@ -762,6 +855,106 @@ export const indianataxAppealOutcomeSchema = z.object({
 export type indianataxAppealOutcomeEntityType = z.infer<typeof indianataxAppealOutcomeSchema>;
 
 /**
+ * zod schema definition for the entity Appeal Recommendation Decisions
+ */
+export const indianataxAppealRecommendationDecisionSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: uniqueidentifier
+        * * Default Value: newsequentialid()
+        * * Description: Primary key.`),
+    SubjectKind: z.string().describe(`
+        * * Field Name: SubjectKind
+        * * Display Name: Subject Kind
+        * * SQL Data Type: nvarchar(10)
+        * * Description: Parcel (a standalone parcel or a provisional group, keyed by AppealRecommendation.ParcelID) or Property (a confirmed property).`),
+    ParcelID: z.string().nullable().describe(`
+        * * Field Name: ParcelID
+        * * Display Name: Parcel
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+        * * Description: AppealRecommendation.ParcelID of the subject, for SubjectKind Parcel.`),
+    PropertyID: z.string().nullable().describe(`
+        * * Field Name: PropertyID
+        * * Display Name: Property
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Properties (vwProperties.ID)
+        * * Description: The confirmed property, for SubjectKind Property.`),
+    AssessmentYear: z.number().describe(`
+        * * Field Name: AssessmentYear
+        * * Display Name: Assessment Year
+        * * SQL Data Type: int
+        * * Description: The assessment year the call is for.`),
+    Decision: z.union([z.literal('Maybe'), z.literal('No'), z.literal('Yes')]).describe(`
+        * * Field Name: Decision
+        * * Display Name: Decision
+        * * SQL Data Type: nvarchar(10)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * Maybe
+    *   * No
+    *   * Yes
+        * * Description: Yes, No or Maybe.`),
+    ReasonCode: z.union([z.literal('client-relationship'), z.literal('condition-or-vacancy'), z.literal('data-error'), z.literal('evidence-stronger-than-rule'), z.literal('evidence-weaker-than-rule'), z.literal('other'), z.literal('owner-information'), z.literal('recent-sale'), z.literal('value-already-agreed')]).nullable().describe(`
+        * * Field Name: ReasonCode
+        * * Display Name: Reason Code
+        * * SQL Data Type: nvarchar(40)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * client-relationship
+    *   * condition-or-vacancy
+    *   * data-error
+    *   * evidence-stronger-than-rule
+    *   * evidence-weaker-than-rule
+    *   * other
+    *   * owner-information
+    *   * recent-sale
+    *   * value-already-agreed
+        * * Description: Why the call differs from the rule, when it does: owner-information, condition-or-vacancy, recent-sale, value-already-agreed, data-error, evidence-stronger-than-rule, evidence-weaker-than-rule, client-relationship, other. NULL for a bulk call or a call that agrees.`),
+    RuleVerdictAtDecision: z.string().describe(`
+        * * Field Name: RuleVerdictAtDecision
+        * * Display Name: Rule Verdict At Decision
+        * * SQL Data Type: nvarchar(20)
+        * * Description: The rule's verdict when the call was made (Appeal, Consider, No, not-available).`),
+    RuleVersionAtDecision: z.string().describe(`
+        * * Field Name: RuleVersionAtDecision
+        * * Display Name: Rule Version At Decision
+        * * SQL Data Type: nvarchar(60)
+        * * Description: The rule version (MethodologyVersion) when the call was made.`),
+    DecidedByUserID: z.string().nullable().describe(`
+        * * Field Name: DecidedByUserID
+        * * Display Name: Decided By User
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: MJ: Users (vwUsers.ID)
+        * * Description: The user who made the call.`),
+    __mj_CreatedAt: z.date().describe(`
+        * * Field Name: __mj_CreatedAt
+        * * Display Name: Created At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    __mj_UpdatedAt: z.date().describe(`
+        * * Field Name: __mj_UpdatedAt
+        * * Display Name: Updated At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    Parcel: z.string().nullable().describe(`
+        * * Field Name: Parcel
+        * * Display Name: Parcel Display
+        * * SQL Data Type: nvarchar(30)`),
+    Property: z.string().nullable().describe(`
+        * * Field Name: Property
+        * * Display Name: Property Display
+        * * SQL Data Type: nvarchar(200)`),
+    DecidedByUser: z.string().nullable().describe(`
+        * * Field Name: DecidedByUser
+        * * Display Name: Decided By User Display
+        * * SQL Data Type: nvarchar(100)`),
+});
+
+export type indianataxAppealRecommendationDecisionEntityType = z.infer<typeof indianataxAppealRecommendationDecisionSchema>;
+
+/**
  * zod schema definition for the entity Appeal Recommendation Evidences
  */
 export const indianataxAppealRecommendationEvidenceSchema = z.object({
@@ -906,6 +1099,393 @@ export const indianataxAppealRecommendationEvidenceSchema = z.object({
 });
 
 export type indianataxAppealRecommendationEvidenceEntityType = z.infer<typeof indianataxAppealRecommendationEvidenceSchema>;
+
+/**
+ * zod schema definition for the entity Appeal Recommendation List
+ */
+export const indianataxvwAppealRecommendationListSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: Recommendation ID
+        * * SQL Data Type: uniqueidentifier
+        * * Description: Unique identifier for this appeal recommendation record`),
+    AssessmentYear: z.number().describe(`
+        * * Field Name: AssessmentYear
+        * * Display Name: Assessment Year
+        * * SQL Data Type: int`),
+    SubjectKind: z.string().describe(`
+        * * Field Name: SubjectKind
+        * * Display Name: Subject Kind
+        * * SQL Data Type: nvarchar(10)`),
+    SubjectParcelID: z.string().nullable().describe(`
+        * * Field Name: SubjectParcelID
+        * * Display Name: Subject Parcel
+        * * SQL Data Type: uniqueidentifier`),
+    PropertyID: z.string().nullable().describe(`
+        * * Field Name: PropertyID
+        * * Display Name: Subject Property
+        * * SQL Data Type: uniqueidentifier`),
+    GroupingStatus: z.string().describe(`
+        * * Field Name: GroupingStatus
+        * * Display Name: Grouping Status
+        * * SQL Data Type: nvarchar(20)`),
+    Verdict: z.string().describe(`
+        * * Field Name: Verdict
+        * * Display Name: Verdict
+        * * SQL Data Type: nvarchar(16)`),
+    NotAvailableReason: z.string().nullable().describe(`
+        * * Field Name: NotAvailableReason
+        * * Display Name: Not Available Reason
+        * * SQL Data Type: nvarchar(60)`),
+    ConfidenceTier: z.string().nullable().describe(`
+        * * Field Name: ConfidenceTier
+        * * Display Name: Confidence Tier
+        * * SQL Data Type: nvarchar(8)`),
+    MethodologyVersion: z.string().describe(`
+        * * Field Name: MethodologyVersion
+        * * Display Name: Methodology Version
+        * * SQL Data Type: nvarchar(40)`),
+    CurrentAV: z.number().nullable().describe(`
+        * * Field Name: CurrentAV
+        * * Display Name: Current Assessed Value
+        * * SQL Data Type: decimal(18, 2)`),
+    PriorAVAsDetermined: z.number().nullable().describe(`
+        * * Field Name: PriorAVAsDetermined
+        * * Display Name: Prior AV (As Determined)
+        * * SQL Data Type: decimal(18, 2)`),
+    ChangePct: z.number().nullable().describe(`
+        * * Field Name: ChangePct
+        * * Display Name: AV Change %
+        * * SQL Data Type: decimal(9, 4)`),
+    UnitOfComparison: z.string().nullable().describe(`
+        * * Field Name: UnitOfComparison
+        * * Display Name: Unit of Comparison
+        * * SQL Data Type: nvarchar(10)`),
+    Denominator: z.number().nullable().describe(`
+        * * Field Name: Denominator
+        * * Display Name: Denominator
+        * * SQL Data Type: decimal(14, 2)`),
+    DenominatorIsFallback: z.boolean().describe(`
+        * * Field Name: DenominatorIsFallback
+        * * Display Name: Denominator Is Fallback
+        * * SQL Data Type: bit`),
+    AVPerUnit: z.number().nullable().describe(`
+        * * Field Name: AVPerUnit
+        * * Display Name: AV Per Unit
+        * * SQL Data Type: decimal(18, 2)`),
+    AskValue: z.number().nullable().describe(`
+        * * Field Name: AskValue
+        * * Display Name: Ask Value
+        * * SQL Data Type: decimal(18, 2)`),
+    FloorValue: z.number().nullable().describe(`
+        * * Field Name: FloorValue
+        * * Display Name: Floor Value
+        * * SQL Data Type: decimal(18, 2)`),
+    EstSavingsAtAsk: z.number().nullable().describe(`
+        * * Field Name: EstSavingsAtAsk
+        * * Display Name: Estimated Savings At Ask
+        * * SQL Data Type: decimal(14, 2)`),
+    Exempt: z.boolean().describe(`
+        * * Field Name: Exempt
+        * * Display Name: Exempt
+        * * SQL Data Type: bit`),
+    AlreadyAppealed: z.boolean().describe(`
+        * * Field Name: AlreadyAppealed
+        * * Display Name: Already Appealed
+        * * SQL Data Type: bit`),
+    ExistingRep: z.string().nullable().describe(`
+        * * Field Name: ExistingRep
+        * * Display Name: Existing Representative
+        * * SQL Data Type: nvarchar(200)`),
+    LeadParcelID: z.string().nullable().describe(`
+        * * Field Name: LeadParcelID
+        * * Display Name: Lead Parcel ID
+        * * SQL Data Type: uniqueidentifier`),
+    LeadParcelNumber: z.string().nullable().describe(`
+        * * Field Name: LeadParcelNumber
+        * * Display Name: Lead Parcel Number
+        * * SQL Data Type: nvarchar(30)`),
+    Address: z.string().nullable().describe(`
+        * * Field Name: Address
+        * * Display Name: Address
+        * * SQL Data Type: nvarchar(300)`),
+    TaxpayerName: z.string().nullable().describe(`
+        * * Field Name: TaxpayerName
+        * * Display Name: Taxpayer Name
+        * * SQL Data Type: nvarchar(300)`),
+    EntityName: z.string().nullable().describe(`
+        * * Field Name: EntityName
+        * * Display Name: Entity Name
+        * * SQL Data Type: nvarchar(300)`),
+    Neighborhood: z.string().nullable().describe(`
+        * * Field Name: Neighborhood
+        * * Display Name: Neighborhood
+        * * SQL Data Type: nvarchar(32)`),
+    YearBuilt: z.number().nullable().describe(`
+        * * Field Name: YearBuilt
+        * * Display Name: Year Built
+        * * SQL Data Type: smallint`),
+    EffectiveYear: z.number().nullable().describe(`
+        * * Field Name: EffectiveYear
+        * * Display Name: Effective Year
+        * * SQL Data Type: smallint`),
+    PropertyTypeGroup: z.string().nullable().describe(`
+        * * Field Name: PropertyTypeGroup
+        * * Display Name: Property Type Group
+        * * SQL Data Type: nvarchar(20)`),
+    PropertyClassLabel: z.string().nullable().describe(`
+        * * Field Name: PropertyClassLabel
+        * * Display Name: Property Class
+        * * SQL Data Type: nvarchar(120)`),
+    MemberCount: z.number().nullable().describe(`
+        * * Field Name: MemberCount
+        * * Display Name: Member Count
+        * * SQL Data Type: int`),
+    OwnerCount: z.number().nullable().describe(`
+        * * Field Name: OwnerCount
+        * * Display Name: Owner Count
+        * * SQL Data Type: int`),
+    EntityCount: z.number().nullable().describe(`
+        * * Field Name: EntityCount
+        * * Display Name: Entity Count
+        * * SQL Data Type: int`),
+    AcresTotal: z.number().nullable().describe(`
+        * * Field Name: AcresTotal
+        * * Display Name: Total Acres
+        * * SQL Data Type: decimal(38, 4)`),
+    AllParcelNumbers: z.string().nullable().describe(`
+        * * Field Name: AllParcelNumbers
+        * * Display Name: All Parcel Numbers
+        * * SQL Data Type: nvarchar(MAX)`),
+    MemberOwners: z.string().nullable().describe(`
+        * * Field Name: MemberOwners
+        * * Display Name: Member Owners
+        * * SQL Data Type: nvarchar(MAX)
+        * * Description: Each member's owner of record, in the order of AllParcelNumbers, separated by ' | '; an em dash where a member has none.`),
+    MemberEntities: z.string().nullable().describe(`
+        * * Field Name: MemberEntities
+        * * Display Name: Member Entities
+        * * SQL Data Type: nvarchar(MAX)
+        * * Description: Each member's parent owner (latest Marion owner-portfolio run), in the order of AllParcelNumbers, separated by ' | '; an em dash where a member is in no portfolio.`),
+    PropertyName: z.string().nullable().describe(`
+        * * Field Name: PropertyName
+        * * Display Name: Property Name
+        * * SQL Data Type: nvarchar(200)`),
+    StrengthScore: z.number().nullable().describe(`
+        * * Field Name: StrengthScore
+        * * Display Name: Strength Score
+        * * SQL Data Type: tinyint`),
+    StrengthMax: z.number().nullable().describe(`
+        * * Field Name: StrengthMax
+        * * Display Name: Strength Max
+        * * SQL Data Type: tinyint`),
+    AgainstScore: z.number().nullable().describe(`
+        * * Field Name: AgainstScore
+        * * Display Name: Against Score
+        * * SQL Data Type: tinyint`),
+    AgainstLevel: z.string().nullable().describe(`
+        * * Field Name: AgainstLevel
+        * * Display Name: Against Level
+        * * SQL Data Type: nvarchar(10)`),
+    LikelihoodDecided: z.number().nullable().describe(`
+        * * Field Name: LikelihoodDecided
+        * * Display Name: Likelihood (Decided)
+        * * SQL Data Type: decimal(5, 4)`),
+    TaxAtIssue: z.number().nullable().describe(`
+        * * Field Name: TaxAtIssue
+        * * Display Name: Tax At Issue
+        * * SQL Data Type: decimal(14, 2)`),
+    ExpectedSavingsBase: z.number().nullable().describe(`
+        * * Field Name: ExpectedSavingsBase
+        * * Display Name: Expected Savings (Base)
+        * * SQL Data Type: decimal(14, 2)`),
+    NotWorkableReason: z.string().nullable().describe(`
+        * * Field Name: NotWorkableReason
+        * * Display Name: Not Workable Reason
+        * * SQL Data Type: nvarchar(20)`),
+    IsWorkable: z.number().describe(`
+        * * Field Name: IsWorkable
+        * * Display Name: Is Workable
+        * * SQL Data Type: int`),
+    NoteID: z.string().nullable().describe(`
+        * * Field Name: NoteID
+        * * Display Name: Note ID
+        * * SQL Data Type: uniqueidentifier`),
+    Note: z.string().nullable().describe(`
+        * * Field Name: Note
+        * * Display Name: Note
+        * * SQL Data Type: nvarchar(2000)`),
+    NoteMemberParcels: z.string().nullable().describe(`
+        * * Field Name: NoteMemberParcels
+        * * Display Name: Note Member Parcels
+        * * SQL Data Type: nvarchar(400)
+        * * Description: AppealRecommendationNote.MemberParcelIDs: the member parcel numbers the note was written for; differs from AllParcelNumbers when the group has changed since.`),
+    NoteUpdatedAt: z.date().nullable().describe(`
+        * * Field Name: NoteUpdatedAt
+        * * Display Name: Note Updated At
+        * * SQL Data Type: datetimeoffset`),
+    WorkOrder: z.number().nullable().describe(`
+        * * Field Name: WorkOrder
+        * * Display Name: Work Order
+        * * SQL Data Type: int`),
+    LeadGISParcelNumber: z.string().nullable().describe(`
+        * * Field Name: LeadGISParcelNumber
+        * * Display Name: Lead GIS Parcel Number
+        * * SQL Data Type: nvarchar(30)`),
+    AllGISParcelNumbers: z.string().nullable().describe(`
+        * * Field Name: AllGISParcelNumbers
+        * * Display Name: All GIS Parcel Numbers
+        * * SQL Data Type: nvarchar(MAX)`),
+    PropertySubClass: z.string().nullable().describe(`
+        * * Field Name: PropertySubClass
+        * * Display Name: Property Sub Class
+        * * SQL Data Type: nvarchar(64)`),
+    DecisionID: z.string().nullable().describe(`
+        * * Field Name: DecisionID
+        * * Display Name: Decision ID
+        * * SQL Data Type: uniqueidentifier`),
+    Decision: z.string().nullable().describe(`
+        * * Field Name: Decision
+        * * Display Name: Decision
+        * * SQL Data Type: nvarchar(10)
+        * * Description: The practitioner's own call (Rep Rec): Yes, No or Maybe; NULL when undecided.`),
+    DecisionReason: z.string().nullable().describe(`
+        * * Field Name: DecisionReason
+        * * Display Name: Decision Reason
+        * * SQL Data Type: nvarchar(40)`),
+    DecisionRuleVerdict: z.string().nullable().describe(`
+        * * Field Name: DecisionRuleVerdict
+        * * Display Name: Decision Rule Verdict
+        * * SQL Data Type: nvarchar(20)`),
+    DecidedBy: z.string().nullable().describe(`
+        * * Field Name: DecidedBy
+        * * Display Name: Decided By
+        * * SQL Data Type: nvarchar(100)`),
+    DecisionDiffers: z.boolean().nullable().describe(`
+        * * Field Name: DecisionDiffers
+        * * Display Name: Decision Differs
+        * * SQL Data Type: bit
+        * * Description: 1 when the Rep Rec differs from the Auto Rec's current label (Appeal = Yes, Consider = Maybe, No = No).`),
+    DecisionRuleChanged: z.boolean().nullable().describe(`
+        * * Field Name: DecisionRuleChanged
+        * * Display Name: Decision Rule Changed
+        * * SQL Data Type: bit
+        * * Description: 1 when the rule's verdict has changed since the Rep Rec was made.`),
+    DisplayName: z.string().nullable().describe(`
+        * * Field Name: DisplayName
+        * * Display Name: Display Name
+        * * SQL Data Type: nvarchar(200)
+        * * Description: The confirmed property's name, else the CoStar property name, else NULL.`),
+    CoStarPropertyName: z.string().nullable().describe(`
+        * * Field Name: CoStarPropertyName
+        * * Display Name: Co Star Property Name
+        * * SQL Data Type: nvarchar(200)`),
+    CoStarType: z.string().nullable().describe(`
+        * * Field Name: CoStarType
+        * * Display Name: Co Star Type
+        * * SQL Data Type: nvarchar(50)`),
+    CoStarSecondaryType: z.string().nullable().describe(`
+        * * Field Name: CoStarSecondaryType
+        * * Display Name: Co Star Secondary Type
+        * * SQL Data Type: nvarchar(50)`),
+    ClassMappedType: z.string().nullable().describe(`
+        * * Field Name: ClassMappedType
+        * * Display Name: Class Mapped Type
+        * * SQL Data Type: nvarchar(40)`),
+    ClassMappedSecondaryType: z.string().nullable().describe(`
+        * * Field Name: ClassMappedSecondaryType
+        * * Display Name: Class Mapped Secondary Type
+        * * SQL Data Type: nvarchar(60)`),
+    ClassMappedNeedsReview: z.boolean().nullable().describe(`
+        * * Field Name: ClassMappedNeedsReview
+        * * Display Name: Class Mapped Needs Review
+        * * SQL Data Type: bit`),
+    DisplayType: z.string().nullable().describe(`
+        * * Field Name: DisplayType
+        * * Display Name: Display Type
+        * * SQL Data Type: nvarchar(50)
+        * * Description: The CoStar property type where a member matched CoStar with a type, else the class code's mapped type (PropertyClassMap.MappedType). Display only; never a comparable-pool key.`),
+    DisplaySecondaryType: z.string().nullable().describe(`
+        * * Field Name: DisplaySecondaryType
+        * * Display Name: Display Secondary Type
+        * * SQL Data Type: nvarchar(60)`),
+    TypeSource: z.string().nullable().describe(`
+        * * Field Name: TypeSource
+        * * Display Name: Type Source
+        * * SQL Data Type: nvarchar(10)
+        * * Description: CoStar or Class code: where DisplayType and DisplaySecondaryType come from.`),
+    TypeDisagrees: z.boolean().nullable().describe(`
+        * * Field Name: TypeDisagrees
+        * * Display Name: Type Disagrees
+        * * SQL Data Type: bit
+        * * Description: 1 when CoStar's type and the class code's mapped type name different kinds of property (first word compared).`),
+});
+
+export type indianataxvwAppealRecommendationListEntityType = z.infer<typeof indianataxvwAppealRecommendationListSchema>;
+
+/**
+ * zod schema definition for the entity Appeal Recommendation Notes
+ */
+export const indianataxAppealRecommendationNoteSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: uniqueidentifier
+        * * Default Value: newsequentialid()
+        * * Description: Primary key.`),
+    SubjectKind: z.string().describe(`
+        * * Field Name: SubjectKind
+        * * Display Name: Subject Kind
+        * * SQL Data Type: nvarchar(10)
+        * * Description: Parcel (a standalone parcel or a provisional group, keyed by its lead parcel) or Property (a confirmed property).`),
+    ParcelID: z.string().nullable().describe(`
+        * * Field Name: ParcelID
+        * * Display Name: Parcel
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+        * * Description: The subject's lead parcel, for SubjectKind Parcel; the same parcel AppealRecommendation.ParcelID names.`),
+    PropertyID: z.string().nullable().describe(`
+        * * Field Name: PropertyID
+        * * Display Name: Property
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Properties (vwProperties.ID)
+        * * Description: The confirmed property, for SubjectKind Property.`),
+    AssessmentYear: z.number().describe(`
+        * * Field Name: AssessmentYear
+        * * Display Name: Assessment Year
+        * * SQL Data Type: int
+        * * Description: The assessment year (January 1 valuation date) the note is about.`),
+    Note: z.string().describe(`
+        * * Field Name: Note
+        * * Display Name: Note
+        * * SQL Data Type: nvarchar(2000)
+        * * Description: The note, as the practitioner wrote it.`),
+    MemberParcelIDs: z.string().nullable().describe(`
+        * * Field Name: MemberParcelIDs
+        * * Display Name: Member Parcel IDs
+        * * SQL Data Type: nvarchar(400)
+        * * Description: The subject's member parcel numbers when the note was saved, semicolon-separated, largest AV first, so a note whose group later changes can be re-attached.`),
+    __mj_CreatedAt: z.date().describe(`
+        * * Field Name: __mj_CreatedAt
+        * * Display Name: Created At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    __mj_UpdatedAt: z.date().describe(`
+        * * Field Name: __mj_UpdatedAt
+        * * Display Name: Updated At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    Parcel: z.string().nullable().describe(`
+        * * Field Name: Parcel
+        * * Display Name: Parcel Reference
+        * * SQL Data Type: nvarchar(30)`),
+    Property: z.string().nullable().describe(`
+        * * Field Name: Property
+        * * Display Name: Property Reference
+        * * SQL Data Type: nvarchar(200)`),
+});
+
+export type indianataxAppealRecommendationNoteEntityType = z.infer<typeof indianataxAppealRecommendationNoteSchema>;
 
 /**
  * zod schema definition for the entity Appeal Recommendation Parcels
@@ -8382,6 +8962,107 @@ export const indianataxOwnerPortfolioSchema = z.object({
 export type indianataxOwnerPortfolioEntityType = z.infer<typeof indianataxOwnerPortfolioSchema>;
 
 /**
+ * zod schema definition for the entity Parcel Appeal Statuses
+ */
+export const indianataxvwParcelAppealStatusSchema = z.object({
+    ID: z.string().nullable().describe(`
+        * * Field Name: ID
+        * * Display Name: Appeal Status ID
+        * * SQL Data Type: nvarchar(50)
+        * * Description: Composite key combining ParcelID and AssessmentYear, uniquely identifies an appeal status record`),
+    ParcelID: z.string().nullable().describe(`
+        * * Field Name: ParcelID
+        * * Display Name: Parcel
+        * * SQL Data Type: uniqueidentifier`),
+    AssessmentYear: z.number().describe(`
+        * * Field Name: AssessmentYear
+        * * Display Name: Assessment Year
+        * * SQL Data Type: int`),
+    GISParcelNumber: z.string().nullable().describe(`
+        * * Field Name: GISParcelNumber
+        * * Display Name: GIS Parcel Number
+        * * SQL Data Type: nvarchar(30)`),
+    StatusCode: z.string().describe(`
+        * * Field Name: StatusCode
+        * * Display Name: Status Code
+        * * SQL Data Type: varchar(22)`),
+    StatusText: z.string().describe(`
+        * * Field Name: StatusText
+        * * Display Name: Status
+        * * SQL Data Type: nvarchar(209)`),
+    ChangePct: z.number().nullable().describe(`
+        * * Field Name: ChangePct
+        * * Display Name: Change Percentage
+        * * SQL Data Type: decimal(9, 4)`),
+    Source: z.string().nullable().describe(`
+        * * Field Name: Source
+        * * Display Name: Source
+        * * SQL Data Type: nvarchar(20)`),
+    ListAsOf: z.date().nullable().describe(`
+        * * Field Name: ListAsOf
+        * * Display Name: List Date
+        * * SQL Data Type: date`),
+    ListDisagrees: z.boolean().nullable().describe(`
+        * * Field Name: ListDisagrees
+        * * Display Name: List Disagrees
+        * * SQL Data Type: bit`),
+    ExemptionFiled: z.boolean().nullable().describe(`
+        * * Field Name: ExemptionFiled
+        * * Display Name: Exemption Filed
+        * * SQL Data Type: bit`),
+    BoardSourceDocumentID: z.string().nullable().describe(`
+        * * Field Name: BoardSourceDocumentID
+        * * Display Name: Board Source Document
+        * * SQL Data Type: uniqueidentifier`),
+    ListSourceDocumentID: z.string().nullable().describe(`
+        * * Field Name: ListSourceDocumentID
+        * * Display Name: List Source Document
+        * * SQL Data Type: uniqueidentifier`),
+    BoardOriginal: z.number().nullable().describe(`
+        * * Field Name: BoardOriginal
+        * * Display Name: Board Original Value
+        * * SQL Data Type: decimal(18, 2)`),
+    BoardDetermined: z.number().nullable().describe(`
+        * * Field Name: BoardDetermined
+        * * Display Name: Board Determined Value
+        * * SQL Data Type: decimal(18, 2)`),
+    ListBefore: z.number().nullable().describe(`
+        * * Field Name: ListBefore
+        * * Display Name: List Original Value
+        * * SQL Data Type: decimal(18, 2)`),
+    ListAfter: z.number().nullable().describe(`
+        * * Field Name: ListAfter
+        * * Display Name: List Entered Value
+        * * SQL Data Type: decimal(18, 2)`),
+    AsNoticedValue: z.number().nullable().describe(`
+        * * Field Name: AsNoticedValue
+        * * Display Name: As Noticed Value
+        * * SQL Data Type: decimal(18, 2)`),
+    FinalValue: z.number().nullable().describe(`
+        * * Field Name: FinalValue
+        * * Display Name: Final Value
+        * * SQL Data Type: decimal(18, 2)`),
+    CountyNumber: z.number().describe(`
+        * * Field Name: CountyNumber
+        * * Display Name: County Number
+        * * SQL Data Type: smallint`),
+    BoardSourceURL: z.string().nullable().describe(`
+        * * Field Name: BoardSourceURL
+        * * Display Name: Board Source URL
+        * * SQL Data Type: nvarchar(1000)`),
+    ListSourceTitle: z.string().nullable().describe(`
+        * * Field Name: ListSourceTitle
+        * * Display Name: List Source Title
+        * * SQL Data Type: nvarchar(500)`),
+    BoardSourceTitle: z.string().nullable().describe(`
+        * * Field Name: BoardSourceTitle
+        * * Display Name: Board Source Title
+        * * SQL Data Type: nvarchar(500)`),
+});
+
+export type indianataxvwParcelAppealStatusEntityType = z.infer<typeof indianataxvwParcelAppealStatusSchema>;
+
+/**
  * zod schema definition for the entity Parcel Burden Shifts
  */
 export const bigboxretailParcelBurdenShiftSchema = z.object({
@@ -8839,6 +9520,51 @@ export const bigboxretailParcelSettlementSchema = z.object({
 });
 
 export type bigboxretailParcelSettlementEntityType = z.infer<typeof bigboxretailParcelSettlementSchema>;
+
+/**
+ * zod schema definition for the entity Parcel Source Documents
+ */
+export const indianataxvwParcelSourceDocumentSchema = z.object({
+    ID: z.string().nullable().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: nvarchar(140)
+        * * Description: Composite unique identifier combining Role, ParcelID, SourceDocumentID, and RoleYear to uniquely identify each parcel-document relationship`),
+    ParcelID: z.string().nullable().describe(`
+        * * Field Name: ParcelID
+        * * Display Name: Parcel ID
+        * * SQL Data Type: uniqueidentifier`),
+    SourceDocumentID: z.string().nullable().describe(`
+        * * Field Name: SourceDocumentID
+        * * Display Name: Source Document ID
+        * * SQL Data Type: uniqueidentifier`),
+    Role: z.string().nullable().describe(`
+        * * Field Name: Role
+        * * Display Name: Document Role
+        * * SQL Data Type: nvarchar(40)`),
+    RoleYear: z.number().nullable().describe(`
+        * * Field Name: RoleYear
+        * * Display Name: Role Year
+        * * SQL Data Type: int`),
+    DocumentType: z.string().describe(`
+        * * Field Name: DocumentType
+        * * Display Name: Document Type
+        * * SQL Data Type: nvarchar(50)`),
+    Title: z.string().describe(`
+        * * Field Name: Title
+        * * Display Name: Document Title
+        * * SQL Data Type: nvarchar(500)`),
+    DocumentDate: z.date().nullable().describe(`
+        * * Field Name: DocumentDate
+        * * Display Name: Document Date
+        * * SQL Data Type: date`),
+    SourceURL: z.string().nullable().describe(`
+        * * Field Name: SourceURL
+        * * Display Name: Source URL
+        * * SQL Data Type: nvarchar(1000)`),
+});
+
+export type indianataxvwParcelSourceDocumentEntityType = z.infer<typeof indianataxvwParcelSourceDocumentSchema>;
 
 /**
  * zod schema definition for the entity Parcel Transfers
@@ -9501,6 +10227,22 @@ export const indianataxPropertyClassMapSchema = z.object({
     *   * Residential
     *   * Utility
         * * Description: DLGF statutory class for this property class code, from the code's leading digit per the Property Tax Management System Code List Manual (Code List 1): 100s Agricultural, 200s Mineral, 300s Industrial, 400s Commercial, 500s Residential, 600s/700s Exempt, 800s Utility. This is the statewide-roll taxonomy and the frame DLGF's own ratio study is published in. Distinct from TypeGroup, which is the valuation taxonomy used to build comparable pools for C&I appeal work -- see docs/proposals/property-class-map-statewide.md. Use StatutoryGroup for statewide/roll reporting and TypeGroup for comp selection; never substitute one for the other.`),
+    MappedType: z.string().nullable().describe(`
+        * * Field Name: MappedType
+        * * Display Name: Mapped Type
+        * * SQL Data Type: nvarchar(40)
+        * * Description: The class code expressed as a CoStar-style property type (Multifamily, Industrial, Office, Retail, Hospitality, Health Care, Specialty, Flex, Sports & Entertainment, Land, Residential, Other). Display only; never a comparable-pool key.`),
+    MappedSecondaryType: z.string().nullable().describe(`
+        * * Field Name: MappedSecondaryType
+        * * Display Name: Mapped Secondary Type
+        * * SQL Data Type: nvarchar(60)
+        * * Description: The class code expressed as a CoStar-style secondary type (Apartments, Warehouse, Low-Rise, Hotel, Self-Storage ...); NULL where none fits.`),
+    MappedNeedsReview: z.boolean().describe(`
+        * * Field Name: MappedNeedsReview
+        * * Display Name: Needs Review
+        * * SQL Data Type: bit
+        * * Default Value: 0
+        * * Description: 1 where the mapping is a judgment call the practitioner should confirm.`),
 });
 
 export type indianataxPropertyClassMapEntityType = z.infer<typeof indianataxPropertyClassMapSchema>;
@@ -14075,6 +14817,231 @@ export class indianataxAppealAnalysisIndicationEntity extends BaseEntity<indiana
 
 
 /**
+ * Appeal Filings - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: AppealFiling
+ * * Base View: vwAppealFilings
+ * * @description One row per row of a county list of appealed parcels, as received. Shown beside the appeal recommendation through vwParcelAppealStatus; never an input to the recommendation, the triage or any figure.
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Appeal Filings')
+export class indianataxAppealFilingEntity extends BaseEntity<indianataxAppealFilingEntityType> {
+    /**
+    * Loads the Appeal Filings record from the database
+    * @param ID: string - primary key value to load the Appeal Filings record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxAppealFilingEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: uniqueidentifier
+    * * Default Value: newsequentialid()
+    * * Description: Primary key.
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: SourceDocumentID
+    * * Display Name: Source Document
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Source Documents (vwSourceDocuments.ID)
+    * * Description: The county file (DocumentType APRAResponse) the row was read from.
+    */
+    get SourceDocumentID(): string {
+        return this.Get('SourceDocumentID');
+    }
+    set SourceDocumentID(value: string) {
+        this.Set('SourceDocumentID', value);
+    }
+
+    /**
+    * * Field Name: AssessmentYear
+    * * Display Name: Assessment Year
+    * * SQL Data Type: int
+    * * Description: The assessment year (January 1 valuation date) the list covers.
+    */
+    get AssessmentYear(): number {
+        return this.Get('AssessmentYear');
+    }
+    set AssessmentYear(value: number) {
+        this.Set('AssessmentYear', value);
+    }
+
+    /**
+    * * Field Name: RowNumber
+    * * Display Name: Row Number
+    * * SQL Data Type: int
+    * * Description: The row's line in the file (header = 1).
+    */
+    get RowNumber(): number {
+        return this.Get('RowNumber');
+    }
+    set RowNumber(value: number) {
+        this.Set('RowNumber', value);
+    }
+
+    /**
+    * * Field Name: LocalParcelNumber
+    * * Display Name: Local Parcel Number
+    * * SQL Data Type: nvarchar(40)
+    * * Description: The parcel or account number as the county wrote it (Marion: the 7-digit local number; letter-prefixed values are personal-property accounts).
+    */
+    get LocalParcelNumber(): string {
+        return this.Get('LocalParcelNumber');
+    }
+    set LocalParcelNumber(value: string) {
+        this.Set('LocalParcelNumber', value);
+    }
+
+    /**
+    * * Field Name: ParcelID
+    * * Display Name: Parcel
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+    * * Description: The matched parcel (Marion Parcel.GISParcelNumber); NULL for accounts not in indiana_tax.Parcel (residential, exempt, utility, personal property).
+    */
+    get ParcelID(): string | null {
+        return this.Get('ParcelID');
+    }
+    set ParcelID(value: string | null) {
+        this.Set('ParcelID', value);
+    }
+
+    /**
+    * * Field Name: AppealType
+    * * Display Name: Appeal Type
+    * * SQL Data Type: nvarchar(40)
+    * * Description: The form as written: Form 130 SUBJ, Form 130 OBJ, Form 136, Form 136 CO/U.
+    */
+    get AppealType(): string {
+        return this.Get('AppealType');
+    }
+    set AppealType(value: string) {
+        this.Set('AppealType', value);
+    }
+
+    /**
+    * * Field Name: FormKind
+    * * Display Name: Form Kind
+    * * SQL Data Type: nvarchar(12)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * Exemption
+    *   * Valuation
+    * * Description: Valuation (Form 130) or Exemption (Form 136): an exemption application is not an appeal of value.
+    */
+    get FormKind(): 'Exemption' | 'Valuation' {
+        return this.Get('FormKind');
+    }
+    set FormKind(value: 'Exemption' | 'Valuation') {
+        this.Set('FormKind', value);
+    }
+
+    /**
+    * * Field Name: ListStatus
+    * * Display Name: List Status
+    * * SQL Data Type: nchar(1)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * A
+    *   * D
+    *   * I
+    * * Description: The county's status code: A open, I closed, D a superseded or duplicate entry (read from a cross-check against the board record; the county sent no code list).
+    */
+    get ListStatus(): 'A' | 'D' | 'I' {
+        return this.Get('ListStatus');
+    }
+    set ListStatus(value: 'A' | 'D' | 'I') {
+        this.Set('ListStatus', value);
+    }
+
+    /**
+    * * Field Name: AssessmentBefore
+    * * Display Name: Assessment Before
+    * * SQL Data Type: decimal(18, 2)
+    * * Description: The value appealed (the as-noticed value).
+    */
+    get AssessmentBefore(): number | null {
+        return this.Get('AssessmentBefore');
+    }
+    set AssessmentBefore(value: number | null) {
+        this.Set('AssessmentBefore', value);
+    }
+
+    /**
+    * * Field Name: AssessmentAfter
+    * * Display Name: Assessment After
+    * * SQL Data Type: decimal(18, 2)
+    * * Description: The value now entered on the appeal; equal to AssessmentBefore when no change is entered.
+    */
+    get AssessmentAfter(): number | null {
+        return this.Get('AssessmentAfter');
+    }
+    set AssessmentAfter(value: number | null) {
+        this.Set('AssessmentAfter', value);
+    }
+
+    /**
+    * * Field Name: __mj_CreatedAt
+    * * Display Name: Created At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_CreatedAt(): Date {
+        return this.Get('__mj_CreatedAt');
+    }
+
+    /**
+    * * Field Name: __mj_UpdatedAt
+    * * Display Name: Updated At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_UpdatedAt(): Date {
+        return this.Get('__mj_UpdatedAt');
+    }
+
+    /**
+    * * Field Name: SourceDocument
+    * * Display Name: Source Document
+    * * SQL Data Type: nvarchar(500)
+    */
+    get SourceDocument(): string {
+        return this.Get('SourceDocument');
+    }
+
+    /**
+    * * Field Name: Parcel
+    * * Display Name: Parcel
+    * * SQL Data Type: nvarchar(30)
+    */
+    get Parcel(): string | null {
+        return this.Get('Parcel');
+    }
+}
+
+
+/**
  * Appeal Leads - strongly typed entity sub-class
  * * Schema: indiana_tax
  * * Base Table: AppealLead
@@ -14922,6 +15889,275 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
 
 /**
+ * Appeal Recommendation Decisions - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: AppealRecommendationDecision
+ * * Base View: vwAppealRecommendationDecisions
+ * * @description The practitioner's own Yes / No / Maybe (the Rep Rec) on one appeal-recommendation subject and year, apart from the rule's (the Auto Rec). Keyed like the loader keys a subject, so it survives every rebuild. Never an input to a figure, a grade or a verdict.
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Appeal Recommendation Decisions')
+export class indianataxAppealRecommendationDecisionEntity extends BaseEntity<indianataxAppealRecommendationDecisionEntityType> {
+    /**
+    * Loads the Appeal Recommendation Decisions record from the database
+    * @param ID: string - primary key value to load the Appeal Recommendation Decisions record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxAppealRecommendationDecisionEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * Validate() method override for Appeal Recommendation Decisions entity. This is an auto-generated method that invokes the generated validators for this entity for the following fields:
+    * * Table-Level: Each assessment decision must reference exactly one subject type: either a Parcel with a ParcelID (and no PropertyID), or a Property with a PropertyID (and no ParcelID). An assessment cannot be linked to both subjects simultaneously or to neither subject.
+    * @public
+    * @method
+    * @override
+    */
+    public override Validate(): ValidationResult {
+        const result = super.Validate();
+        this.ValidateSubjectKindAndIDsAreConsistent(result);
+        result.Success = result.Success && (result.Errors.length === 0);
+
+        return result;
+    }
+
+    /**
+    * Each assessment decision must reference exactly one subject type: either a Parcel with a ParcelID (and no PropertyID), or a Property with a PropertyID (and no ParcelID). An assessment cannot be linked to both subjects simultaneously or to neither subject.
+    * @param result - the ValidationResult object to add any errors or warnings to
+    * @public
+    * @method
+    */
+    public ValidateSubjectKindAndIDsAreConsistent(result: ValidationResult) {
+    	const isParcelSubject = this.SubjectKind === "Parcel";
+    	const isPropertySubject = this.SubjectKind === "Property";
+    	const hasParcelID = this.ParcelID != null;
+    	const hasPropertyID = this.PropertyID != null;
+    
+    	const isValidParcelConfiguration = isParcelSubject && hasParcelID && !hasPropertyID;
+    	const isValidPropertyConfiguration = isPropertySubject && hasPropertyID && !hasParcelID;
+    
+    	if (!isValidParcelConfiguration && !isValidPropertyConfiguration) {
+    		result.Errors.push(new ValidationErrorInfo(
+    			"SubjectKind",
+    			"When SubjectKind is 'Parcel', ParcelID must be provided and PropertyID must be null. When SubjectKind is 'Property', PropertyID must be provided and ParcelID must be null.",
+    			this.SubjectKind,
+    			ValidationErrorType.Failure
+    		));
+    	}
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: uniqueidentifier
+    * * Default Value: newsequentialid()
+    * * Description: Primary key.
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: SubjectKind
+    * * Display Name: Subject Kind
+    * * SQL Data Type: nvarchar(10)
+    * * Description: Parcel (a standalone parcel or a provisional group, keyed by AppealRecommendation.ParcelID) or Property (a confirmed property).
+    */
+    get SubjectKind(): string {
+        return this.Get('SubjectKind');
+    }
+    set SubjectKind(value: string) {
+        this.Set('SubjectKind', value);
+    }
+
+    /**
+    * * Field Name: ParcelID
+    * * Display Name: Parcel
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+    * * Description: AppealRecommendation.ParcelID of the subject, for SubjectKind Parcel.
+    */
+    get ParcelID(): string | null {
+        return this.Get('ParcelID');
+    }
+    set ParcelID(value: string | null) {
+        this.Set('ParcelID', value);
+    }
+
+    /**
+    * * Field Name: PropertyID
+    * * Display Name: Property
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Properties (vwProperties.ID)
+    * * Description: The confirmed property, for SubjectKind Property.
+    */
+    get PropertyID(): string | null {
+        return this.Get('PropertyID');
+    }
+    set PropertyID(value: string | null) {
+        this.Set('PropertyID', value);
+    }
+
+    /**
+    * * Field Name: AssessmentYear
+    * * Display Name: Assessment Year
+    * * SQL Data Type: int
+    * * Description: The assessment year the call is for.
+    */
+    get AssessmentYear(): number {
+        return this.Get('AssessmentYear');
+    }
+    set AssessmentYear(value: number) {
+        this.Set('AssessmentYear', value);
+    }
+
+    /**
+    * * Field Name: Decision
+    * * Display Name: Decision
+    * * SQL Data Type: nvarchar(10)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * Maybe
+    *   * No
+    *   * Yes
+    * * Description: Yes, No or Maybe.
+    */
+    get Decision(): 'Maybe' | 'No' | 'Yes' {
+        return this.Get('Decision');
+    }
+    set Decision(value: 'Maybe' | 'No' | 'Yes') {
+        this.Set('Decision', value);
+    }
+
+    /**
+    * * Field Name: ReasonCode
+    * * Display Name: Reason Code
+    * * SQL Data Type: nvarchar(40)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * client-relationship
+    *   * condition-or-vacancy
+    *   * data-error
+    *   * evidence-stronger-than-rule
+    *   * evidence-weaker-than-rule
+    *   * other
+    *   * owner-information
+    *   * recent-sale
+    *   * value-already-agreed
+    * * Description: Why the call differs from the rule, when it does: owner-information, condition-or-vacancy, recent-sale, value-already-agreed, data-error, evidence-stronger-than-rule, evidence-weaker-than-rule, client-relationship, other. NULL for a bulk call or a call that agrees.
+    */
+    get ReasonCode(): 'client-relationship' | 'condition-or-vacancy' | 'data-error' | 'evidence-stronger-than-rule' | 'evidence-weaker-than-rule' | 'other' | 'owner-information' | 'recent-sale' | 'value-already-agreed' | null {
+        return this.Get('ReasonCode');
+    }
+    set ReasonCode(value: 'client-relationship' | 'condition-or-vacancy' | 'data-error' | 'evidence-stronger-than-rule' | 'evidence-weaker-than-rule' | 'other' | 'owner-information' | 'recent-sale' | 'value-already-agreed' | null) {
+        this.Set('ReasonCode', value);
+    }
+
+    /**
+    * * Field Name: RuleVerdictAtDecision
+    * * Display Name: Rule Verdict At Decision
+    * * SQL Data Type: nvarchar(20)
+    * * Description: The rule's verdict when the call was made (Appeal, Consider, No, not-available).
+    */
+    get RuleVerdictAtDecision(): string {
+        return this.Get('RuleVerdictAtDecision');
+    }
+    set RuleVerdictAtDecision(value: string) {
+        this.Set('RuleVerdictAtDecision', value);
+    }
+
+    /**
+    * * Field Name: RuleVersionAtDecision
+    * * Display Name: Rule Version At Decision
+    * * SQL Data Type: nvarchar(60)
+    * * Description: The rule version (MethodologyVersion) when the call was made.
+    */
+    get RuleVersionAtDecision(): string {
+        return this.Get('RuleVersionAtDecision');
+    }
+    set RuleVersionAtDecision(value: string) {
+        this.Set('RuleVersionAtDecision', value);
+    }
+
+    /**
+    * * Field Name: DecidedByUserID
+    * * Display Name: Decided By User
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: MJ: Users (vwUsers.ID)
+    * * Description: The user who made the call.
+    */
+    get DecidedByUserID(): string | null {
+        return this.Get('DecidedByUserID');
+    }
+    set DecidedByUserID(value: string | null) {
+        this.Set('DecidedByUserID', value);
+    }
+
+    /**
+    * * Field Name: __mj_CreatedAt
+    * * Display Name: Created At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_CreatedAt(): Date {
+        return this.Get('__mj_CreatedAt');
+    }
+
+    /**
+    * * Field Name: __mj_UpdatedAt
+    * * Display Name: Updated At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_UpdatedAt(): Date {
+        return this.Get('__mj_UpdatedAt');
+    }
+
+    /**
+    * * Field Name: Parcel
+    * * Display Name: Parcel Display
+    * * SQL Data Type: nvarchar(30)
+    */
+    get Parcel(): string | null {
+        return this.Get('Parcel');
+    }
+
+    /**
+    * * Field Name: Property
+    * * Display Name: Property Display
+    * * SQL Data Type: nvarchar(200)
+    */
+    get Property(): string | null {
+        return this.Get('Property');
+    }
+
+    /**
+    * * Field Name: DecidedByUser
+    * * Display Name: Decided By User Display
+    * * SQL Data Type: nvarchar(100)
+    */
+    get DecidedByUser(): string | null {
+        return this.Get('DecidedByUser');
+    }
+}
+
+
+/**
  * Appeal Recommendation Evidences - strongly typed entity sub-class
  * * Schema: indiana_tax
  * * Base Table: AppealRecommendationEvidence
@@ -15267,6 +16503,1192 @@ export class indianataxAppealRecommendationEvidenceEntity extends BaseEntity<ind
     */
     get SourceDocument(): string | null {
         return this.Get('SourceDocument');
+    }
+}
+
+
+/**
+ * Appeal Recommendation List - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: vwAppealRecommendationList
+ * * Base View: vwAppealRecommendationList
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Appeal Recommendation List')
+export class indianataxvwAppealRecommendationListEntity extends BaseEntity<indianataxvwAppealRecommendationListEntityType> {
+    /**
+    * Loads the Appeal Recommendation List record from the database
+    * @param ID: string - primary key value to load the Appeal Recommendation List record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxvwAppealRecommendationListEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * Appeal Recommendation List - AllowCreateAPI and AllowUpdateAPI are both set to 0 in the database.  Save is not allowed, so this method is generated to override the base class method and throw an error. To enable save for this entity, set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.
+    * @public
+    * @method
+    * @override
+    * @memberof indianataxvwAppealRecommendationListEntity
+    * @throws {Error} - Save is not allowed for Appeal Recommendation List, to enable it set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.
+    */
+    public override async Save(options?: EntitySaveOptions) : Promise<boolean> {
+        throw new Error('Save is not allowed for Appeal Recommendation List, to enable it set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.');
+    }
+
+    /**
+    * Appeal Recommendation List - AllowDeleteAPI is set to 0 in the database.  Delete is not allowed, so this method is generated to override the base class method and throw an error. To enable delete for this entity, set AllowDeleteAPI to 1 in the database.
+    * @public
+    * @method
+    * @override
+    * @memberof indianataxvwAppealRecommendationListEntity
+    * @throws {Error} - Delete is not allowed for Appeal Recommendation List, to enable it set AllowDeleteAPI to 1 in the database.
+    */
+    public override async Delete(): Promise<boolean> {
+        throw new Error('Delete is not allowed for Appeal Recommendation List, to enable it set AllowDeleteAPI to 1 in the database.');
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: Recommendation ID
+    * * SQL Data Type: uniqueidentifier
+    * * Description: Unique identifier for this appeal recommendation record
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: AssessmentYear
+    * * Display Name: Assessment Year
+    * * SQL Data Type: int
+    */
+    get AssessmentYear(): number {
+        return this.Get('AssessmentYear');
+    }
+    set AssessmentYear(value: number) {
+        this.Set('AssessmentYear', value);
+    }
+
+    /**
+    * * Field Name: SubjectKind
+    * * Display Name: Subject Kind
+    * * SQL Data Type: nvarchar(10)
+    */
+    get SubjectKind(): string {
+        return this.Get('SubjectKind');
+    }
+    set SubjectKind(value: string) {
+        this.Set('SubjectKind', value);
+    }
+
+    /**
+    * * Field Name: SubjectParcelID
+    * * Display Name: Subject Parcel
+    * * SQL Data Type: uniqueidentifier
+    */
+    get SubjectParcelID(): string | null {
+        return this.Get('SubjectParcelID');
+    }
+    set SubjectParcelID(value: string | null) {
+        this.Set('SubjectParcelID', value);
+    }
+
+    /**
+    * * Field Name: PropertyID
+    * * Display Name: Subject Property
+    * * SQL Data Type: uniqueidentifier
+    */
+    get PropertyID(): string | null {
+        return this.Get('PropertyID');
+    }
+    set PropertyID(value: string | null) {
+        this.Set('PropertyID', value);
+    }
+
+    /**
+    * * Field Name: GroupingStatus
+    * * Display Name: Grouping Status
+    * * SQL Data Type: nvarchar(20)
+    */
+    get GroupingStatus(): string {
+        return this.Get('GroupingStatus');
+    }
+    set GroupingStatus(value: string) {
+        this.Set('GroupingStatus', value);
+    }
+
+    /**
+    * * Field Name: Verdict
+    * * Display Name: Verdict
+    * * SQL Data Type: nvarchar(16)
+    */
+    get Verdict(): string {
+        return this.Get('Verdict');
+    }
+    set Verdict(value: string) {
+        this.Set('Verdict', value);
+    }
+
+    /**
+    * * Field Name: NotAvailableReason
+    * * Display Name: Not Available Reason
+    * * SQL Data Type: nvarchar(60)
+    */
+    get NotAvailableReason(): string | null {
+        return this.Get('NotAvailableReason');
+    }
+    set NotAvailableReason(value: string | null) {
+        this.Set('NotAvailableReason', value);
+    }
+
+    /**
+    * * Field Name: ConfidenceTier
+    * * Display Name: Confidence Tier
+    * * SQL Data Type: nvarchar(8)
+    */
+    get ConfidenceTier(): string | null {
+        return this.Get('ConfidenceTier');
+    }
+    set ConfidenceTier(value: string | null) {
+        this.Set('ConfidenceTier', value);
+    }
+
+    /**
+    * * Field Name: MethodologyVersion
+    * * Display Name: Methodology Version
+    * * SQL Data Type: nvarchar(40)
+    */
+    get MethodologyVersion(): string {
+        return this.Get('MethodologyVersion');
+    }
+    set MethodologyVersion(value: string) {
+        this.Set('MethodologyVersion', value);
+    }
+
+    /**
+    * * Field Name: CurrentAV
+    * * Display Name: Current Assessed Value
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get CurrentAV(): number | null {
+        return this.Get('CurrentAV');
+    }
+    set CurrentAV(value: number | null) {
+        this.Set('CurrentAV', value);
+    }
+
+    /**
+    * * Field Name: PriorAVAsDetermined
+    * * Display Name: Prior AV (As Determined)
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get PriorAVAsDetermined(): number | null {
+        return this.Get('PriorAVAsDetermined');
+    }
+    set PriorAVAsDetermined(value: number | null) {
+        this.Set('PriorAVAsDetermined', value);
+    }
+
+    /**
+    * * Field Name: ChangePct
+    * * Display Name: AV Change %
+    * * SQL Data Type: decimal(9, 4)
+    */
+    get ChangePct(): number | null {
+        return this.Get('ChangePct');
+    }
+    set ChangePct(value: number | null) {
+        this.Set('ChangePct', value);
+    }
+
+    /**
+    * * Field Name: UnitOfComparison
+    * * Display Name: Unit of Comparison
+    * * SQL Data Type: nvarchar(10)
+    */
+    get UnitOfComparison(): string | null {
+        return this.Get('UnitOfComparison');
+    }
+    set UnitOfComparison(value: string | null) {
+        this.Set('UnitOfComparison', value);
+    }
+
+    /**
+    * * Field Name: Denominator
+    * * Display Name: Denominator
+    * * SQL Data Type: decimal(14, 2)
+    */
+    get Denominator(): number | null {
+        return this.Get('Denominator');
+    }
+    set Denominator(value: number | null) {
+        this.Set('Denominator', value);
+    }
+
+    /**
+    * * Field Name: DenominatorIsFallback
+    * * Display Name: Denominator Is Fallback
+    * * SQL Data Type: bit
+    */
+    get DenominatorIsFallback(): boolean {
+        return this.Get('DenominatorIsFallback');
+    }
+    set DenominatorIsFallback(value: boolean) {
+        this.Set('DenominatorIsFallback', value);
+    }
+
+    /**
+    * * Field Name: AVPerUnit
+    * * Display Name: AV Per Unit
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get AVPerUnit(): number | null {
+        return this.Get('AVPerUnit');
+    }
+    set AVPerUnit(value: number | null) {
+        this.Set('AVPerUnit', value);
+    }
+
+    /**
+    * * Field Name: AskValue
+    * * Display Name: Ask Value
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get AskValue(): number | null {
+        return this.Get('AskValue');
+    }
+    set AskValue(value: number | null) {
+        this.Set('AskValue', value);
+    }
+
+    /**
+    * * Field Name: FloorValue
+    * * Display Name: Floor Value
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get FloorValue(): number | null {
+        return this.Get('FloorValue');
+    }
+    set FloorValue(value: number | null) {
+        this.Set('FloorValue', value);
+    }
+
+    /**
+    * * Field Name: EstSavingsAtAsk
+    * * Display Name: Estimated Savings At Ask
+    * * SQL Data Type: decimal(14, 2)
+    */
+    get EstSavingsAtAsk(): number | null {
+        return this.Get('EstSavingsAtAsk');
+    }
+    set EstSavingsAtAsk(value: number | null) {
+        this.Set('EstSavingsAtAsk', value);
+    }
+
+    /**
+    * * Field Name: Exempt
+    * * Display Name: Exempt
+    * * SQL Data Type: bit
+    */
+    get Exempt(): boolean {
+        return this.Get('Exempt');
+    }
+    set Exempt(value: boolean) {
+        this.Set('Exempt', value);
+    }
+
+    /**
+    * * Field Name: AlreadyAppealed
+    * * Display Name: Already Appealed
+    * * SQL Data Type: bit
+    */
+    get AlreadyAppealed(): boolean {
+        return this.Get('AlreadyAppealed');
+    }
+    set AlreadyAppealed(value: boolean) {
+        this.Set('AlreadyAppealed', value);
+    }
+
+    /**
+    * * Field Name: ExistingRep
+    * * Display Name: Existing Representative
+    * * SQL Data Type: nvarchar(200)
+    */
+    get ExistingRep(): string | null {
+        return this.Get('ExistingRep');
+    }
+    set ExistingRep(value: string | null) {
+        this.Set('ExistingRep', value);
+    }
+
+    /**
+    * * Field Name: LeadParcelID
+    * * Display Name: Lead Parcel ID
+    * * SQL Data Type: uniqueidentifier
+    */
+    get LeadParcelID(): string | null {
+        return this.Get('LeadParcelID');
+    }
+    set LeadParcelID(value: string | null) {
+        this.Set('LeadParcelID', value);
+    }
+
+    /**
+    * * Field Name: LeadParcelNumber
+    * * Display Name: Lead Parcel Number
+    * * SQL Data Type: nvarchar(30)
+    */
+    get LeadParcelNumber(): string | null {
+        return this.Get('LeadParcelNumber');
+    }
+    set LeadParcelNumber(value: string | null) {
+        this.Set('LeadParcelNumber', value);
+    }
+
+    /**
+    * * Field Name: Address
+    * * Display Name: Address
+    * * SQL Data Type: nvarchar(300)
+    */
+    get Address(): string | null {
+        return this.Get('Address');
+    }
+    set Address(value: string | null) {
+        this.Set('Address', value);
+    }
+
+    /**
+    * * Field Name: TaxpayerName
+    * * Display Name: Taxpayer Name
+    * * SQL Data Type: nvarchar(300)
+    */
+    get TaxpayerName(): string | null {
+        return this.Get('TaxpayerName');
+    }
+    set TaxpayerName(value: string | null) {
+        this.Set('TaxpayerName', value);
+    }
+
+    /**
+    * * Field Name: EntityName
+    * * Display Name: Entity Name
+    * * SQL Data Type: nvarchar(300)
+    */
+    get EntityName(): string | null {
+        return this.Get('EntityName');
+    }
+    set EntityName(value: string | null) {
+        this.Set('EntityName', value);
+    }
+
+    /**
+    * * Field Name: Neighborhood
+    * * Display Name: Neighborhood
+    * * SQL Data Type: nvarchar(32)
+    */
+    get Neighborhood(): string | null {
+        return this.Get('Neighborhood');
+    }
+    set Neighborhood(value: string | null) {
+        this.Set('Neighborhood', value);
+    }
+
+    /**
+    * * Field Name: YearBuilt
+    * * Display Name: Year Built
+    * * SQL Data Type: smallint
+    */
+    get YearBuilt(): number | null {
+        return this.Get('YearBuilt');
+    }
+    set YearBuilt(value: number | null) {
+        this.Set('YearBuilt', value);
+    }
+
+    /**
+    * * Field Name: EffectiveYear
+    * * Display Name: Effective Year
+    * * SQL Data Type: smallint
+    */
+    get EffectiveYear(): number | null {
+        return this.Get('EffectiveYear');
+    }
+    set EffectiveYear(value: number | null) {
+        this.Set('EffectiveYear', value);
+    }
+
+    /**
+    * * Field Name: PropertyTypeGroup
+    * * Display Name: Property Type Group
+    * * SQL Data Type: nvarchar(20)
+    */
+    get PropertyTypeGroup(): string | null {
+        return this.Get('PropertyTypeGroup');
+    }
+    set PropertyTypeGroup(value: string | null) {
+        this.Set('PropertyTypeGroup', value);
+    }
+
+    /**
+    * * Field Name: PropertyClassLabel
+    * * Display Name: Property Class
+    * * SQL Data Type: nvarchar(120)
+    */
+    get PropertyClassLabel(): string | null {
+        return this.Get('PropertyClassLabel');
+    }
+    set PropertyClassLabel(value: string | null) {
+        this.Set('PropertyClassLabel', value);
+    }
+
+    /**
+    * * Field Name: MemberCount
+    * * Display Name: Member Count
+    * * SQL Data Type: int
+    */
+    get MemberCount(): number | null {
+        return this.Get('MemberCount');
+    }
+    set MemberCount(value: number | null) {
+        this.Set('MemberCount', value);
+    }
+
+    /**
+    * * Field Name: OwnerCount
+    * * Display Name: Owner Count
+    * * SQL Data Type: int
+    */
+    get OwnerCount(): number | null {
+        return this.Get('OwnerCount');
+    }
+    set OwnerCount(value: number | null) {
+        this.Set('OwnerCount', value);
+    }
+
+    /**
+    * * Field Name: EntityCount
+    * * Display Name: Entity Count
+    * * SQL Data Type: int
+    */
+    get EntityCount(): number | null {
+        return this.Get('EntityCount');
+    }
+    set EntityCount(value: number | null) {
+        this.Set('EntityCount', value);
+    }
+
+    /**
+    * * Field Name: AcresTotal
+    * * Display Name: Total Acres
+    * * SQL Data Type: decimal(38, 4)
+    */
+    get AcresTotal(): number | null {
+        return this.Get('AcresTotal');
+    }
+    set AcresTotal(value: number | null) {
+        this.Set('AcresTotal', value);
+    }
+
+    /**
+    * * Field Name: AllParcelNumbers
+    * * Display Name: All Parcel Numbers
+    * * SQL Data Type: nvarchar(MAX)
+    */
+    get AllParcelNumbers(): string | null {
+        return this.Get('AllParcelNumbers');
+    }
+    set AllParcelNumbers(value: string | null) {
+        this.Set('AllParcelNumbers', value);
+    }
+
+    /**
+    * * Field Name: MemberOwners
+    * * Display Name: Member Owners
+    * * SQL Data Type: nvarchar(MAX)
+    * * Description: Each member's owner of record, in the order of AllParcelNumbers, separated by ' | '; an em dash where a member has none.
+    */
+    get MemberOwners(): string | null {
+        return this.Get('MemberOwners');
+    }
+    set MemberOwners(value: string | null) {
+        this.Set('MemberOwners', value);
+    }
+
+    /**
+    * * Field Name: MemberEntities
+    * * Display Name: Member Entities
+    * * SQL Data Type: nvarchar(MAX)
+    * * Description: Each member's parent owner (latest Marion owner-portfolio run), in the order of AllParcelNumbers, separated by ' | '; an em dash where a member is in no portfolio.
+    */
+    get MemberEntities(): string | null {
+        return this.Get('MemberEntities');
+    }
+    set MemberEntities(value: string | null) {
+        this.Set('MemberEntities', value);
+    }
+
+    /**
+    * * Field Name: PropertyName
+    * * Display Name: Property Name
+    * * SQL Data Type: nvarchar(200)
+    */
+    get PropertyName(): string | null {
+        return this.Get('PropertyName');
+    }
+    set PropertyName(value: string | null) {
+        this.Set('PropertyName', value);
+    }
+
+    /**
+    * * Field Name: StrengthScore
+    * * Display Name: Strength Score
+    * * SQL Data Type: tinyint
+    */
+    get StrengthScore(): number | null {
+        return this.Get('StrengthScore');
+    }
+    set StrengthScore(value: number | null) {
+        this.Set('StrengthScore', value);
+    }
+
+    /**
+    * * Field Name: StrengthMax
+    * * Display Name: Strength Max
+    * * SQL Data Type: tinyint
+    */
+    get StrengthMax(): number | null {
+        return this.Get('StrengthMax');
+    }
+    set StrengthMax(value: number | null) {
+        this.Set('StrengthMax', value);
+    }
+
+    /**
+    * * Field Name: AgainstScore
+    * * Display Name: Against Score
+    * * SQL Data Type: tinyint
+    */
+    get AgainstScore(): number | null {
+        return this.Get('AgainstScore');
+    }
+    set AgainstScore(value: number | null) {
+        this.Set('AgainstScore', value);
+    }
+
+    /**
+    * * Field Name: AgainstLevel
+    * * Display Name: Against Level
+    * * SQL Data Type: nvarchar(10)
+    */
+    get AgainstLevel(): string | null {
+        return this.Get('AgainstLevel');
+    }
+    set AgainstLevel(value: string | null) {
+        this.Set('AgainstLevel', value);
+    }
+
+    /**
+    * * Field Name: LikelihoodDecided
+    * * Display Name: Likelihood (Decided)
+    * * SQL Data Type: decimal(5, 4)
+    */
+    get LikelihoodDecided(): number | null {
+        return this.Get('LikelihoodDecided');
+    }
+    set LikelihoodDecided(value: number | null) {
+        this.Set('LikelihoodDecided', value);
+    }
+
+    /**
+    * * Field Name: TaxAtIssue
+    * * Display Name: Tax At Issue
+    * * SQL Data Type: decimal(14, 2)
+    */
+    get TaxAtIssue(): number | null {
+        return this.Get('TaxAtIssue');
+    }
+    set TaxAtIssue(value: number | null) {
+        this.Set('TaxAtIssue', value);
+    }
+
+    /**
+    * * Field Name: ExpectedSavingsBase
+    * * Display Name: Expected Savings (Base)
+    * * SQL Data Type: decimal(14, 2)
+    */
+    get ExpectedSavingsBase(): number | null {
+        return this.Get('ExpectedSavingsBase');
+    }
+    set ExpectedSavingsBase(value: number | null) {
+        this.Set('ExpectedSavingsBase', value);
+    }
+
+    /**
+    * * Field Name: NotWorkableReason
+    * * Display Name: Not Workable Reason
+    * * SQL Data Type: nvarchar(20)
+    */
+    get NotWorkableReason(): string | null {
+        return this.Get('NotWorkableReason');
+    }
+    set NotWorkableReason(value: string | null) {
+        this.Set('NotWorkableReason', value);
+    }
+
+    /**
+    * * Field Name: IsWorkable
+    * * Display Name: Is Workable
+    * * SQL Data Type: int
+    */
+    get IsWorkable(): number {
+        return this.Get('IsWorkable');
+    }
+    set IsWorkable(value: number) {
+        this.Set('IsWorkable', value);
+    }
+
+    /**
+    * * Field Name: NoteID
+    * * Display Name: Note ID
+    * * SQL Data Type: uniqueidentifier
+    */
+    get NoteID(): string | null {
+        return this.Get('NoteID');
+    }
+    set NoteID(value: string | null) {
+        this.Set('NoteID', value);
+    }
+
+    /**
+    * * Field Name: Note
+    * * Display Name: Note
+    * * SQL Data Type: nvarchar(2000)
+    */
+    get Note(): string | null {
+        return this.Get('Note');
+    }
+    set Note(value: string | null) {
+        this.Set('Note', value);
+    }
+
+    /**
+    * * Field Name: NoteMemberParcels
+    * * Display Name: Note Member Parcels
+    * * SQL Data Type: nvarchar(400)
+    * * Description: AppealRecommendationNote.MemberParcelIDs: the member parcel numbers the note was written for; differs from AllParcelNumbers when the group has changed since.
+    */
+    get NoteMemberParcels(): string | null {
+        return this.Get('NoteMemberParcels');
+    }
+    set NoteMemberParcels(value: string | null) {
+        this.Set('NoteMemberParcels', value);
+    }
+
+    /**
+    * * Field Name: NoteUpdatedAt
+    * * Display Name: Note Updated At
+    * * SQL Data Type: datetimeoffset
+    */
+    get NoteUpdatedAt(): Date | null {
+        return this.Get('NoteUpdatedAt');
+    }
+    set NoteUpdatedAt(value: Date | null) {
+        this.Set('NoteUpdatedAt', value);
+    }
+
+    /**
+    * * Field Name: WorkOrder
+    * * Display Name: Work Order
+    * * SQL Data Type: int
+    */
+    get WorkOrder(): number | null {
+        return this.Get('WorkOrder');
+    }
+    set WorkOrder(value: number | null) {
+        this.Set('WorkOrder', value);
+    }
+
+    /**
+    * * Field Name: LeadGISParcelNumber
+    * * Display Name: Lead GIS Parcel Number
+    * * SQL Data Type: nvarchar(30)
+    */
+    get LeadGISParcelNumber(): string | null {
+        return this.Get('LeadGISParcelNumber');
+    }
+    set LeadGISParcelNumber(value: string | null) {
+        this.Set('LeadGISParcelNumber', value);
+    }
+
+    /**
+    * * Field Name: AllGISParcelNumbers
+    * * Display Name: All GIS Parcel Numbers
+    * * SQL Data Type: nvarchar(MAX)
+    */
+    get AllGISParcelNumbers(): string | null {
+        return this.Get('AllGISParcelNumbers');
+    }
+    set AllGISParcelNumbers(value: string | null) {
+        this.Set('AllGISParcelNumbers', value);
+    }
+
+    /**
+    * * Field Name: PropertySubClass
+    * * Display Name: Property Sub Class
+    * * SQL Data Type: nvarchar(64)
+    */
+    get PropertySubClass(): string | null {
+        return this.Get('PropertySubClass');
+    }
+    set PropertySubClass(value: string | null) {
+        this.Set('PropertySubClass', value);
+    }
+
+    /**
+    * * Field Name: DecisionID
+    * * Display Name: Decision ID
+    * * SQL Data Type: uniqueidentifier
+    */
+    get DecisionID(): string | null {
+        return this.Get('DecisionID');
+    }
+    set DecisionID(value: string | null) {
+        this.Set('DecisionID', value);
+    }
+
+    /**
+    * * Field Name: Decision
+    * * Display Name: Decision
+    * * SQL Data Type: nvarchar(10)
+    * * Description: The practitioner's own call (Rep Rec): Yes, No or Maybe; NULL when undecided.
+    */
+    get Decision(): string | null {
+        return this.Get('Decision');
+    }
+    set Decision(value: string | null) {
+        this.Set('Decision', value);
+    }
+
+    /**
+    * * Field Name: DecisionReason
+    * * Display Name: Decision Reason
+    * * SQL Data Type: nvarchar(40)
+    */
+    get DecisionReason(): string | null {
+        return this.Get('DecisionReason');
+    }
+    set DecisionReason(value: string | null) {
+        this.Set('DecisionReason', value);
+    }
+
+    /**
+    * * Field Name: DecisionRuleVerdict
+    * * Display Name: Decision Rule Verdict
+    * * SQL Data Type: nvarchar(20)
+    */
+    get DecisionRuleVerdict(): string | null {
+        return this.Get('DecisionRuleVerdict');
+    }
+    set DecisionRuleVerdict(value: string | null) {
+        this.Set('DecisionRuleVerdict', value);
+    }
+
+    /**
+    * * Field Name: DecidedBy
+    * * Display Name: Decided By
+    * * SQL Data Type: nvarchar(100)
+    */
+    get DecidedBy(): string | null {
+        return this.Get('DecidedBy');
+    }
+    set DecidedBy(value: string | null) {
+        this.Set('DecidedBy', value);
+    }
+
+    /**
+    * * Field Name: DecisionDiffers
+    * * Display Name: Decision Differs
+    * * SQL Data Type: bit
+    * * Description: 1 when the Rep Rec differs from the Auto Rec's current label (Appeal = Yes, Consider = Maybe, No = No).
+    */
+    get DecisionDiffers(): boolean | null {
+        return this.Get('DecisionDiffers');
+    }
+    set DecisionDiffers(value: boolean | null) {
+        this.Set('DecisionDiffers', value);
+    }
+
+    /**
+    * * Field Name: DecisionRuleChanged
+    * * Display Name: Decision Rule Changed
+    * * SQL Data Type: bit
+    * * Description: 1 when the rule's verdict has changed since the Rep Rec was made.
+    */
+    get DecisionRuleChanged(): boolean | null {
+        return this.Get('DecisionRuleChanged');
+    }
+    set DecisionRuleChanged(value: boolean | null) {
+        this.Set('DecisionRuleChanged', value);
+    }
+
+    /**
+    * * Field Name: DisplayName
+    * * Display Name: Display Name
+    * * SQL Data Type: nvarchar(200)
+    * * Description: The confirmed property's name, else the CoStar property name, else NULL.
+    */
+    get DisplayName(): string | null {
+        return this.Get('DisplayName');
+    }
+    set DisplayName(value: string | null) {
+        this.Set('DisplayName', value);
+    }
+
+    /**
+    * * Field Name: CoStarPropertyName
+    * * Display Name: Co Star Property Name
+    * * SQL Data Type: nvarchar(200)
+    */
+    get CoStarPropertyName(): string | null {
+        return this.Get('CoStarPropertyName');
+    }
+    set CoStarPropertyName(value: string | null) {
+        this.Set('CoStarPropertyName', value);
+    }
+
+    /**
+    * * Field Name: CoStarType
+    * * Display Name: Co Star Type
+    * * SQL Data Type: nvarchar(50)
+    */
+    get CoStarType(): string | null {
+        return this.Get('CoStarType');
+    }
+    set CoStarType(value: string | null) {
+        this.Set('CoStarType', value);
+    }
+
+    /**
+    * * Field Name: CoStarSecondaryType
+    * * Display Name: Co Star Secondary Type
+    * * SQL Data Type: nvarchar(50)
+    */
+    get CoStarSecondaryType(): string | null {
+        return this.Get('CoStarSecondaryType');
+    }
+    set CoStarSecondaryType(value: string | null) {
+        this.Set('CoStarSecondaryType', value);
+    }
+
+    /**
+    * * Field Name: ClassMappedType
+    * * Display Name: Class Mapped Type
+    * * SQL Data Type: nvarchar(40)
+    */
+    get ClassMappedType(): string | null {
+        return this.Get('ClassMappedType');
+    }
+    set ClassMappedType(value: string | null) {
+        this.Set('ClassMappedType', value);
+    }
+
+    /**
+    * * Field Name: ClassMappedSecondaryType
+    * * Display Name: Class Mapped Secondary Type
+    * * SQL Data Type: nvarchar(60)
+    */
+    get ClassMappedSecondaryType(): string | null {
+        return this.Get('ClassMappedSecondaryType');
+    }
+    set ClassMappedSecondaryType(value: string | null) {
+        this.Set('ClassMappedSecondaryType', value);
+    }
+
+    /**
+    * * Field Name: ClassMappedNeedsReview
+    * * Display Name: Class Mapped Needs Review
+    * * SQL Data Type: bit
+    */
+    get ClassMappedNeedsReview(): boolean | null {
+        return this.Get('ClassMappedNeedsReview');
+    }
+    set ClassMappedNeedsReview(value: boolean | null) {
+        this.Set('ClassMappedNeedsReview', value);
+    }
+
+    /**
+    * * Field Name: DisplayType
+    * * Display Name: Display Type
+    * * SQL Data Type: nvarchar(50)
+    * * Description: The CoStar property type where a member matched CoStar with a type, else the class code's mapped type (PropertyClassMap.MappedType). Display only; never a comparable-pool key.
+    */
+    get DisplayType(): string | null {
+        return this.Get('DisplayType');
+    }
+    set DisplayType(value: string | null) {
+        this.Set('DisplayType', value);
+    }
+
+    /**
+    * * Field Name: DisplaySecondaryType
+    * * Display Name: Display Secondary Type
+    * * SQL Data Type: nvarchar(60)
+    */
+    get DisplaySecondaryType(): string | null {
+        return this.Get('DisplaySecondaryType');
+    }
+    set DisplaySecondaryType(value: string | null) {
+        this.Set('DisplaySecondaryType', value);
+    }
+
+    /**
+    * * Field Name: TypeSource
+    * * Display Name: Type Source
+    * * SQL Data Type: nvarchar(10)
+    * * Description: CoStar or Class code: where DisplayType and DisplaySecondaryType come from.
+    */
+    get TypeSource(): string | null {
+        return this.Get('TypeSource');
+    }
+    set TypeSource(value: string | null) {
+        this.Set('TypeSource', value);
+    }
+
+    /**
+    * * Field Name: TypeDisagrees
+    * * Display Name: Type Disagrees
+    * * SQL Data Type: bit
+    * * Description: 1 when CoStar's type and the class code's mapped type name different kinds of property (first word compared).
+    */
+    get TypeDisagrees(): boolean | null {
+        return this.Get('TypeDisagrees');
+    }
+    set TypeDisagrees(value: boolean | null) {
+        this.Set('TypeDisagrees', value);
+    }
+}
+
+
+/**
+ * Appeal Recommendation Notes - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: AppealRecommendationNote
+ * * Base View: vwAppealRecommendationNotes
+ * * @description The practitioner's note on one appeal-recommendation subject for one assessment year, written on the Appeal Recommendation screen. Keyed like the loader keys a subject, so it survives every rebuild of the recommendations. Never an input to a figure, a grade or a verdict.
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Appeal Recommendation Notes')
+export class indianataxAppealRecommendationNoteEntity extends BaseEntity<indianataxAppealRecommendationNoteEntityType> {
+    /**
+    * Loads the Appeal Recommendation Notes record from the database
+    * @param ID: string - primary key value to load the Appeal Recommendation Notes record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxAppealRecommendationNoteEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * Validate() method override for Appeal Recommendation Notes entity. This is an auto-generated method that invokes the generated validators for this entity for the following fields:
+    * * Table-Level: A record must reference either a Parcel or a Property, but not both. If the subject kind is 'Parcel', then a Parcel ID must be provided and Property ID must be empty. If the subject kind is 'Property', then a Property ID must be provided and Parcel ID must be empty. This ensures data integrity by preventing ambiguous references and maintaining a one-to-one relationship between the subject kind and its corresponding identifier.
+    * @public
+    * @method
+    * @override
+    */
+    public override Validate(): ValidationResult {
+        const result = super.Validate();
+        this.ValidateSubjectKindWithParcelAndPropertyID(result);
+        result.Success = result.Success && (result.Errors.length === 0);
+
+        return result;
+    }
+
+    /**
+    * A record must reference either a Parcel or a Property, but not both. If the subject kind is 'Parcel', then a Parcel ID must be provided and Property ID must be empty. If the subject kind is 'Property', then a Property ID must be provided and Parcel ID must be empty. This ensures data integrity by preventing ambiguous references and maintaining a one-to-one relationship between the subject kind and its corresponding identifier.
+    * @param result - the ValidationResult object to add any errors or warnings to
+    * @public
+    * @method
+    */
+    public ValidateSubjectKindWithParcelAndPropertyID(result: ValidationResult) {
+    	if (this.SubjectKind === 'Parcel') {
+    		if (this.ParcelID == null || this.PropertyID != null) {
+    			result.Errors.push(new ValidationErrorInfo(
+    				"SubjectKind",
+    				"When subject kind is 'Parcel', Parcel ID must be provided and Property ID must be empty.",
+    				this.SubjectKind,
+    				ValidationErrorType.Failure
+    			));
+    		}
+    	}
+    	else if (this.SubjectKind === 'Property') {
+    		if (this.PropertyID == null || this.ParcelID != null) {
+    			result.Errors.push(new ValidationErrorInfo(
+    				"SubjectKind",
+    				"When subject kind is 'Property', Property ID must be provided and Parcel ID must be empty.",
+    				this.SubjectKind,
+    				ValidationErrorType.Failure
+    			));
+    		}
+    	}
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: uniqueidentifier
+    * * Default Value: newsequentialid()
+    * * Description: Primary key.
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: SubjectKind
+    * * Display Name: Subject Kind
+    * * SQL Data Type: nvarchar(10)
+    * * Description: Parcel (a standalone parcel or a provisional group, keyed by its lead parcel) or Property (a confirmed property).
+    */
+    get SubjectKind(): string {
+        return this.Get('SubjectKind');
+    }
+    set SubjectKind(value: string) {
+        this.Set('SubjectKind', value);
+    }
+
+    /**
+    * * Field Name: ParcelID
+    * * Display Name: Parcel
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+    * * Description: The subject's lead parcel, for SubjectKind Parcel; the same parcel AppealRecommendation.ParcelID names.
+    */
+    get ParcelID(): string | null {
+        return this.Get('ParcelID');
+    }
+    set ParcelID(value: string | null) {
+        this.Set('ParcelID', value);
+    }
+
+    /**
+    * * Field Name: PropertyID
+    * * Display Name: Property
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Properties (vwProperties.ID)
+    * * Description: The confirmed property, for SubjectKind Property.
+    */
+    get PropertyID(): string | null {
+        return this.Get('PropertyID');
+    }
+    set PropertyID(value: string | null) {
+        this.Set('PropertyID', value);
+    }
+
+    /**
+    * * Field Name: AssessmentYear
+    * * Display Name: Assessment Year
+    * * SQL Data Type: int
+    * * Description: The assessment year (January 1 valuation date) the note is about.
+    */
+    get AssessmentYear(): number {
+        return this.Get('AssessmentYear');
+    }
+    set AssessmentYear(value: number) {
+        this.Set('AssessmentYear', value);
+    }
+
+    /**
+    * * Field Name: Note
+    * * Display Name: Note
+    * * SQL Data Type: nvarchar(2000)
+    * * Description: The note, as the practitioner wrote it.
+    */
+    get Note(): string {
+        return this.Get('Note');
+    }
+    set Note(value: string) {
+        this.Set('Note', value);
+    }
+
+    /**
+    * * Field Name: MemberParcelIDs
+    * * Display Name: Member Parcel IDs
+    * * SQL Data Type: nvarchar(400)
+    * * Description: The subject's member parcel numbers when the note was saved, semicolon-separated, largest AV first, so a note whose group later changes can be re-attached.
+    */
+    get MemberParcelIDs(): string | null {
+        return this.Get('MemberParcelIDs');
+    }
+    set MemberParcelIDs(value: string | null) {
+        this.Set('MemberParcelIDs', value);
+    }
+
+    /**
+    * * Field Name: __mj_CreatedAt
+    * * Display Name: Created At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_CreatedAt(): Date {
+        return this.Get('__mj_CreatedAt');
+    }
+
+    /**
+    * * Field Name: __mj_UpdatedAt
+    * * Display Name: Updated At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_UpdatedAt(): Date {
+        return this.Get('__mj_UpdatedAt');
+    }
+
+    /**
+    * * Field Name: Parcel
+    * * Display Name: Parcel Reference
+    * * SQL Data Type: nvarchar(30)
+    */
+    get Parcel(): string | null {
+        return this.Get('Parcel');
+    }
+
+    /**
+    * * Field Name: Property
+    * * Display Name: Property Reference
+    * * SQL Data Type: nvarchar(200)
+    */
+    get Property(): string | null {
+        return this.Get('Property');
     }
 }
 
@@ -34390,6 +36812,338 @@ export class indianataxOwnerPortfolioEntity extends BaseEntity<indianataxOwnerPo
 
 
 /**
+ * Parcel Appeal Statuses - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: vwParcelAppealStatus
+ * * Base View: vwParcelAppealStatus
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Parcel Appeal Statuses')
+export class indianataxvwParcelAppealStatusEntity extends BaseEntity<indianataxvwParcelAppealStatusEntityType> {
+    /**
+    * Loads the Parcel Appeal Statuses record from the database
+    * @param ID: string - primary key value to load the Parcel Appeal Statuses record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxvwParcelAppealStatusEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * Parcel Appeal Statuses - AllowCreateAPI and AllowUpdateAPI are both set to 0 in the database.  Save is not allowed, so this method is generated to override the base class method and throw an error. To enable save for this entity, set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.
+    * @public
+    * @method
+    * @override
+    * @memberof indianataxvwParcelAppealStatusEntity
+    * @throws {Error} - Save is not allowed for Parcel Appeal Statuses, to enable it set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.
+    */
+    public override async Save(options?: EntitySaveOptions) : Promise<boolean> {
+        throw new Error('Save is not allowed for Parcel Appeal Statuses, to enable it set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.');
+    }
+
+    /**
+    * Parcel Appeal Statuses - AllowDeleteAPI is set to 0 in the database.  Delete is not allowed, so this method is generated to override the base class method and throw an error. To enable delete for this entity, set AllowDeleteAPI to 1 in the database.
+    * @public
+    * @method
+    * @override
+    * @memberof indianataxvwParcelAppealStatusEntity
+    * @throws {Error} - Delete is not allowed for Parcel Appeal Statuses, to enable it set AllowDeleteAPI to 1 in the database.
+    */
+    public override async Delete(): Promise<boolean> {
+        throw new Error('Delete is not allowed for Parcel Appeal Statuses, to enable it set AllowDeleteAPI to 1 in the database.');
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: Appeal Status ID
+    * * SQL Data Type: nvarchar(50)
+    * * Description: Composite key combining ParcelID and AssessmentYear, uniquely identifies an appeal status record
+    */
+    get ID(): string | null {
+        return this.Get('ID');
+    }
+    set ID(value: string | null) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: ParcelID
+    * * Display Name: Parcel
+    * * SQL Data Type: uniqueidentifier
+    */
+    get ParcelID(): string | null {
+        return this.Get('ParcelID');
+    }
+    set ParcelID(value: string | null) {
+        this.Set('ParcelID', value);
+    }
+
+    /**
+    * * Field Name: AssessmentYear
+    * * Display Name: Assessment Year
+    * * SQL Data Type: int
+    */
+    get AssessmentYear(): number {
+        return this.Get('AssessmentYear');
+    }
+    set AssessmentYear(value: number) {
+        this.Set('AssessmentYear', value);
+    }
+
+    /**
+    * * Field Name: GISParcelNumber
+    * * Display Name: GIS Parcel Number
+    * * SQL Data Type: nvarchar(30)
+    */
+    get GISParcelNumber(): string | null {
+        return this.Get('GISParcelNumber');
+    }
+    set GISParcelNumber(value: string | null) {
+        this.Set('GISParcelNumber', value);
+    }
+
+    /**
+    * * Field Name: StatusCode
+    * * Display Name: Status Code
+    * * SQL Data Type: varchar(22)
+    */
+    get StatusCode(): string {
+        return this.Get('StatusCode');
+    }
+    set StatusCode(value: string) {
+        this.Set('StatusCode', value);
+    }
+
+    /**
+    * * Field Name: StatusText
+    * * Display Name: Status
+    * * SQL Data Type: nvarchar(209)
+    */
+    get StatusText(): string {
+        return this.Get('StatusText');
+    }
+    set StatusText(value: string) {
+        this.Set('StatusText', value);
+    }
+
+    /**
+    * * Field Name: ChangePct
+    * * Display Name: Change Percentage
+    * * SQL Data Type: decimal(9, 4)
+    */
+    get ChangePct(): number | null {
+        return this.Get('ChangePct');
+    }
+    set ChangePct(value: number | null) {
+        this.Set('ChangePct', value);
+    }
+
+    /**
+    * * Field Name: Source
+    * * Display Name: Source
+    * * SQL Data Type: nvarchar(20)
+    */
+    get Source(): string | null {
+        return this.Get('Source');
+    }
+    set Source(value: string | null) {
+        this.Set('Source', value);
+    }
+
+    /**
+    * * Field Name: ListAsOf
+    * * Display Name: List Date
+    * * SQL Data Type: date
+    */
+    get ListAsOf(): Date | null {
+        return this.Get('ListAsOf');
+    }
+    set ListAsOf(value: Date | null) {
+        this.Set('ListAsOf', value);
+    }
+
+    /**
+    * * Field Name: ListDisagrees
+    * * Display Name: List Disagrees
+    * * SQL Data Type: bit
+    */
+    get ListDisagrees(): boolean | null {
+        return this.Get('ListDisagrees');
+    }
+    set ListDisagrees(value: boolean | null) {
+        this.Set('ListDisagrees', value);
+    }
+
+    /**
+    * * Field Name: ExemptionFiled
+    * * Display Name: Exemption Filed
+    * * SQL Data Type: bit
+    */
+    get ExemptionFiled(): boolean | null {
+        return this.Get('ExemptionFiled');
+    }
+    set ExemptionFiled(value: boolean | null) {
+        this.Set('ExemptionFiled', value);
+    }
+
+    /**
+    * * Field Name: BoardSourceDocumentID
+    * * Display Name: Board Source Document
+    * * SQL Data Type: uniqueidentifier
+    */
+    get BoardSourceDocumentID(): string | null {
+        return this.Get('BoardSourceDocumentID');
+    }
+    set BoardSourceDocumentID(value: string | null) {
+        this.Set('BoardSourceDocumentID', value);
+    }
+
+    /**
+    * * Field Name: ListSourceDocumentID
+    * * Display Name: List Source Document
+    * * SQL Data Type: uniqueidentifier
+    */
+    get ListSourceDocumentID(): string | null {
+        return this.Get('ListSourceDocumentID');
+    }
+    set ListSourceDocumentID(value: string | null) {
+        this.Set('ListSourceDocumentID', value);
+    }
+
+    /**
+    * * Field Name: BoardOriginal
+    * * Display Name: Board Original Value
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get BoardOriginal(): number | null {
+        return this.Get('BoardOriginal');
+    }
+    set BoardOriginal(value: number | null) {
+        this.Set('BoardOriginal', value);
+    }
+
+    /**
+    * * Field Name: BoardDetermined
+    * * Display Name: Board Determined Value
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get BoardDetermined(): number | null {
+        return this.Get('BoardDetermined');
+    }
+    set BoardDetermined(value: number | null) {
+        this.Set('BoardDetermined', value);
+    }
+
+    /**
+    * * Field Name: ListBefore
+    * * Display Name: List Original Value
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get ListBefore(): number | null {
+        return this.Get('ListBefore');
+    }
+    set ListBefore(value: number | null) {
+        this.Set('ListBefore', value);
+    }
+
+    /**
+    * * Field Name: ListAfter
+    * * Display Name: List Entered Value
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get ListAfter(): number | null {
+        return this.Get('ListAfter');
+    }
+    set ListAfter(value: number | null) {
+        this.Set('ListAfter', value);
+    }
+
+    /**
+    * * Field Name: AsNoticedValue
+    * * Display Name: As Noticed Value
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get AsNoticedValue(): number | null {
+        return this.Get('AsNoticedValue');
+    }
+    set AsNoticedValue(value: number | null) {
+        this.Set('AsNoticedValue', value);
+    }
+
+    /**
+    * * Field Name: FinalValue
+    * * Display Name: Final Value
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get FinalValue(): number | null {
+        return this.Get('FinalValue');
+    }
+    set FinalValue(value: number | null) {
+        this.Set('FinalValue', value);
+    }
+
+    /**
+    * * Field Name: CountyNumber
+    * * Display Name: County Number
+    * * SQL Data Type: smallint
+    */
+    get CountyNumber(): number {
+        return this.Get('CountyNumber');
+    }
+    set CountyNumber(value: number) {
+        this.Set('CountyNumber', value);
+    }
+
+    /**
+    * * Field Name: BoardSourceURL
+    * * Display Name: Board Source URL
+    * * SQL Data Type: nvarchar(1000)
+    */
+    get BoardSourceURL(): string | null {
+        return this.Get('BoardSourceURL');
+    }
+    set BoardSourceURL(value: string | null) {
+        this.Set('BoardSourceURL', value);
+    }
+
+    /**
+    * * Field Name: ListSourceTitle
+    * * Display Name: List Source Title
+    * * SQL Data Type: nvarchar(500)
+    */
+    get ListSourceTitle(): string | null {
+        return this.Get('ListSourceTitle');
+    }
+    set ListSourceTitle(value: string | null) {
+        this.Set('ListSourceTitle', value);
+    }
+
+    /**
+    * * Field Name: BoardSourceTitle
+    * * Display Name: Board Source Title
+    * * SQL Data Type: nvarchar(500)
+    */
+    get BoardSourceTitle(): string | null {
+        return this.Get('BoardSourceTitle');
+    }
+    set BoardSourceTitle(value: string | null) {
+        this.Set('BoardSourceTitle', value);
+    }
+}
+
+
+/**
  * Parcel Burden Shifts - strongly typed entity sub-class
  * * Schema: big_box_retail
  * * Base Table: ParcelBurdenShift
@@ -35588,6 +38342,170 @@ export class bigboxretailParcelSettlementEntity extends BaseEntity<bigboxretailP
     */
     get __mj_Longitude(): number | null {
         return this.Get('__mj_Longitude');
+    }
+}
+
+
+/**
+ * Parcel Source Documents - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: vwParcelSourceDocument
+ * * Base View: vwParcelSourceDocument
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Parcel Source Documents')
+export class indianataxvwParcelSourceDocumentEntity extends BaseEntity<indianataxvwParcelSourceDocumentEntityType> {
+    /**
+    * Loads the Parcel Source Documents record from the database
+    * @param ID: string - primary key value to load the Parcel Source Documents record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxvwParcelSourceDocumentEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * Parcel Source Documents - AllowCreateAPI and AllowUpdateAPI are both set to 0 in the database.  Save is not allowed, so this method is generated to override the base class method and throw an error. To enable save for this entity, set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.
+    * @public
+    * @method
+    * @override
+    * @memberof indianataxvwParcelSourceDocumentEntity
+    * @throws {Error} - Save is not allowed for Parcel Source Documents, to enable it set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.
+    */
+    public override async Save(options?: EntitySaveOptions) : Promise<boolean> {
+        throw new Error('Save is not allowed for Parcel Source Documents, to enable it set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.');
+    }
+
+    /**
+    * Parcel Source Documents - AllowDeleteAPI is set to 0 in the database.  Delete is not allowed, so this method is generated to override the base class method and throw an error. To enable delete for this entity, set AllowDeleteAPI to 1 in the database.
+    * @public
+    * @method
+    * @override
+    * @memberof indianataxvwParcelSourceDocumentEntity
+    * @throws {Error} - Delete is not allowed for Parcel Source Documents, to enable it set AllowDeleteAPI to 1 in the database.
+    */
+    public override async Delete(): Promise<boolean> {
+        throw new Error('Delete is not allowed for Parcel Source Documents, to enable it set AllowDeleteAPI to 1 in the database.');
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: nvarchar(140)
+    * * Description: Composite unique identifier combining Role, ParcelID, SourceDocumentID, and RoleYear to uniquely identify each parcel-document relationship
+    */
+    get ID(): string | null {
+        return this.Get('ID');
+    }
+    set ID(value: string | null) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: ParcelID
+    * * Display Name: Parcel ID
+    * * SQL Data Type: uniqueidentifier
+    */
+    get ParcelID(): string | null {
+        return this.Get('ParcelID');
+    }
+    set ParcelID(value: string | null) {
+        this.Set('ParcelID', value);
+    }
+
+    /**
+    * * Field Name: SourceDocumentID
+    * * Display Name: Source Document ID
+    * * SQL Data Type: uniqueidentifier
+    */
+    get SourceDocumentID(): string | null {
+        return this.Get('SourceDocumentID');
+    }
+    set SourceDocumentID(value: string | null) {
+        this.Set('SourceDocumentID', value);
+    }
+
+    /**
+    * * Field Name: Role
+    * * Display Name: Document Role
+    * * SQL Data Type: nvarchar(40)
+    */
+    get Role(): string | null {
+        return this.Get('Role');
+    }
+    set Role(value: string | null) {
+        this.Set('Role', value);
+    }
+
+    /**
+    * * Field Name: RoleYear
+    * * Display Name: Role Year
+    * * SQL Data Type: int
+    */
+    get RoleYear(): number | null {
+        return this.Get('RoleYear');
+    }
+    set RoleYear(value: number | null) {
+        this.Set('RoleYear', value);
+    }
+
+    /**
+    * * Field Name: DocumentType
+    * * Display Name: Document Type
+    * * SQL Data Type: nvarchar(50)
+    */
+    get DocumentType(): string {
+        return this.Get('DocumentType');
+    }
+    set DocumentType(value: string) {
+        this.Set('DocumentType', value);
+    }
+
+    /**
+    * * Field Name: Title
+    * * Display Name: Document Title
+    * * SQL Data Type: nvarchar(500)
+    */
+    get Title(): string {
+        return this.Get('Title');
+    }
+    set Title(value: string) {
+        this.Set('Title', value);
+    }
+
+    /**
+    * * Field Name: DocumentDate
+    * * Display Name: Document Date
+    * * SQL Data Type: date
+    */
+    get DocumentDate(): Date | null {
+        return this.Get('DocumentDate');
+    }
+    set DocumentDate(value: Date | null) {
+        this.Set('DocumentDate', value);
+    }
+
+    /**
+    * * Field Name: SourceURL
+    * * Display Name: Source URL
+    * * SQL Data Type: nvarchar(1000)
+    */
+    get SourceURL(): string | null {
+        return this.Get('SourceURL');
+    }
+    set SourceURL(value: string | null) {
+        this.Set('SourceURL', value);
     }
 }
 
@@ -37197,6 +40115,46 @@ export class indianataxPropertyClassMapEntity extends BaseEntity<indianataxPrope
     }
     set StatutoryGroup(value: 'Agricultural' | 'Commercial' | 'Exempt' | 'Industrial' | 'Mineral' | 'Residential' | 'Utility' | null) {
         this.Set('StatutoryGroup', value);
+    }
+
+    /**
+    * * Field Name: MappedType
+    * * Display Name: Mapped Type
+    * * SQL Data Type: nvarchar(40)
+    * * Description: The class code expressed as a CoStar-style property type (Multifamily, Industrial, Office, Retail, Hospitality, Health Care, Specialty, Flex, Sports & Entertainment, Land, Residential, Other). Display only; never a comparable-pool key.
+    */
+    get MappedType(): string | null {
+        return this.Get('MappedType');
+    }
+    set MappedType(value: string | null) {
+        this.Set('MappedType', value);
+    }
+
+    /**
+    * * Field Name: MappedSecondaryType
+    * * Display Name: Mapped Secondary Type
+    * * SQL Data Type: nvarchar(60)
+    * * Description: The class code expressed as a CoStar-style secondary type (Apartments, Warehouse, Low-Rise, Hotel, Self-Storage ...); NULL where none fits.
+    */
+    get MappedSecondaryType(): string | null {
+        return this.Get('MappedSecondaryType');
+    }
+    set MappedSecondaryType(value: string | null) {
+        this.Set('MappedSecondaryType', value);
+    }
+
+    /**
+    * * Field Name: MappedNeedsReview
+    * * Display Name: Needs Review
+    * * SQL Data Type: bit
+    * * Default Value: 0
+    * * Description: 1 where the mapping is a judgment call the practitioner should confirm.
+    */
+    get MappedNeedsReview(): boolean {
+        return this.Get('MappedNeedsReview');
+    }
+    set MappedNeedsReview(value: boolean) {
+        this.Set('MappedNeedsReview', value);
     }
 }
 
