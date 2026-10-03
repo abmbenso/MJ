@@ -30,6 +30,13 @@
           "isDefault": false
         },
         {
+          "Label": "Appeal Recommendation",
+          "Icon": "fa-solid fa-scale-balanced",
+          "ResourceType": "Custom",
+          "DriverClass": "AppealRecommendationsResource",
+          "isDefault": false
+        },
+        {
           "Label": "Tax Budget Projection",
           "Icon": "fa-solid fa-file-invoice-dollar",
           "ResourceType": "Custom",
@@ -179,8 +186,8 @@
       "ID": "A20836AC-1F4B-4A50-B5A1-B5728CFAD6AC"
     },
     "sync": {
-      "lastModified": "2026-09-29T11:50:34.137Z",
-      "checksum": "c621aa0ee2f23ef518077c0e4c8b94833d4321f64a264e1504038349fefd79b3"
+      "lastModified": "2026-10-03T03:46:42.849Z",
+      "checksum": "b09da13e41b4e1fdf17275b3611d67a22ea06a8cffed1c92e0fd295186a53e5f"
     }
   }
 ]

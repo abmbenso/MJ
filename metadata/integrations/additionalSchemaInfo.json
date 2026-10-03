@@ -20,6 +20,33 @@
         "StoreID",
         "AssessmentYear"
       ]
+    },
+    {
+      "ViewName": "vwAppealRecommendationList",
+      "SchemaName": "indiana_tax",
+      "EntityName": "Appeal Recommendation List",
+      "Description": "One row per current appeal recommendation, rolled up from its member parcels, for the Appeal Recommendation screen: verdict, tier and work order; the lead parcel's taxpayer, parent owner, address, neighborhood and year built; acres, AV, AV per unit and the prior-year value as determined; the triage figures and the practitioner's note. Read-only; mj-indiana-tax migration V202610030900.",
+      "PrimaryKey": [
+        "ID"
+      ]
+    },
+    {
+      "ViewName": "vwParcelSourceDocument",
+      "SchemaName": "indiana_tax",
+      "EntityName": "Parcel Source Documents",
+      "Description": "One row per parcel and supporting document (record cards, tax history, Form 11 notices, Form 115s, board outcomes, IBTR decisions, sales); dataset files are left out by type. Read-only; mj-indiana-tax V202610031300.",
+      "PrimaryKey": [
+        "ID"
+      ]
+    },
+    {
+      "ViewName": "vwParcelAppealStatus",
+      "SchemaName": "indiana_tax",
+      "EntityName": "Parcel Appeal Statuses",
+      "Description": "One appeal status per parcel and year: the county appeal list (AppealFiling) reconciled with the board record (AppealOutcome); the board wins. Shown beside the appeal recommendation, never an input to it. Read-only; mj-indiana-tax V202610031410.",
+      "PrimaryKey": [
+        "ID"
+      ]
     }
   ]
 }

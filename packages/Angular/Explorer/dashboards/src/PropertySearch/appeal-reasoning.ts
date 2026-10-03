@@ -287,12 +287,18 @@ const GUID = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a
  * Everything the reasoning panel shows for one parcel, or null when the parcel has no current recommendation
  * (outside Marion commercial and industrial, or not evaluated). Two round trips; throws on a failed or truncated query.
  */
-export async function fetchParcelReasoning(rv: RunView, parcelID: string): Promise<AppealReasoning | null> {
+/**
+ * @param recommendationID  optional: read this recommendation (the Appeal Recommendation screen knows its row); without
+ *   it, the parcel's current recommendation -- which is ambiguous once two assessment years are current.
+ */
+export async function fetchParcelReasoning(rv: RunView, parcelID: string, recommendationID?: string): Promise<AppealReasoning | null> {
   if (!GUID.test(parcelID)) throw new Error(`Appeal reasoning: '${parcelID.slice(0, 40)}' is not a parcel ID`);
+  if (recommendationID != null && !GUID.test(recommendationID)) throw new Error(`Appeal reasoning: '${recommendationID.slice(0, 40)}' is not a recommendation ID`);
   const M = REASONING_MAX_ROWS;
+  const scope = recommendationID != null ? ` AND AppealRecommendationID = '${recommendationID}'` : '';
   const [memRes] = await rv.RunViews<Row>([
     { EntityName: APPEAL_RECOMMENDATION_PARCELS_ENTITY, Fields: ['AppealRecommendationID'],
-      ExtraFilter: `ParcelID = '${parcelID}' AND AppealRecommendationID IN (SELECT ID FROM indiana_tax.AppealRecommendation WHERE IsCurrent = 1)`,
+      ExtraFilter: `ParcelID = '${parcelID}' AND AppealRecommendationID IN (SELECT ID FROM indiana_tax.AppealRecommendation WHERE IsCurrent = 1)${scope}`,
       MaxRows: M.parcelMembership, ResultType: 'simple' },
   ]);
   const membership = reasoningRows(APPEAL_RECOMMENDATION_PARCELS_ENTITY, memRes, M.parcelMembership);

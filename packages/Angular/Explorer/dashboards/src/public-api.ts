@@ -231,6 +231,7 @@ export * from './shared/shared-dashboard-widgets.module';
 export * from './archiving-dashboards.module';
 export * from './property-search-dashboards.module';
 export * from './owner-prospects-dashboards.module';
+export * from './appeal-recommendations-dashboards.module';
 export * from './tax-budget-projection-dashboards.module';
 export * from './appeal-workbench-dashboards.module';
 export * from './legal-research-dashboards.module';

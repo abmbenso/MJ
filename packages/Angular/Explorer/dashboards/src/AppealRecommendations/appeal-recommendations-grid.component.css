@@ -1,0 +1,17 @@
+:host { display: block; height: 100%; min-height: 0; }
+.arl-grid { width: 100%; height: 100%; }
+
+/* AG Grid renders cells outside Angular's template compiler, so these need ::ng-deep (as Property Search's grid does). */
+.arl-grid ::ng-deep .ag-row { cursor: pointer; }
+.arl-grid ::ng-deep .arl-rec-yes { color: var(--mj-status-success-text); font-weight: 600; }
+.arl-grid ::ng-deep .arl-rec-maybe { color: var(--mj-status-warning-text); font-weight: 600; }
+.arl-grid ::ng-deep .arl-rec-no { color: var(--mj-text-secondary); }
+.arl-grid ::ng-deep .arl-fallback { font-style: italic; color: var(--mj-text-muted); }
+
+/* Rep Rec markers and the type source tag (plan 2026-10-03): text tags, not colour alone. */
+.arl-grid ::ng-deep .arl-rep-differs { font-weight: 600; color: var(--mj-status-warning-text); }
+.arl-grid ::ng-deep .arl-rep-stale::after { content: ' ⟳'; color: var(--mj-text-muted); }
+.arl-grid ::ng-deep .arl-src-class::after { content: ' · class code'; font-size: 0.6875rem; color: var(--mj-text-muted); }
+/* CoStar values are always labelled as CoStar (final review I5). */
+.arl-grid ::ng-deep .arl-src-costar::after { content: ' · CoStar'; font-size: 0.6875rem; color: var(--mj-text-muted); }
+.arl-grid ::ng-deep .arl-type-disagrees { color: var(--mj-status-warning-text); }

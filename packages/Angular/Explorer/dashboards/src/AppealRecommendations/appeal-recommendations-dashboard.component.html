@@ -1,0 +1,237 @@
+<mj-page-layout>
+  <mj-page-header
+    Title="Appeal Recommendation"
+    Icon="fa-solid fa-scale-balanced"
+    [Subtitle]="'Every subject the rule decided' + (Year ? ' for ' + Year : '') + ', one row per property, in work order'">
+
+    <div meta>
+      @if (AllRows.length) {
+        <span class="arl-count" data-testid="arl-count">{{ Totals.count }} of {{ AllRows.length }}</span>
+        <span class="arl-progress" data-testid="arl-progress" [title]="ProgressDetail">{{ Progress.decided }} of {{ Progress.total }} decided</span>
+        <mj-stat-badge [Count]="Money(Totals.currentAV)" Label="assessed value" Icon="fa-solid fa-sack-dollar" />
+        <mj-stat-badge [Count]="Money(Totals.savingsAtAsk)" Label="savings at the ask" Icon="fa-solid fa-hand-holding-dollar" />
+        <mj-stat-badge [Count]="Money(Totals.expectedSavings)" Label="expected savings" Icon="fa-solid fa-chart-line" />
+      }
+    </div>
+
+    <div actions>
+      <mj-refresh-button [Loading]="IsLoading" (Clicked)="loadData()"></mj-refresh-button>
+      <div class="arl-columns">
+        <button mjButton variant="secondary" size="sm" (click)="ColumnsOpen = !ColumnsOpen" [attr.aria-expanded]="ColumnsOpen">
+          <i class="fa-solid fa-table-columns"></i> Columns
+        </button>
+        @if (ColumnsOpen) {
+          <div class="arl-columns-panel" data-testid="arl-columns-panel">
+            @for (c of Columns; track c.key) {
+              <label class="arl-col-option"><input type="checkbox" class="mj-checkbox" [checked]="IsColumnVisible(c.key)" (change)="ToggleColumn(c.key)" /> {{ c.label }}</label>
+            }
+          </div>
+        }
+      </div>
+      <button mjButton variant="secondary" size="sm" (click)="OpenBulk()" [disabled]="!ScreenRows.length">
+        <i class="fa-solid fa-list-check"></i> Bulk Rep Rec
+      </button>
+      <button mjButton variant="secondary" size="sm" (click)="OpenExportDialog()" [disabled]="!VisibleRows.length">
+        <i class="fa-solid fa-file-export"></i> Export
+      </button>
+    </div>
+
+    <div toolbar>
+      <mj-page-search Placeholder="Search taxpayer, entity, property, parcel or address…" [Value]="SearchTerm" (ValueChange)="OnSearchChange($event)"></mj-page-search>
+      <div class="arl-chips" role="group" aria-label="Recommendation">
+        @for (r of RecommendationOptions; track r) {
+          <button type="button" class="arl-chip" [class.arl-chip--on]="IsRecommendationOn(r)" [attr.aria-pressed]="IsRecommendationOn(r)" (click)="ToggleRecommendation(r)">
+            {{ r }} <span class="arl-chip-count">{{ CountOf(r) }}</span>
+          </button>
+        }
+      </div>
+      <mj-dropdown class="arl-picker" [Data]="TypeGroupOptions" TextField="Label" ValueField="Value" [ValuePrimitive]="true"
+        [ngModel]="Prefs.typeGroup" (ngModelChange)="OnTypeGroupChange($event)" Placeholder="All types"></mj-dropdown>
+      <mj-dropdown class="arl-picker" [Data]="NeighborhoodOptions" TextField="Label" ValueField="Value" [ValuePrimitive]="true" [Filterable]="true"
+        [ngModel]="Prefs.neighborhood" (ngModelChange)="OnNeighborhoodChange($event)" Placeholder="All neighborhoods"></mj-dropdown>
+      <label class="arl-has-note"><input type="checkbox" class="mj-checkbox" [checked]="Prefs.hasNote" (change)="ToggleHasNote()" /> Has a note</label>
+      <div class="arl-chips" role="group" aria-label="Rep Rec">
+        <button type="button" class="arl-chip" [class.arl-chip--on]="Prefs.undecided" [attr.aria-pressed]="Prefs.undecided" (click)="ToggleFlag('undecided')">Undecided</button>
+        <button type="button" class="arl-chip" [class.arl-chip--on]="Prefs.differs" [attr.aria-pressed]="Prefs.differs" (click)="ToggleFlag('differs')">Rep Rec differs</button>
+        <button type="button" class="arl-chip" [class.arl-chip--on]="Prefs.ruleChanged" [attr.aria-pressed]="Prefs.ruleChanged" (click)="ToggleFlag('ruleChanged')">Auto Rec changed</button>
+        <button type="button" class="arl-chip" [class.arl-chip--on]="Prefs.typeDisagrees" [attr.aria-pressed]="Prefs.typeDisagrees" (click)="ToggleFlag('typeDisagrees')">Type disagrees</button>
+      </div>
+      @if (Year) {
+        <div class="arl-chips" role="group" aria-label="Prior-year appeal">
+          <button type="button" class="arl-chip" [class.arl-chip--on]="Prefs.priorAppeal === 'appealed'" [attr.aria-pressed]="Prefs.priorAppeal === 'appealed'" (click)="SetPriorAppealFilter('appealed')">Appealed {{ Year - 1 }}</button>
+          <button type="button" class="arl-chip" [class.arl-chip--on]="Prefs.priorAppeal === 'not-appealed'" [attr.aria-pressed]="Prefs.priorAppeal === 'not-appealed'" (click)="SetPriorAppealFilter('not-appealed')">Not appealed {{ Year - 1 }}</button>
+        </div>
+      }
+      <button mjButton variant="flat" size="sm" (click)="ApplyPreset('queue')">My queue</button>
+      <button mjButton variant="flat" size="sm" (click)="ApplyPreset('no-list')">Clear the No list</button>
+      <button mjButton variant="flat" size="sm" (click)="ResetFilters()">Reset</button>
+    </div>
+  </mj-page-header>
+
+  <mj-page-body>
+    <div class="arl-body">
+      @if (StatusError) {
+        <mj-alert Variant="warning" Icon="fa-solid fa-triangle-exclamation" [Message]="'The appeal statuses could not be read; the appeal columns show — until they can: ' + StatusError" data-testid="arl-status-error"></mj-alert>
+      }
+      @if (LoadError) {
+        <mj-alert Variant="error" Icon="fa-solid fa-circle-exclamation" [Message]="'The recommendation list could not be read: ' + LoadError" data-testid="arl-error"></mj-alert>
+      }
+      @if (BulkOpen) {
+        <div class="arl-bulk" data-testid="arl-bulk">
+          <span class="arl-bulk-title">Bulk Rep Rec for the {{ BulkCount }} {{ BulkCount === 1 ? 'property' : 'properties' }} in view</span>
+          <div class="arl-chips" role="group" aria-label="Bulk Rep Rec">
+            @for (o of RepRecOptions; track o) {
+              <button type="button" class="arl-chip" [class.arl-chip--on]="BulkChoice === o" [attr.aria-pressed]="BulkChoice === o" (click)="BulkChoice = o" [disabled]="BulkRunning">{{ o }}</button>
+            }
+          </div>
+          <label class="arl-has-note"><input type="checkbox" class="mj-checkbox" [checked]="BulkOverwrite" (change)="BulkOverwrite = !BulkOverwrite" [disabled]="BulkRunning" /> Replace earlier calls</label>
+          @if (BulkRunning) {
+            <span class="arl-bulk-progress">{{ BulkDone }} of {{ BulkTotal }} done</span>
+            <button mjButton variant="secondary" size="sm" (click)="CancelBulkRun()">Stop</button>
+          } @else {
+            <button mjButton variant="primary" size="sm" (click)="ConfirmBulk(BulkChoice, BulkOverwrite)" [disabled]="!BulkCount">Apply</button>
+            <button mjButton variant="secondary" size="sm" (click)="CloseBulk()">Close</button>
+          }
+          @if (BulkMessage) { <span class="arl-bulk-progress">{{ BulkMessage }}</span> }
+        </div>
+      }
+      @if (IsLoading && !AllRows.length) {
+        <mj-loading text="Loading recommendations…"></mj-loading>
+      } @else if (!LoadError) {
+        @if (HiddenCount > 0) {
+          <div class="arl-hidden-note">{{ HiddenCount }} more are hidden by the filters above.</div>
+        }
+        <div class="arl-grid-host">
+          <mj-appeal-recommendations-grid [Rows]="VisibleRows" [Year]="Year" [VisibleColumnKeys]="Prefs.visibleColumns"
+            (RowClicked)="OpenSubject($event)" (DisplayedRowsChanged)="OnDisplayedRowsChanged($event)"></mj-appeal-recommendations-grid>
+        </div>
+      }
+    </div>
+
+    <mj-slide-panel [Visible]="SlideInVisible" Mode="slide" [Title]="SlideInTitle" (Closed)="CloseSubject()">
+      @if (Selected; as s) {
+        <div class="arl-slide" data-testid="arl-slide">
+          <div class="arl-head" data-testid="arl-drawer-head">
+            <div class="arl-head-name">{{ s.displayName ?? s.address ?? s.parcelNumber }}
+              @if (s.nameSource === 'CoStar') { <span class="arl-src" data-testid="arl-name-source">CoStar</span> }</div>
+            <div class="arl-head-type">
+              <span>{{ s.displayType ?? '—' }}{{ s.displaySecondaryType ? ' / ' + s.displaySecondaryType : '' }}</span>
+              <span class="arl-src">{{ s.typeSource }}</span>
+              <span class="arl-sep">·</span><span>{{ s.classLabel ?? 'class not on record' }}</span>
+              <span class="arl-sep">·</span><span>{{ s.subClass ?? 'sub-class not on record' }}</span>
+            </div>
+            @if (s.typeDisagrees) {
+              <div class="arl-head-warn">CoStar: {{ s.costarType }}{{ s.costarSecondaryType ? ' / ' + s.costarSecondaryType : '' }} · Class code: {{ s.classMappedType }}{{ s.classMappedSecondaryType ? ' / ' + s.classMappedSecondaryType : '' }}</div>
+            }
+            <div class="arl-head-recs">
+              <span>Auto Rec <strong>{{ s.recommendation }}</strong>{{ s.tier ? ' · ' + s.tier : '' }}</span>
+              <span>Rep Rec <strong>{{ s.decision ?? '—' }}</strong>{{ s.decidedBy ? ' · ' + s.decidedBy : '' }}{{ s.decisionReason ? ' · ' + s.decisionReason : '' }}</span>
+              @if (s.decisionRuleChanged) { <span class="arl-head-warn">The Auto Rec has changed since this call.</span> }
+            </div>
+          </div>
+
+          <div class="arl-strip" data-testid="arl-strip">
+            <div><span class="arl-k">Auto Rec</span><span class="arl-v">{{ s.recommendation }}{{ s.tier ? ' · ' + s.tier : '' }}</span></div>
+            <div><span class="arl-k">Ask</span><span class="arl-v">{{ Money(s.ask) }}</span></div>
+            <div><span class="arl-k">Savings at the ask</span><span class="arl-v">{{ Money(s.savingsAtAsk) }}</span></div>
+            <div><span class="arl-k">Likelihood</span><span class="arl-v">{{ s.likelihood == null ? '—' : (s.likelihood * 100).toFixed(0) + '%' }}</span></div>
+            <div><span class="arl-k">Expected savings</span><span class="arl-v">{{ Money(s.expectedSavings) }}</span></div>
+            <div><span class="arl-k">Weight against</span><span class="arl-v">{{ s.againstLevel ?? '—' }}</span></div>
+            <div><span class="arl-k">{{ Year ? Year - 1 : '' }} appeal</span><span class="arl-v">{{ s.priorAppeal?.text ?? '—' }}</span>
+              @if (s.priorAppeal?.document; as d) {
+                <span class="arl-k" data-testid="arl-status-doc">@if (d.url) { <a [href]="d.url" target="_blank" rel="noopener noreferrer">{{ d.title }} ↗</a> } @else { {{ d.title }} }</span>
+              } @else if (s.priorAppeal?.source) { <span class="arl-k">{{ s.priorAppeal!.source }}</span> }</div>
+            @if (Reasoning?.support?.length) {
+              <div class="arl-strip-wide"><span class="arl-k">Strongest grounds</span>
+                <span class="arl-v">@for (g of Reasoning!.support.slice(0, 2); track g.code) { <span class="arl-ground">{{ g.label }} ({{ g.grade }}/5)</span> }</span></div>
+            }
+          </div>
+
+          <div class="arl-review" data-testid="arl-review">
+            <label class="arl-has-note"><input type="checkbox" class="mj-checkbox" [checked]="ReviewMode" (change)="ReviewMode = !ReviewMode" /> Review mode</label>
+            @for (o of RepRecOptions; track o) {
+              <button mjButton [variant]="s.decision === o ? 'primary' : 'secondary'" size="sm" (click)="RequestDecision(o)">{{ o }}</button>
+            }
+            <button mjButton variant="flat" size="sm" (click)="Undo()" [disabled]="!CanUndo">Undo</button>
+            <button mjButton variant="flat" size="sm" (click)="ShowKeyHelp = !ShowKeyHelp">Keys</button>
+            @if (ShowKeyHelp || ReviewMode) {
+              <span class="arl-keys">Y yes · N no · M maybe · J next · K previous · U undo · C card · D documents · A analyze · Esc close</span>
+            }
+          </div>
+          @if (ReasonPending) {
+            <div class="arl-reasons" data-testid="arl-reasons">
+              <span class="arl-k">Rep Rec {{ ReasonPending }} differs from the Auto Rec ({{ s.recommendation }}). Why?</span>
+              <div class="arl-reason-list">
+                @for (r of Reasons; track r.code) {
+                  <button mjButton variant="secondary" size="sm" (click)="Decide(ReasonPending!, r.code)">{{ r.label }}</button>
+                }
+                <button mjButton variant="flat" size="sm" (click)="CancelReason()">Cancel</button>
+              </div>
+            </div>
+          }
+          @if (QueueDone) { <mj-alert Variant="info" Message="That was the last property in this list."></mj-alert> }
+          @if (DecisionError) { <mj-alert Variant="error" [Message]="'The Rep Rec was not saved: ' + DecisionError"></mj-alert> }
+
+          <div class="arl-facts">
+            <div><span class="arl-k">Work order</span><span class="arl-v">{{ s.workOrder ?? '—' }}</span></div>
+            <div><span class="arl-k">Taxpayer</span><span class="arl-v">{{ s.taxpayerText }}</span></div>
+            <div><span class="arl-k">Entity</span><span class="arl-v">{{ s.entityText }}</span></div>
+          </div>
+          @if (s.members.length) {
+            <table class="arl-members" data-testid="arl-members">
+              <thead><tr><th>Parcel</th><th>Card</th><th>Taxpayer</th><th>Entity</th><th>{{ Year ? Year - 1 : '' }} appeal</th></tr></thead>
+              <tbody>
+                @for (m of s.members; track m.parcelNumber) {
+                  <tr><td>{{ m.parcelNumber }}</td>
+                    <td>@if (m.cardUrl) { <a [href]="m.cardUrl" target="_blank" rel="noopener noreferrer">Card ↗</a> } @else { not on file }</td>
+                    <td>{{ m.owner }}</td><td>{{ m.entity }}</td><td>{{ MemberStatus(m.gis) }}
+                      @if (MemberStatusDocument(m.gis)?.url; as u) { <a [href]="u" [attr.title]="MemberStatusDocument(m.gis)!.title" target="_blank" rel="noopener noreferrer" data-testid="arl-member-status-doc">Form 115 ↗</a> }</td></tr>
+                }
+              </tbody>
+            </table>
+          }
+          <div class="arl-actions">
+            <button mjButton variant="secondary" size="sm" (click)="AnalyzeProperty()" [disabled]="!s.leadParcelId">
+              <i class="fa-solid fa-magnifying-glass-chart"></i> Analyze a Property
+            </button>
+          </div>
+
+          <div class="arl-note" data-testid="arl-note">
+            <label class="arl-k" for="arl-note-text">Rep Notes</label>
+            @if (NoteMovedMessage) {
+              <mj-alert Variant="warning" Icon="fa-solid fa-triangle-exclamation" [Message]="NoteMovedMessage" data-testid="arl-note-moved"></mj-alert>
+            }
+            <textarea id="arl-note-text" class="mj-textarea" rows="4" maxlength="2000" [(ngModel)]="NoteDraft" placeholder="Your working note on this property (only you and your team see it)."></textarea>
+            @if (NoteError) { <mj-alert Variant="error" [Message]="NoteError"></mj-alert> }
+            <div class="arl-note-buttons">
+              <button mjButton variant="primary" size="sm" (click)="SaveNote()" [disabled]="IsSavingNote || !NoteChanged">Save</button>
+              <button mjButton variant="secondary" size="sm" (click)="CancelNote()" [disabled]="IsSavingNote || !NoteChanged">Cancel</button>
+            </div>
+          </div>
+
+          <mj-appeal-reasoning [Reasoning]="Reasoning" [IsLoading]="IsReasoningLoading" [Error]="ReasoningError"></mj-appeal-reasoning>
+
+          <div class="arl-docs" data-testid="arl-documents">
+            <div class="arl-docs-title">Supporting documents</div>
+            @if (IsDocumentsLoading) { <mj-loading text="Loading documents…" size="small"></mj-loading> }
+            @if (DocumentsError) { <mj-alert Variant="error" [Message]="'The documents could not be read: ' + DocumentsError"></mj-alert> }
+            @if (!IsDocumentsLoading && !DocumentsError && !Documents.length) { <div class="arl-k">No documents on file for these parcels.</div> }
+            @for (g of Documents; track g.role) {
+              <div class="arl-doc-group">
+                <div class="arl-doc-role">{{ g.role }} <span class="arl-k">({{ g.items.length }})</span></div>
+                @for (d of g.items; track $index) {
+                  <div class="arl-doc">
+                    @if (d.url) { <a [href]="d.url" target="_blank" rel="noopener noreferrer">{{ d.title }}</a> } @else { <span>{{ d.title }}</span> <span class="arl-k">no link on file</span> }
+                    <span class="arl-k">{{ d.year ?? '' }}{{ d.parcelNumber && s.memberCount > 1 ? ' · ' + d.parcelNumber : '' }}</span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </mj-slide-panel>
+  </mj-page-body>
+</mj-page-layout>
+
+<mj-export-dialog [visible]="ShowExportDialog" [config]="ExportDialogConfig" (closed)="OnExportDialogClosed($event)"></mj-export-dialog>

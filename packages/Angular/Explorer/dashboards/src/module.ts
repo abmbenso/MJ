@@ -18,6 +18,7 @@ import { ArchivingDashboardsModule } from './archiving-dashboards.module';
 import { DatabaseDesignerDashboardsModule } from './DatabaseDesigner/database-designer-dashboards.module';
 import { PropertySearchDashboardsModule } from './property-search-dashboards.module';
 import { OwnerProspectsDashboardsModule } from './owner-prospects-dashboards.module';
+import { AppealRecommendationsDashboardsModule } from './appeal-recommendations-dashboards.module';
 import { TaxBudgetProjectionDashboardsModule } from './tax-budget-projection-dashboards.module';
 import { AppealWorkbenchDashboardsModule } from './appeal-workbench-dashboards.module';
 import { LegalResearchDashboardsModule } from './legal-research-dashboards.module';
@@ -62,6 +63,7 @@ import { NgTreesModule } from '@memberjunction/ng-trees';
     DatabaseDesignerDashboardsModule,
     PropertySearchDashboardsModule,
     OwnerProspectsDashboardsModule,
+    AppealRecommendationsDashboardsModule,
     TaxBudgetProjectionDashboardsModule,
     AppealWorkbenchDashboardsModule,
     LegalResearchDashboardsModule,
@@ -96,6 +98,7 @@ import { NgTreesModule } from '@memberjunction/ng-trees';
     DatabaseDesignerDashboardsModule,
     PropertySearchDashboardsModule,
     OwnerProspectsDashboardsModule,
+    AppealRecommendationsDashboardsModule,
     TaxBudgetProjectionDashboardsModule,
     AppealWorkbenchDashboardsModule,
     LegalResearchDashboardsModule,

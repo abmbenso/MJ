@@ -1,0 +1,14 @@
+@if (!Rows.length) {
+  <mj-empty-state Icon="fa-solid fa-scale-balanced" Title="No matching recommendations" Message="Widen the recommendation chips or clear the search."></mj-empty-state>
+} @else {
+  <ag-grid-angular
+    class="arl-grid"
+    [theme]="Theme"
+    [columnDefs]="ColumnDefs"
+    [defaultColDef]="DefaultColDef"
+    [gridOptions]="GridOptions"
+    [rowData]="Rows"
+    (gridReady)="OnGridReady($event)"
+    (rowClicked)="OnRowClicked($event)">
+  </ag-grid-angular>
+}

@@ -206,6 +206,13 @@ describe('fetchers', () => {
     for (const p of runViews.mock.calls[1][0]) { expect(p.MaxRows).toBeGreaterThan(0); expect(p.ResultType).toBe('simple'); }
   });
 
+  it('fetchParcelReasoning with a recommendation ID reads that recommendation only, not any current one of the parcel (final review M6)', async () => {
+    const runViews = vi.fn().mockResolvedValueOnce([ok([])]);
+    await fetchParcelReasoning({ RunViews: runViews } as unknown as RunView, BIG, String(fx.rec['ID']));
+    expect(runViews.mock.calls[0][0][0].ExtraFilter).toContain(`AppealRecommendationID = '${String(fx.rec['ID'])}'`);
+    await expect(fetchParcelReasoning({ RunViews: runViews } as unknown as RunView, BIG, "x' OR 1=1 --")).rejects.toThrow(/not a recommendation ID/);
+  });
+
   it('fetchParcelReasoning refuses a parcel ID that is not a GUID (it is interpolated into a filter)', async () => {
     await expect(fetchParcelReasoning({ RunViews: vi.fn() } as unknown as RunView, "x' OR 1=1 --")).rejects.toThrow(/not a parcel ID/);
   });
