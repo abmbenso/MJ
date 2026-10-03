@@ -111,6 +111,31 @@ describe('buildReasoning -- the evidence each signal read', () => {
     expect(sig('S1').evidenceCaution).toBeNull();
   });
 
+  it('each board decision carries the bases its agenda note states, in core\'s words, and the note itself', () => {
+    const d = sig('S7').evidence;
+    expect(d[0].bases).toEqual([{ code: 'INCOME', label: 'Income' }]);
+    expect(d[0].basisText).toMatch(/^Based on a capitalized value derived from income and expenses/);
+    expect(d[11].bases.map((x) => x.code)).toEqual(['OWN_SALE']);
+    expect(sig('S1').evidence[0].bases).toEqual([]);           // only board decisions carry a basis
+    expect(sig('S1').evidence[0].basisText).toBeNull();
+  });
+
+  it('what has worked: the bases among the listed board reductions, most used first, each with where the tool holds that evidence', () => {
+    expect(r.whatHasWorked).toEqual({
+      decisions: 15, withNote: 15, noneStated: 0,
+      bases: [
+        { code: 'INCOME', label: 'Income', count: 11, where: 'ask the owner for rent rolls and operating statements', signals: [] },
+        { code: 'OWN_SALE', label: "The property's own sale", count: 2, where: 'S10 shows the own sale', signals: ['S10'] },
+        { code: 'RECORD', label: 'A record correction', count: 2, where: 'check the card: size, effective age, grade, use, completion, demolished items', signals: [] },
+      ],
+    });
+  });
+
+  it('what has worked is absent when no board decision is listed', () => {
+    const noS7 = buildReasoning(SMALL, fx.rec, fx.signals, fx.members, fx.parcels, fx.triage, fx.lines, fx.evidence.filter((e) => e['SignalCode'] !== 'S7'));
+    expect(noS7.whatHasWorked).toBeNull();
+  });
+
   it('with no evidence rows at all (an older build) every signal still explains itself by its note', () => {
     const bare = buildReasoning(SMALL, fx.rec, fx.signals, fx.members, fx.parcels, fx.triage, fx.lines);
     expect(bare.signals.every((s) => s.evidence.length === 0 && s.evidenceShownNote === null)).toBe(true);
@@ -176,6 +201,7 @@ describe('fetchers', () => {
     expect(r).toMatchObject({ verdict: 'Appeal', strength: 10 });
     expect(r!.signals.find((s) => s.code === 'S1')!.evidence.length).toBe(10);
     expect(runViews.mock.calls[1][0].length).toBe(8);
+    expect(runViews.mock.calls[1][0][6].Fields).toEqual(expect.arrayContaining(['BasisCodes', 'BasisText']));
     expect(runViews).toHaveBeenCalledTimes(2);
     for (const p of runViews.mock.calls[1][0]) { expect(p.MaxRows).toBeGreaterThan(0); expect(p.ResultType).toBe('simple'); }
   });

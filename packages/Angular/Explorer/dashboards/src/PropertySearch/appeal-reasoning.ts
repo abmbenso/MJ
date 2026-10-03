@@ -12,6 +12,7 @@
  *
  * 🚨 SAFETY: read-only. Practitioner only: nothing here is shown to a taxpayer.
  */
+import { BOARD_BASES, BoardBasisCode } from '@abmbenso/mj-indiana-tax-core';
 import { RunView } from '@memberjunction/core';
 
 type Row = Record<string, unknown>;
@@ -113,6 +114,17 @@ export interface ReasoningEvidence {
   /** Board decisions only: within the similarity test (size and vintage) of the subject. */
   isSimilar: boolean | null;
   note: string | null; sourceUrl: string | null;
+  /** Board decisions read from a Marion PTABOA agenda: the bases the note states, in order (core BOARD_BASES labels); [] otherwise. */
+  bases: Array<{ code: string; label: string }>;
+  /** The board's own reason, without the agenda boilerplate; null where the item is not an agenda decision. */
+  basisText: string | null;
+}
+/** The bases of the board reductions listed under S7, counted (Appeal Triage Plan 2, spec §16). Informational only. */
+export interface WhatHasWorked {
+  /** Board decisions listed; how many carry an agenda note; how many of those state no basis. */
+  decisions: number; withNote: number; noneStated: number;
+  /** Each basis with the number of listed decisions stating it, most first; where the tool holds that kind of evidence. */
+  bases: Array<{ code: string; label: string; count: number; where: string; signals: string[] }>;
 }
 export interface ReasoningLine { code: string; label: string; grade: number; tested: boolean; sourceSignal: string | null; indicatedValue: number | null; shareOfAssessment: number | null; thinSimilarity: boolean; belowBand: boolean; note: string; }
 export interface ReasoningMember { parcelId: string; parcelNumber: string | null; address: string | null; assessedValue: number | null; share: number | null; ask: number | null; savingsAtAsk: number | null; isThisParcel: boolean; }
@@ -134,6 +146,8 @@ export interface AppealReasoning {
   support: ReasoningLine[]; against: ReasoningLine[];
   strength: number | null; strengthMax: number | null; testedStrength: number | null; againstScore: number | null; againstLevel: string | null; boardSimilarCount: number | null;
   economics: ReasoningEconomics | null;
+  /** What the board accepted on the like property listed under S7; null when none is listed. */
+  whatHasWorked: WhatHasWorked | null;
   flags: string[];
 }
 
@@ -163,6 +177,7 @@ export function buildReasoning(parcelID: string, rec: Row, signalRows: Row[], me
       eventYear: num(e['EventYear']), amount: num(e['Amount']), denominator: num(e['Denominator']), perUnit: num(e['PerUnit']), adjustedPerUnit: num(e['AdjustedPerUnit']),
       unit: str(e['UnitOfComparison']), isSimilar: e['IsSimilar'] == null ? null : !!e['IsSimilar'], note: str(e['Note']),
       sourceUrl: e['SourceDocumentID'] == null ? null : urlByDoc.get(up(e['SourceDocumentID'])) ?? null,
+      bases: basesOf(str(e['BasisCodes'])), basisText: str(e['BasisText']),
     };
     evidenceBySignal.set(code, [...(evidenceBySignal.get(code) ?? []), item]);
   }
@@ -231,8 +246,33 @@ export function buildReasoning(parcelID: string, rec: Row, signalRows: Row[], me
       triageRank: num(triage['TriageRank']), workableRank: num(triage['WorkableRank']), notWorkableReason: notWorkable, notWorkableText: notWorkable ? NOT_WORKABLE_TEXT[notWorkable] ?? notWorkable : null,
       thisParcelTaxAtIssue: part(tax), thisParcelExpectedBase: part(expBase),
     } : null,
+    whatHasWorked: whatHasWorkedFrom(evidenceBySignal.get('S7') ?? []),
     flags,
   };
+}
+
+const BASIS_ORDER = Object.keys(BOARD_BASES);
+const isBasisCode = (c: string): c is BoardBasisCode => c in BOARD_BASES;
+
+/** "INCOME,VACANCY" -> labelled bases; NONE and an empty value give []. */
+function basesOf(codes: string | null): Array<{ code: string; label: string }> {
+  if (!codes) return [];
+  return codes.split(',').map((c) => c.trim()).filter((c) => c && c !== 'NONE').map((code) => ({ code, label: isBasisCode(code) ? BOARD_BASES[code].label : code }));
+}
+
+/** Counts the bases stated across the listed board decisions; most used first, ties in core's order. */
+function whatHasWorkedFrom(decisions: ReasoningEvidence[]): WhatHasWorked | null {
+  if (!decisions.length) return null;
+  const withNote = decisions.filter((d) => d.basisText != null || d.bases.length > 0);
+  const counts = new Map<string, number>();
+  for (const d of withNote) for (const b of d.bases) counts.set(b.code, (counts.get(b.code) ?? 0) + 1);
+  const bases = [...counts.entries()]
+    .map(([code, count]) => {
+      const known = isBasisCode(code) ? BOARD_BASES[code] : null;
+      return { code, label: known?.label ?? code, count, where: known?.where ?? '', signals: known ? [...known.signals] : [] };
+    })
+    .sort((a, b) => b.count - a.count || BASIS_ORDER.indexOf(a.code) - BASIS_ORDER.indexOf(b.code));
+  return { decisions: decisions.length, withNote: withNote.length, noneStated: withNote.filter((d) => d.bases.length === 0).length, bases };
 }
 
 /** "15 of 161 board decisions shown ..." when the signal counted more than is stored; null when the whole list is shown. */
@@ -277,7 +317,7 @@ export async function fetchParcelReasoning(rv: RunView, parcelID: string): Promi
     { EntityName: APPEAL_TRIAGE_LINES_ENTITY, Fields: ['Side', 'Code', 'Grade', 'Tested', 'SourceSignal', 'IndicatedValue', 'RatioToAV', 'ThinSimilarity', 'BelowBand', 'Note'],
       ExtraFilter: `AppealTriageID IN (SELECT ID FROM indiana_tax.AppealTriage WHERE AppealRecommendationID = '${recId}')`, MaxRows: M.lines, ResultType: 'simple' },
     { EntityName: APPEAL_RECOMMENDATION_EVIDENCE_ENTITY,
-      Fields: ['SignalCode', 'SortOrder', 'Kind', 'ParcelID', 'Label', 'EventDate', 'EventYear', 'Amount', 'Denominator', 'PerUnit', 'AdjustedPerUnit', 'UnitOfComparison', 'IsSimilar', 'SourceDocumentID', 'Note'],
+      Fields: ['SignalCode', 'SortOrder', 'Kind', 'ParcelID', 'Label', 'EventDate', 'EventYear', 'Amount', 'Denominator', 'PerUnit', 'AdjustedPerUnit', 'UnitOfComparison', 'IsSimilar', 'SourceDocumentID', 'Note', 'BasisCodes', 'BasisText'],
       ExtraFilter: `AppealRecommendationID = '${recId}'`, OrderBy: 'SignalCode, SortOrder', MaxRows: M.evidence, ResultType: 'simple' },
     { EntityName: REASONING_SOURCE_DOCUMENTS_ENTITY, Fields: ['ID', 'SourceURL'],
       ExtraFilter: `ID IN (SELECT SourceDocumentID FROM indiana_tax.AppealRecommendationEvidence WHERE AppealRecommendationID = '${recId}' AND SourceDocumentID IS NOT NULL)`,

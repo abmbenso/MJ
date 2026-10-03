@@ -63,3 +63,10 @@
 .ar-evidence a { color: var(--mj-text-link); white-space: nowrap; }
 .ar-evidence .ar-table td { white-space: nowrap; }
 .ar-evidence .ar-table td:first-child { white-space: normal; min-width: 180px; }
+
+/* What the board accepted on like property: one line per stated basis. */
+.ar-worked { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--mj-space-1); }
+.ar-worked li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--mj-space-2); padding: var(--mj-space-1) 0; border-bottom: 1px solid var(--mj-border-subtle); }
+.ar-worked li:last-child { border-bottom: none; }
+.ar-worked .ar-line-val { margin-left: 0; }
+.ar-evidence .ar-table td.ar-basis { white-space: normal; min-width: 220px; }

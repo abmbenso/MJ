@@ -65,6 +65,29 @@ describe('AppealReasoningComponent (DOM)', () => {
     expect(cautions[0]).toContain('IC 6-1.1-35-9');
   });
 
+  it('shows what the board accepted on the like property listed under S7: each stated basis, how many times, and where that evidence is', () => {
+    const fixture = render({ Reasoning: reasoning });
+    const items = queryAll(fixture, '[data-testid="ar-what-worked"] li').map((e) => (e.textContent ?? '').replace(/\s+/g, ' ').trim());
+    expect(items.length).toBe(3);
+    expect(items[0]).toContain('Income');
+    expect(items[0]).toContain('11');
+    expect(items[0]).toContain('rent rolls');
+    expect((queryAll(fixture, '[data-testid="ar-what-worked"]')[0].textContent ?? '')).toContain('15 closest board reductions');
+  });
+
+  it('lists the board\'s stated basis and its own words beside each decision under S7', () => {
+    const fixture = render({ Reasoning: reasoning });
+    const first = queryAll(fixture, '[data-testid="ar-evidence-S7"] tbody tr')[0];
+    expect(first.textContent ?? '').toContain('Income');
+    expect(first.textContent ?? '').toContain('capitalized value derived from income');
+    expect(queryAll(fixture, '[data-testid="ar-evidence-S1"] thead th').map((e) => e.textContent ?? '').join('|')).not.toContain('Stated basis');
+  });
+
+  it('shows no what-has-worked block when no board decision is listed', () => {
+    const fixture = render({ Reasoning: { ...reasoning, whatHasWorked: null } });
+    expect(queryAll(fixture, '[data-testid="ar-what-worked"]').length).toBe(0);
+  });
+
   it('says so plainly when there is no recommendation', () => {
     expect(text(render({ Reasoning: null }))).toContain('No appeal recommendation for this parcel');
   });

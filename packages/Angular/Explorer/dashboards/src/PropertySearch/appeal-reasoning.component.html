@@ -97,6 +97,25 @@
       </div>
     }
 
+    @if (Reasoning.whatHasWorked; as w) {
+      <div class="ar-block" data-testid="ar-what-worked">
+        <div class="ar-title">What the board accepted on like property</div>
+        <div class="ar-note">
+          Of the {{ w.decisions }} closest board reductions listed under S7, {{ w.withNote }} carry an agenda note{{ w.noneStated ? ' (' + w.noneStated + ' state no basis)' : '' }}. Their stated bases:
+        </div>
+        @if (w.bases.length) {
+          <ul class="ar-worked">
+            @for (b of w.bases; track b.code) {
+              <li><span class="ar-line-label">{{ b.label }}</span> <span class="ar-line-val">{{ b.count }} of {{ w.withNote }}</span> <span class="ar-line-note">{{ b.where }}</span></li>
+            }
+          </ul>
+        } @else {
+          <div class="ar-note">None of the listed decisions states a basis.</div>
+        }
+        <div class="ar-sub">Read from the board's notes. It informs the approach; it changes no grade, likelihood or verdict.</div>
+      </div>
+    }
+
     <div class="ar-block" data-testid="ar-signals">
       <div class="ar-title">The eleven signals</div>
       @for (s of Reasoning.signals; track TrackSignal($index, s)) {
@@ -126,7 +145,7 @@
                       <th class="ar-r">Size</th>
                       <th class="ar-r">Per unit</th>
                       @if (s.code === 'S4') { <th class="ar-r">Adjusted</th> }
-                      @if (s.code === 'S7') { <th>Similar</th> }
+                      @if (s.code === 'S7') { <th>Similar</th><th>Stated basis</th> }
                       <th></th>
                     </tr>
                   </thead>
@@ -139,7 +158,10 @@
                         <td class="ar-r">{{ Size(e) }}</td>
                         <td class="ar-r">{{ PerUnit(e.perUnit, e.unit) }}</td>
                         @if (s.code === 'S4') { <td class="ar-r">{{ PerUnit(e.adjustedPerUnit, e.unit) }}</td> }
-                        @if (s.code === 'S7') { <td>{{ e.isSimilar ? 'yes' : 'no' }}</td> }
+                        @if (s.code === 'S7') {
+                          <td>{{ e.isSimilar ? 'yes' : 'no' }}</td>
+                          <td class="ar-basis">{{ BasisLabels(e) }}@if (e.basisText) { <div class="ar-sub">“{{ e.basisText }}”</div> }</td>
+                        }
                         <td>@if (e.sourceUrl) { <a [href]="e.sourceUrl" target="_blank" rel="noopener noreferrer">source &#8599;</a> }</td>
                       </tr>
                     }

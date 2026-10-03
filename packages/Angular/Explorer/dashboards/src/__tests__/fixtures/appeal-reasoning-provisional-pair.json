@@ -1,6 +1,6 @@
 {
  "rec": {
-  "ID": "B6FE1309-626B-413A-ADF0-15F8C4EB490E",
+  "ID": "8FD7F42A-0A75-40FE-9BEA-B8B6EAB47157",
   "SubjectKind": "Parcel",
   "ParcelID": "37F56AC4-F8FF-4853-87D9-591888E0960C",
   "PropertyID": null,
@@ -189,7 +189,7 @@
  ],
  "triage": {
   "ID": "0E3FF232-F810-474F-A314-128E383D6D00",
-  "AppealRecommendationID": "B6FE1309-626B-413A-ADF0-15F8C4EB490E",
+  "AppealRecommendationID": "8FD7F42A-0A75-40FE-9BEA-B8B6EAB47157",
   "TriageVersion": "triage-v1-2026-10-02e",
   "CalibrationFittedAt": "2026-10-02T16:41:49.469Z",
   "StrengthScore": 10,
@@ -279,7 +279,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S1",
@@ -296,7 +298,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S1",
@@ -313,7 +317,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S1",
@@ -330,7 +336,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S1",
@@ -347,7 +355,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S1",
@@ -364,7 +374,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S1",
@@ -381,7 +393,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S1",
@@ -398,7 +412,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S1",
@@ -415,7 +431,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S1",
@@ -432,7 +450,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S11",
@@ -449,7 +469,9 @@
    "UnitOfComparison": null,
    "IsSimilar": null,
    "SourceDocumentID": "A6939ED6-A8AF-4498-8638-B72400D5E74C",
-   "Note": "the board decided on $4,489,100"
+   "Note": "the board decided on $4,489,100",
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S3",
@@ -466,7 +488,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": "8839AC00-58F1-481A-98CD-3ADF46B80775",
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S3",
@@ -483,7 +507,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": "A4BC350A-1C2A-4343-B7D2-D62B6BAAD8FF",
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S3",
@@ -500,7 +526,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": "AFA8FBD1-99FC-4C17-852A-EE111C30F04D",
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S3",
@@ -517,7 +545,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": "35EC7792-BD99-45DC-94B7-42046CD954D2",
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S3",
@@ -534,7 +564,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": "ECCB5C8C-54FA-449C-9584-1CB6EE7403C3",
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S3",
@@ -551,7 +583,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": "90B2550F-57C7-4CE3-824C-82DA02670860",
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S3",
@@ -568,7 +602,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": "562DC1F3-A478-43E7-AD4B-6C2CE86CDD2F",
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S3",
@@ -585,7 +621,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": "B84EBD6C-222A-47AA-BE72-22065FBE93C2",
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S3",
@@ -602,7 +640,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": "BC3EC783-0B3D-44AC-9AA3-766BFE6EAE65",
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S3",
@@ -619,7 +659,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": null,
    "SourceDocumentID": "AFA8FBD1-99FC-4C17-852A-EE111C30F04D",
-   "Note": null
+   "Note": null,
+   "BasisCodes": null,
+   "BasisText": null
   },
   {
    "SignalCode": "S7",
@@ -636,7 +678,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "D8F98D47-4861-4E97-BC3E-8D30B50E4A74",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Based on a capitalized value derived from income and expenses, a negative fair market value adjustment is warranted. -MAT"
   },
   {
    "SignalCode": "S7",
@@ -653,7 +697,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "433E9DA1-B754-425B-87B4-5E6E1D0DC844",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Based on a capitalized value derived from income and expenses, a negative fair market value adjustment is warranted. -DC"
   },
   {
    "SignalCode": "S7",
@@ -670,7 +716,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "B02F9723-5F9E-4FA1-8BAE-E2DFF7A03533",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Due to income approach, negative adjustment warranted -ABF"
   },
   {
    "SignalCode": "S7",
@@ -687,7 +735,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "D008617C-8BC0-4455-AB17-2D317C6279A2",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Based on income a negative market adjustment is warranted. -GD"
   },
   {
    "SignalCode": "S7",
@@ -704,7 +754,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "433E9DA1-B754-425B-87B4-5E6E1D0DC844",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Based on income a negative market adjustment is warranted. -BM"
   },
   {
    "SignalCode": "S7",
@@ -721,7 +773,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": null,
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Based on a capitalized value derived from income and expenses, a negative fair market value adjustment is warranted. -GL"
   },
   {
    "SignalCode": "S7",
@@ -738,7 +792,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "DB580CCE-83AC-498D-A2E4-4CD1B33ECA5F",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Based on a capitalized value derived from income and expenses, a negative fair market value adjustment is warranted. $39,713,500 BJ"
   },
   {
    "SignalCode": "S7",
@@ -755,7 +811,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "BCB8C5C8-ADD0-4B2A-B730-9421616D0C7C",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Based on a capitalized value derived from income and expenses, a negative fair market value adjustment is warranted. -BJ"
   },
   {
    "SignalCode": "S7",
@@ -772,7 +830,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "B02F9723-5F9E-4FA1-8BAE-E2DFF7A03533",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Based on a capitalized value derived from income and expenses, a negative fair market value adjustment is warranted. -MAT"
   },
   {
    "SignalCode": "S7",
@@ -789,7 +849,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "E69E1143-7BBD-41EC-BED5-20EA29E8C8E7",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Based on a capitalized value derived from income and expenses, a negative fair market value adjustment is warranted. -MAT"
   },
   {
    "SignalCode": "S7",
@@ -806,7 +868,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "BCB8C5C8-ADD0-4B2A-B730-9421616D0C7C",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "INCOME",
+   "BasisText": "Based on a capitalized value derived from income and expenses, a negative fair market value adjustment is warranted. -BJ (Sec. 42)"
   },
   {
    "SignalCode": "S7",
@@ -823,7 +887,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "E69E1143-7BBD-41EC-BED5-20EA29E8C8E7",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "OWN_SALE",
+   "BasisText": "Based on arms-length sale a negative fair market value adjustment is warranted. -BM"
   },
   {
    "SignalCode": "S7",
@@ -840,7 +906,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "4DDF56B9-E19B-4348-A2D5-666D73A8A617",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "OWN_SALE",
+   "BasisText": "Based on arms-length sale a negative fair market value adjustment is warranted. -BJ SANDLIAN, COLBY B & GENEVIEVE B SANDLIAN"
   },
   {
    "SignalCode": "S7",
@@ -857,7 +925,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "7C5409FD-8949-4698-925E-CA9D648ED3EC",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "RECORD",
+   "BasisText": "DENIED THE REQUEST TO REMOVE ONE LEVEL OF APARTMENTS*REMOVED AC PER MODEL*CHANGE BALCONIES TO BUILDING FEATURES*CHANGE TENNIS COURTS TO PASP -RGA"
   },
   {
    "SignalCode": "S7",
@@ -874,7 +944,9 @@
    "UnitOfComparison": "$/unit",
    "IsSimilar": true,
    "SourceDocumentID": "7C5409FD-8949-4698-925E-CA9D648ED3EC",
-   "Note": null
+   "Note": null,
+   "BasisCodes": "RECORD",
+   "BasisText": "DENIED THE REQUEST TO REMOVE ONE LEVEL OF APARTMENTS*MOVE BALCONY'S TO BUILDING FEATURES*CHANGE TENNIS COURT TO PASP -RGA"
   }
  ]
 }

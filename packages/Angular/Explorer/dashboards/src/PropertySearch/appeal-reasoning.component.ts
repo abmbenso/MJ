@@ -70,6 +70,12 @@ export class AppealReasoningComponent {
     return e.denominator == null ? '—' : Math.round(e.denominator).toLocaleString('en-US') + (e.unit ? ' ' + e.unit.slice(2) : '');
   }
 
+  /** "Income, Vacancy"; "none stated" for an agenda note with no basis; a dash where the decision has no agenda note. */
+  public BasisLabels(e: ReasoningEvidence): string {
+    if (e.bases.length) return e.bases.map((b) => b.label).join(', ');
+    return e.basisText != null ? 'none stated' : '—';
+  }
+
   public TrackSignal(_i: number, s: ReasoningSignal): string { return s.code; }
   public TrackLine(_i: number, l: ReasoningLine): string { return l.code; }
 }
