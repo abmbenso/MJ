@@ -75,7 +75,13 @@ export interface RecommendationListRow {
   costarType: string | null; costarSecondaryType: string | null; classMappedType: string | null; classMappedSecondaryType: string | null;
   /** The parcel numbers the note was written for, and whether they differ from today's members. */
   noteMemberParcels: string | null; noteMembersChanged: boolean;
+  /** The Appeal Rec Note (part 3): machine-drafted, template, or the rep's edit; factsChanged marks an edit whose facts moved. */
+  recNote: RecNoteSummary;
 }
+
+export interface RecNoteSummary { id: string | null; text: string | null; origin: 'drafted' | 'template' | 'edited' | null; factsChanged: boolean }
+
+const recNoteOrigin = (v: unknown): RecNoteSummary['origin'] => (v === 'drafted' || v === 'template' || v === 'edited' ? v : null);
 
 const num = (v: unknown): number | null => (v == null || v === '' ? null : Number(v));
 const str = (v: unknown): string | null => (v == null || v === '' ? null : String(v));
@@ -136,6 +142,7 @@ export function toListRow(v: ViewRow): RecommendationListRow {
     strength: num(v.StrengthScore), strengthMax: num(v.StrengthMax), against: num(v.AgainstScore), againstLevel: str(v.AgainstLevel),
     exempt: !!v.Exempt, alreadyAppealed: !!v.AlreadyAppealed, existingRep: str(v.ExistingRep), ruleVersion: String(v.MethodologyVersion),
     noteId: str(v.NoteID), note: str(v.Note),
+    recNote: { id: str(v.RecNoteID), text: str(v.RecNoteText), origin: recNoteOrigin(v.RecNoteOrigin), factsChanged: !!v.RecNoteFactsChangedSinceEdit },
     members: membersOf(v),
     noteMemberParcels: str(v.NoteMemberParcels),
     noteMembersChanged: !!v.NoteID && !!v.NoteMemberParcels && !sameParcels(String(v.NoteMemberParcels), String(v.AllParcelNumbers ?? '')),
@@ -161,11 +168,13 @@ export interface ListFilters {
   hasNote: boolean;
   /** Rep Rec filters (plan 2026-10-03): no Rep Rec yet; Rep Rec differs from the Auto Rec; Auto Rec changed since; type sources disagree. */
   undecided?: boolean; differs?: boolean; ruleChanged?: boolean; typeDisagrees?: boolean;
+  /** Edited Appeal Rec Notes whose facts changed after the edit (part 3). */
+  factsChanged?: boolean;
   /** The prior year's appeal (part 2): 'appealed' or 'not-appealed'; a property whose status could not be read is in neither. */
   priorAppeal?: 'any' | 'appealed' | 'not-appealed';
 }
 export const DEFAULT_FILTERS: ListFilters = { text: '', recommendations: new Set(['Yes', 'Maybe']), typeGroups: [], neighborhoods: [], hasNote: false,
-  undecided: false, differs: false, ruleChanged: false, typeDisagrees: false };
+  undecided: false, differs: false, ruleChanged: false, typeDisagrees: false, factsChanged: false };
 
 function matchesText(r: RecommendationListRow, needle: string): boolean {
   if (!needle) return true;
@@ -183,6 +192,7 @@ export function applyFilters(rows: RecommendationListRow[], f: ListFilters): Rec
     && (!f.differs || r.decisionDiffers)
     && (!f.ruleChanged || r.decisionRuleChanged)
     && (!f.typeDisagrees || r.typeDisagrees)
+    && (!f.factsChanged || r.recNote.factsChanged)
     && (!f.priorAppeal || f.priorAppeal === 'any'
       || (f.priorAppeal === 'appealed' ? !!r.priorAppeal && r.priorAppeal.code !== 'not-appealed' : !!r.priorAppeal && r.priorAppeal.code === 'not-appealed'))
     && matchesText(r, needle));
@@ -219,6 +229,7 @@ export function exportRow(r: RecommendationListRow): Record<string, string | num
     'Ask': r.ask, 'Savings at Ask': r.savingsAtAsk, 'Tax at Issue': r.taxAtIssue, 'Likelihood': r.likelihood, 'Expected Savings': r.expectedSavings,
     'Type Group': r.typeGroup, 'Exempt': r.exempt ? 'Yes' : 'No', 'Already Appealed': r.alreadyAppealed ? 'Yes' : 'No', 'Representative on Record': r.existingRep,
     'Rep Notes': r.note, 'Rule Version': r.ruleVersion,
+    'Appeal Rec Note': r.recNote.text, 'Note Origin': r.recNote.origin,
     [`${y - 1} Appeal`]: r.priorAppeal?.text ?? null, [`${y - 1} Appeal Source`]: r.priorAppeal?.source ?? null,
     [`${y - 1} Appeal Document`]: r.priorAppeal?.document?.title ?? null, [`${y - 1} Appeal Document Link`]: r.priorAppeal?.document?.url ?? null,
     [`${y} Board`]: r.currentBoard ? (r.currentBoard.code === 'not-appealed' ? 'No board record' : r.currentBoard.text) : null,

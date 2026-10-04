@@ -9,6 +9,9 @@ import { ResourceData, UserInfoEngine } from '@memberjunction/core-entities';
 import { NavigationService } from '@memberjunction/ng-shared';
 import { MJNotificationService } from '@memberjunction/ng-notifications';
 import { AppealRecommendationsDashboardComponent } from './appeal-recommendations-dashboard.component';
+import type { RecNoteDetail } from './appeal-rec-note';
+import type { RecNoteApi } from './appeal-recommendations-dashboard.component';
+import type { RecommendationListRow } from './appeal-recommendation-list';
 import { APPEAL_RECOMMENDATION_LIST_ENTITY, APPEAL_RECOMMENDATION_NOTES_ENTITY, LIST_MAX_ROWS } from './appeal-recommendation-list';
 import { PREFS_KEY } from './appeal-recommendations-view';
 import { MJConfirmService } from '@memberjunction/ng-ui-components';
@@ -483,3 +486,73 @@ describe('Appeal review, part 1: the Rep Rec queue (plan 2026-10-03, revisions 1
   });
 });
 
+describe('Appeal Rec Notes in the drawer (part 3)', () => {
+  const detail = (over: Partial<RecNoteDetail> = {}): RecNoteDetail => ({ id: 'N1', text: 'Yes — 4 signals support a lower value.', origin: 'drafted', draftText: 'Yes — 4 signals support a lower value.',
+    draftOrigin: 'drafted', factsChanged: false, editedBy: null,
+    items: [{ id: 'support:S7', kind: 'support', text: 'Boards lowered 184 like properties, 2023–2025', documents: [{ id: 'D1', title: 'PTABOA Final Determinations - June 2026', url: 'https://example.test/115.pdf' }] },
+            { id: 'driver:signals', kind: 'driver', text: '4 signals support a lower value (2 needed)', documents: [] }], ...over });
+  function api(over: Partial<RecNoteApi> = {}): RecNoteApi {
+    return { load: vi.fn(async () => detail()), saveEdit: vi.fn(async (_p, _id, t: string) => detail({ text: t, origin: 'edited', editedBy: 'Abe' })),
+      revert: vi.fn(async () => detail()), redraft: vi.fn(async () => ({ noteText: 'Yes — redrafted.', origin: 'drafted' as const, failures: [] })),
+      findId: vi.fn(async () => 'N1'), ...over };
+  }
+  async function open(h: Harness, a: RecNoteApi): Promise<RecommendationListRow> {
+    (h.c as unknown as { recNoteApi: RecNoteApi }).recNoteApi = a;
+    await settle(h);
+    const row = { ...h.c.AllRows[0], recNote: { id: 'N1', text: 'Yes — 4 signals support a lower value.', origin: 'drafted' as const, factsChanged: false } };
+    await h.c.OpenSubject(row); h.fixture.detectChanges();
+    return row;
+  }
+  const el = (h: Harness) => h.fixture.nativeElement as HTMLElement;
+
+  it('shows the note at the top of the strip and lists what it was built from, each fact linking its documents', async () => {
+    const h = mount(); await open(h, api());
+    expect(el(h).querySelector('[data-testid="arl-recnote"]')!.textContent).toContain('Yes — 4 signals support a lower value.');
+    const facts = el(h).querySelectorAll('[data-testid="arl-recnote-builtfrom"] li');
+    expect(facts.length).toBe(2);
+    const link = facts[0].querySelector('a') as HTMLAnchorElement;
+    expect(link.getAttribute('href')).toBe('https://example.test/115.pdf'); expect(link.textContent).toContain('June 2026');
+  });
+
+  it('an edit saves the rep\'s words, marks them edited by the rep, and Revert restores the draft', async () => {
+    const a = api(); const h = mount(); await open(h, a);
+    h.c.EditRecNote(); h.c.RecNoteDraft = 'Yes — my words.'; await h.c.SaveRecNote(); h.fixture.detectChanges();
+    expect(a.saveEdit).toHaveBeenCalledWith(expect.anything(), 'N1', 'Yes — my words.');
+    expect(el(h).querySelector('[data-testid="arl-recnote"]')!.textContent).toContain('✎ edited by Abe');
+    expect(h.c.AllRows.find((r) => r.id === h.c.Selected!.id)!.recNote.origin).toBe('edited');
+    await h.c.RevertRecNote(); h.fixture.detectChanges();
+    expect(a.revert).toHaveBeenCalledWith(expect.anything(), 'N1');
+    expect(el(h).querySelector('[data-testid="arl-recnote"]')!.textContent).not.toContain('edited by');
+  });
+
+  it('Redraft sends the instruction and shows the new note; a template result says the draft did not pass the checker', async () => {
+    const a = api({ redraft: vi.fn(async () => ({ noteText: 'Yes — boards lowered 184 like properties.', origin: 'template' as const, failures: ['not on the fact sheet: $1'] })),
+      load: vi.fn(async () => detail({ text: 'Yes — boards lowered 184 like properties.', origin: 'template' })) });
+    const h = mount(); const row = await open(h, a);
+    h.c.RedraftInstruction = 'mention the boards'; await h.c.RedraftRecNote(); h.fixture.detectChanges();
+    expect(a.redraft).toHaveBeenCalledWith(expect.anything(), row.id, 'mention the boards');
+    expect(el(h).querySelector('[data-testid="arl-recnote"]')!.textContent).toContain('Yes — boards lowered 184 like properties.');
+    expect(el(h).querySelector('[data-testid="arl-recnote-status"]')!.textContent).toMatch(/template.*did not pass the checker/);
+  });
+
+  it('the Redraft box says no figures belong in the instruction (final review C1)', async () => {
+    const h = mount(); await open(h, api());
+    expect(el(h).querySelector('[data-testid="arl-redraft-hint"]')!.textContent).toMatch(/No figures/);
+  });
+
+  it('a failed redraft shows an error and leaves the note as it was', async () => {
+    const a = api({ redraft: vi.fn(async () => { throw new Error('Appeal Rec Note: redraft failed: model unavailable'); }) });
+    const h = mount(); await open(h, a);
+    await h.c.RedraftRecNote(); h.fixture.detectChanges();
+    expect(h.c.RecNoteError).toMatch(/model unavailable/);
+    expect(el(h).querySelector('[data-testid="arl-recnote"]')!.textContent).toContain('Yes — 4 signals support a lower value.');
+  });
+
+  it('the "Facts changed since edit" chip keeps only edited notes whose facts moved', async () => {
+    const h = mount(); await settle(h);
+    h.c.AllRows = h.c.AllRows.map((r, i) => (i === 0 ? { ...r, recommendation: 'Yes', recNote: { id: 'N', text: 'Yes — x.', origin: 'edited' as const, factsChanged: true } } : r));
+    h.c.ToggleFlag('factsChanged'); h.c.ToggleFlag('undecided');
+    expect(h.c.VisibleRows.length).toBe(1);
+    expect(h.c.VisibleRows[0].recNote.factsChanged).toBe(true);
+  });
+});

@@ -25,6 +25,12 @@ const TEXT = 'agTextColumnFilter';
  * Every column the grid can show, in display order, with the value headers named for the year on screen
  * ("2026 AV", "2026 AV per Unit", "2025 AV"); null gives unnamed headers. Never a hard-coded year (spec §7 gap 5).
  */
+/** The Appeal Rec Notes cell: the note, "✎" for an edit, "· template" for a fallback, "· facts changed" for a stale edit. */
+export function recNoteCell(n: RecommendationListRow['recNote'] | undefined): string {
+  if (!n?.text) return '—';
+  return `${n.origin === 'edited' ? '✎ ' : ''}${n.text}${n.origin === 'template' ? ' · template' : ''}${n.factsChanged ? ' · facts changed' : ''}`;
+}
+
 export function columnsForYear(year: number | null): AppealRecColumn[] {
   const av = year != null ? `${year} AV` : 'AV';
   const priorAppeal = year != null ? `${year - 1} Appeal` : 'Prior-year Appeal';
@@ -37,6 +43,10 @@ export function columnsForYear(year: number | null): AppealRecColumn[] {
       headerTooltip: 'The rule\'s recommendation: Yes (Appeal), Maybe (Consider), No, or Not read.',
       cellClassRules: { 'arl-rec-yes': (p) => p.value === 'Yes', 'arl-rec-maybe': (p) => p.value === 'Maybe', 'arl-rec-no': (p) => p.value === 'No' },
       tooltipValueGetter: (p) => (p.data?.notAvailableReason ? `Not read: ${p.data.notAvailableReason}` : null) }),
+    // part 3: the machine-drafted (or template, or edited) one-to-two sentence rationale; marks say how it was written
+    col('recNote', 'Appeal Rec Notes', { width: 360, filter: TEXT, wrapText: false,
+      valueGetter: (p) => recNoteCell(p.data?.recNote),
+      tooltipValueGetter: (p) => (p.data?.recNote?.text ? `${p.data.recNote.text}${p.data.recNote.origin === 'template' ? ' (template: the draft did not pass the checker)' : ''}${p.data.recNote.origin === 'edited' ? ' (edited by a rep)' : ''}` : 'No note yet') }),
     col('decision', 'Rep Rec', { field: 'decision', width: 105, filter: TEXT, valueFormatter: plain,
       headerTooltip: 'Your own call. Marked when it differs from the Auto Rec, and when the Auto Rec has changed since you made it.',
       cellClassRules: { 'arl-rep-differs': (p) => !!p.data?.decisionDiffers, 'arl-rep-stale': (p) => !!p.data?.decisionRuleChanged },
@@ -106,7 +116,7 @@ const STATUS_ORDER = ['at-ibtr', 'reduced', 'board-pending', 'open-reduction-ent
   'withdrawal-pending', 'withdrawn', 'closed-no-change', 'not-appealed'];
 function statusRank(code: string | undefined): number { return code ? STATUS_ORDER.indexOf(code) : STATUS_ORDER.length; }
 
-export const DEFAULT_VISIBLE_COLUMNS = ['workOrder', 'recommendation', 'decision', 'tier', 'priorAppeal', 'taxpayer', 'entity', 'propertyName', 'propertyType', 'secondaryType',
+export const DEFAULT_VISIBLE_COLUMNS = ['workOrder', 'recommendation', 'recNote', 'decision', 'tier', 'priorAppeal', 'taxpayer', 'entity', 'propertyName', 'propertyType', 'secondaryType',
   'parcel', 'card', 'address', 'neighborhood', 'built', 'acres', 'size', 'currentAV', 'avPerUnit', 'priorAV', 'change', 'note'];
 
 /** The default columns of the first release (2026-10-02): saved preferences without seenColumns knew only these. */
@@ -127,7 +137,7 @@ export interface AppealRecPrefs {
   typeGroup: string | null;
   neighborhood: string | null;
   hasNote: boolean;
-  undecided: boolean; differs: boolean; ruleChanged: boolean; typeDisagrees: boolean;
+  undecided: boolean; differs: boolean; ruleChanged: boolean; typeDisagrees: boolean; factsChanged: boolean;
   sortMode: SortMode;
   priorAppeal: 'any' | 'appealed' | 'not-appealed';
 }
@@ -135,7 +145,7 @@ export interface AppealRecPrefs {
 /** First open: Auto Rec Yes and Maybe, undecided only, in work order (plan revision 1, O6). */
 export const DEFAULT_PREFS: AppealRecPrefs = {
   visibleColumns: DEFAULT_VISIBLE_COLUMNS, seenColumns: APPEAL_REC_COLUMNS.map((c) => c.key), recommendations: [...DEFAULT_FILTERS.recommendations],
-  typeGroup: null, neighborhood: null, hasNote: false, undecided: true, differs: false, ruleChanged: false, typeDisagrees: false, sortMode: 'work',
+  typeGroup: null, neighborhood: null, hasNote: false, undecided: true, differs: false, ruleChanged: false, typeDisagrees: false, factsChanged: false, sortMode: 'work',
   priorAppeal: 'any',
 };
 
@@ -161,7 +171,7 @@ export function parsePrefs(raw: string | undefined | null): AppealRecPrefs {
     recommendations: recs.length ? recs : [...DEFAULT_PREFS.recommendations],
     typeGroup: strOrNull(o['typeGroup']), neighborhood: strOrNull(o['neighborhood']), hasNote: o['hasNote'] === true,
     undecided: bool('undecided', stored ? false : DEFAULT_PREFS.undecided), differs: bool('differs', false), ruleChanged: bool('ruleChanged', false),
-    typeDisagrees: bool('typeDisagrees', false), sortMode: o['sortMode'] === 'av' ? 'av' : 'work',
+    typeDisagrees: bool('typeDisagrees', false), factsChanged: bool('factsChanged', false), sortMode: o['sortMode'] === 'av' ? 'av' : 'work',
     priorAppeal: o['priorAppeal'] === 'appealed' || o['priorAppeal'] === 'not-appealed' ? o['priorAppeal'] : 'any',
   };
 }
@@ -169,8 +179,8 @@ export function parsePrefs(raw: string | undefined | null): AppealRecPrefs {
 export const serializePrefs = (p: AppealRecPrefs): string => JSON.stringify(p);
 
 /**
- * What the agent sees: counts, the filters in words, and the selected subject's verdict and figures. Never the note
- * text (practitioner's private working notes) and never a sale price.
+ * What the agent sees: counts, the filters in words, and the selected subject's verdict and figures. Never the Rep Notes
+ * text (practitioner's private working notes), never an edited Appeal Rec Note's text, and never a sale price.
  */
 export function buildAgentContext(a: { year: number | null; all: RecommendationListRow[]; shown: RecommendationListRow[]; selected: RecommendationListRow | null; filterSummary: string }): Record<string, unknown> {
   const counts = Object.fromEntries(RECOMMENDATION_ORDER.map((r) => [r, a.all.filter((x) => x.recommendation === r).length]));
@@ -184,6 +194,8 @@ export function buildAgentContext(a: { year: number | null; all: RecommendationL
       AutoRec: s.recommendation, PropertyType: s.displayType, TypeSource: s.typeSource, Tier: s.tier, PriorYearAppeal: s.priorAppeal?.text ?? null, WorkOrder: s.workOrder, Address: s.address, Taxpayer: s.taxpayerName, Entity: s.entityName,
       Parcels: s.memberCount, CurrentAV: s.currentAV, PriorAVAsDetermined: s.priorAV, AVPerUnit: s.avPerUnit, Unit: s.unitLabel || null,
       Ask: s.ask, SavingsAtAsk: s.savingsAtAsk, Likelihood: s.likelihood, ExpectedSavings: s.expectedSavings, HasNote: !!s.note,
+      // a machine-written note carries no price; an edited one is the rep's words, so only its origin (part 3)
+      RecNote: s.recNote?.origin ? (s.recNote.origin === 'edited' ? { Origin: 'edited' } : { Text: s.recNote.text, Origin: s.recNote.origin }) : null,
     } : null,
   };
 }

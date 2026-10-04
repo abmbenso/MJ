@@ -55,6 +55,7 @@
         <button type="button" class="arl-chip" [class.arl-chip--on]="Prefs.differs" [attr.aria-pressed]="Prefs.differs" (click)="ToggleFlag('differs')">Rep Rec differs</button>
         <button type="button" class="arl-chip" [class.arl-chip--on]="Prefs.ruleChanged" [attr.aria-pressed]="Prefs.ruleChanged" (click)="ToggleFlag('ruleChanged')">Auto Rec changed</button>
         <button type="button" class="arl-chip" [class.arl-chip--on]="Prefs.typeDisagrees" [attr.aria-pressed]="Prefs.typeDisagrees" (click)="ToggleFlag('typeDisagrees')">Type disagrees</button>
+        <button type="button" class="arl-chip" [class.arl-chip--on]="Prefs.factsChanged" [attr.aria-pressed]="Prefs.factsChanged" (click)="ToggleFlag('factsChanged')">Facts changed since edit</button>
       </div>
       @if (Year) {
         <div class="arl-chips" role="group" aria-label="Prior-year appeal">
@@ -131,6 +132,46 @@
           </div>
 
           <div class="arl-strip" data-testid="arl-strip">
+            <div class="arl-strip-wide arl-recnote" data-testid="arl-recnote">
+              <span class="arl-k">Appeal Rec Note</span>
+              @if (RecNoteEditing) {
+                <label class="arl-k" for="arl-recnote-text">Your words replace the drafted note; Revert brings the draft back.</label>
+                <textarea id="arl-recnote-text" class="mj-textarea" rows="3" maxlength="600" [(ngModel)]="RecNoteDraft"></textarea>
+                <div class="arl-recnote-actions">
+                  <button mjButton variant="primary" size="sm" type="button" [disabled]="IsRecNoteBusy" (click)="SaveRecNote()">Save note</button>
+                  <button mjButton variant="secondary" size="sm" type="button" (click)="CancelRecNoteEdit()">Cancel</button>
+                </div>
+              } @else {
+                <span class="arl-v arl-recnote-text">{{ RecNote?.text ?? s.recNote.text ?? 'No note yet.' }}</span>
+                @if (RecNote?.origin === 'edited') { <span class="arl-k">✎ edited by {{ RecNote?.editedBy ?? 'a rep' }}</span> }
+                @if (RecNote?.origin === 'template') { <span class="arl-k">template: the draft did not pass the checker</span> }
+                @if (RecNote?.factsChanged) { <span class="arl-head-warn">The facts changed after this edit; the fresh draft is: {{ RecNote?.draftText }}</span> }
+                <div class="arl-recnote-actions">
+                  @if (RecNote) { <button mjButton variant="secondary" size="sm" type="button" [disabled]="IsRecNoteBusy" (click)="EditRecNote()">Edit</button> }
+                  @if (RecNote?.origin === 'edited') { <button mjButton variant="secondary" size="sm" type="button" [disabled]="IsRecNoteBusy" (click)="RevertRecNote()">Revert to draft</button> }
+                  <label class="arl-k" for="arl-redraft-instruction">Redraft instruction (optional)</label>
+                  <input id="arl-redraft-instruction" class="mj-input arl-redraft-input" maxlength="300" [(ngModel)]="RedraftInstruction" placeholder="e.g. mention the roof replacement">
+                  <button mjButton variant="secondary" size="sm" type="button" [disabled]="IsRecNoteBusy" (click)="RedraftRecNote()">Redraft</button>
+                </div>
+                <span class="arl-k" data-testid="arl-redraft-hint">No figures in the instruction: the note can use only the fact sheet.</span>
+              }
+              @if (RecNoteStatus) { <span class="arl-k" data-testid="arl-recnote-status">{{ RecNoteStatus }}</span> }
+              @if (RecNoteError) { <mj-alert Variant="error" Icon="fa-solid fa-triangle-exclamation" [Message]="RecNoteError" data-testid="arl-recnote-error"></mj-alert> }
+              @if (RecNote?.items?.length) {
+                <details class="arl-recnote-builtfrom" data-testid="arl-recnote-builtfrom" [open]="RecNoteBuiltFromOpen">
+                  <summary>Built from {{ RecNote!.items.length }} facts</summary>
+                  <ul>
+                    @for (f of RecNote!.items; track f.id) {
+                      <li>{{ f.text }}
+                        @for (d of f.documents; track d.id) {
+                          @if (d.url) { <a [href]="d.url" target="_blank" rel="noopener noreferrer">{{ d.title }} ↗</a> } @else { <span class="arl-k">{{ d.title }}</span> }
+                        }
+                      </li>
+                    }
+                  </ul>
+                </details>
+              }
+            </div>
             <div><span class="arl-k">Auto Rec</span><span class="arl-v">{{ s.recommendation }}{{ s.tier ? ' · ' + s.tier : '' }}</span></div>
             <div><span class="arl-k">Ask</span><span class="arl-v">{{ Money(s.ask) }}</span></div>
             <div><span class="arl-k">Savings at the ask</span><span class="arl-v">{{ Money(s.savingsAtAsk) }}</span></div>

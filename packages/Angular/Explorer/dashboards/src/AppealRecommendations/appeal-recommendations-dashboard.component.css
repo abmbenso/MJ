@@ -70,3 +70,12 @@
 .arl-doc-role { font-size: 0.8125rem; font-weight: 600; color: var(--mj-text-primary); }
 .arl-doc { display: flex; flex-wrap: wrap; gap: var(--mj-space-2); font-size: 0.8125rem; padding-left: var(--mj-space-3); }
 .arl-doc a { color: var(--mj-text-link); }
+
+/* part 3: the Appeal Rec Note at the top of the decision strip */
+.arl-recnote { display: flex; flex-direction: column; gap: var(--mj-space-1); padding-bottom: var(--mj-space-2); border-bottom: 1px solid var(--mj-border-subtle); }
+.arl-recnote-text { font-weight: 500; line-height: 1.45; }
+.arl-recnote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mj-space-2); }
+.arl-redraft-input { flex: 1 1 14rem; min-width: 0; }
+.arl-recnote-builtfrom summary { cursor: pointer; font-size: 0.8rem; color: var(--mj-text-secondary); }
+.arl-recnote-builtfrom ul { margin: var(--mj-space-1) 0 0; padding-left: var(--mj-space-4); display: flex; flex-direction: column; gap: var(--mj-space-1); font-size: 0.85rem; }
+.arl-recnote-builtfrom a { margin-left: var(--mj-space-2); }

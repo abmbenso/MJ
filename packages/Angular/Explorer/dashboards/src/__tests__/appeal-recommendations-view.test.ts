@@ -11,11 +11,20 @@ const rows = fx.rows.map(toListRow);
 
 describe('the columns', () => {
   it('shows the user\'s columns by default, in order, after the work order, recommendation and tier', () => {
-    expect(DEFAULT_VISIBLE_COLUMNS).toEqual(['workOrder', 'recommendation', 'decision', 'tier', 'priorAppeal', 'taxpayer', 'entity', 'propertyName', 'propertyType', 'secondaryType',
+    expect(DEFAULT_VISIBLE_COLUMNS).toEqual(['workOrder', 'recommendation', 'recNote', 'decision', 'tier', 'priorAppeal', 'taxpayer', 'entity', 'propertyName', 'propertyType', 'secondaryType',
       'parcel', 'card', 'address', 'neighborhood', 'built', 'acres', 'size', 'currentAV', 'avPerUnit', 'priorAV', 'change', 'note']);
     expect(APPEAL_REC_COLUMNS.find((c) => c.key === 'recommendation')!.label).toBe('Auto Rec');
     expect(APPEAL_REC_COLUMNS.find((c) => c.key === 'decision')!.label).toBe('Rep Rec');
     expect(APPEAL_REC_COLUMNS.find((c) => c.key === 'note')!.label).toBe('Rep Notes');
+    expect(APPEAL_REC_COLUMNS.find((c) => c.key === 'recNote')!.label).toBe('Appeal Rec Notes');
+  });
+  it('the Appeal Rec Notes cell marks a template note, an edited note and facts changed since an edit (part 3)', () => {
+    const fmt = APPEAL_REC_COLUMNS.find((c) => c.key === 'recNote')!.colDef.valueGetter as (p: { data: unknown }) => string;
+    const base = { ...rows[0] };
+    expect(fmt({ data: { ...base, recNote: { id: 'N', text: 'Yes — x.', origin: 'drafted', factsChanged: false } } })).toBe('Yes — x.');
+    expect(fmt({ data: { ...base, recNote: { id: 'N', text: 'Yes — x.', origin: 'template', factsChanged: false } } })).toBe('Yes — x. · template');
+    expect(fmt({ data: { ...base, recNote: { id: 'N', text: 'Yes — mine.', origin: 'edited', factsChanged: true } } })).toBe('✎ Yes — mine. · facts changed');
+    expect(fmt({ data: { ...base, recNote: { id: null, text: null, origin: null, factsChanged: false } } })).toBe('—');
   });
   it('every column has a unique key and a header; the optional ones start hidden', () => {
     const keys = APPEAL_REC_COLUMNS.map((c) => c.key);
@@ -59,7 +68,22 @@ describe('saved preferences', () => {
   });
 });
 
+describe('saved preferences from before part 3', () => {
+  it('gain the Appeal Rec Notes column after the Auto Rec', () => {
+    const before = DEFAULT_VISIBLE_COLUMNS.filter((k) => k !== 'recNote');
+    const p = parsePrefs(JSON.stringify({ visibleColumns: before, seenColumns: APPEAL_REC_COLUMNS.map((c) => c.key).filter((k) => k !== 'recNote') }));
+    expect(p.visibleColumns).toContain('recNote');
+  });
+});
+
 describe('buildAgentContext', () => {
+  it('carries a machine-written Appeal Rec Note, but an edited one only as "edited" (part 3)', () => {
+    const drafted = buildAgentContext({ year: 2026, all: rows, shown: rows, selected: { ...rows[0], recNote: { id: 'N', text: 'Yes — 4 signals support a lower value.', origin: 'drafted', factsChanged: false } }, filterSummary: '' });
+    expect((drafted['Selected'] as Record<string, unknown>)['RecNote']).toEqual({ Text: 'Yes — 4 signals support a lower value.', Origin: 'drafted' });
+    const edited = buildAgentContext({ year: 2026, all: rows, shown: rows, selected: { ...rows[0], recNote: { id: 'N', text: 'Yes — MY OWN WORDS.', origin: 'edited', factsChanged: false } }, filterSummary: '' });
+    expect((edited['Selected'] as Record<string, unknown>)['RecNote']).toEqual({ Origin: 'edited' });
+    expect(JSON.stringify(edited)).not.toContain('MY OWN WORDS');
+  });
   it('counts by recommendation and describes the selected subject without its note', () => {
     const selected = { ...rows[0], note: 'PRIVATE NOTE TEXT' };
     const ctx = buildAgentContext({ year: 2026, all: rows, shown: rows.slice(0, 3), selected, filterSummary: 'Yes, Maybe' });

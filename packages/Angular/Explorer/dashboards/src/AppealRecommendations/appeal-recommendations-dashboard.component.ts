@@ -15,6 +15,7 @@ import {
   applyFilters, workOrderSort, totals, fetchRecommendationList, saveNote, exportRow, saveDecision, bulkDecision, deleteDecision, nextRow, progress,
 } from './appeal-recommendation-list';
 import { DocumentGroup, fetchSubjectDocuments } from './appeal-recommendation-documents';
+import { RecNoteDetail, findRecNoteId, loadRecNote, redraftRecNote, revertRecNote, saveRecNoteEdit } from './appeal-rec-note';
 import { SubjectCache, isTypingTarget, keyAction } from './appeal-review-keys';
 import { ParcelStatus, StatusDocument, fetchAppealStatuses, rollUpStatus } from './appeal-status';
 import { APPEAL_REC_COLUMNS, AppealRecPrefs, DEFAULT_PREFS, PREFS_KEY, buildAgentContext, columnsForYear, parsePrefs, serializePrefs } from './appeal-recommendations-view';
@@ -25,6 +26,11 @@ interface AgentClientTool {
   Description: string;
   ParameterSchema: Record<string, unknown>;
   Handler: (params: Record<string, unknown>) => Promise<AgentToolResult>;
+}
+
+/** The Appeal Rec Note operations the drawer uses (part 3); one object so a test can stand in for the server. */
+export interface RecNoteApi {
+  load: typeof loadRecNote; saveEdit: typeof saveRecNoteEdit; revert: typeof revertRecNote; redraft: typeof redraftRecNote; findId: typeof findRecNoteId;
 }
 
 /**
@@ -103,6 +109,17 @@ export class AppealRecommendationsDashboardComponent extends BaseDashboard {
   public BulkMessage: string | null = null;
   private bulkCancel = false;
   public Documents: DocumentGroup[] = [];
+  /** The Appeal Rec Note of the open subject, with the facts it was built from (part 3). */
+  public RecNote: RecNoteDetail | null = null;
+  public RecNoteError: string | null = null;
+  /** A one-line result of the last redraft ("template: the draft did not pass the checker"). */
+  public RecNoteStatus: string | null = null;
+  public IsRecNoteBusy = false;
+  public RecNoteEditing = false;
+  public RecNoteDraft = '';
+  public RedraftInstruction = '';
+  public RecNoteBuiltFromOpen = false;
+  protected recNoteApi: RecNoteApi = { load: loadRecNote, saveEdit: saveRecNoteEdit, revert: revertRecNote, redraft: redraftRecNote, findId: findRecNoteId };
   public IsDocumentsLoading = false;
   public DocumentsError: string | null = null;
   private undoStack: Array<{ rowId: string; prev: RepRec | null; prevReason: string | null; newDecisionId: string }> = [];
@@ -183,11 +200,11 @@ export class AppealRecommendationsDashboardComponent extends BaseDashboard {
       typeGroups: this.Prefs.typeGroup ? [this.Prefs.typeGroup] : [], neighborhoods: this.Prefs.neighborhood ? [this.Prefs.neighborhood] : [],
       hasNote: this.Prefs.hasNote,
       undecided: this.Prefs.undecided, differs: this.Prefs.differs, ruleChanged: this.Prefs.ruleChanged, typeDisagrees: this.Prefs.typeDisagrees,
-      priorAppeal: this.Prefs.priorAppeal,
+      factsChanged: this.Prefs.factsChanged, priorAppeal: this.Prefs.priorAppeal,
     };
   }
 
-  public ToggleFlag(flag: 'undecided' | 'differs' | 'ruleChanged' | 'typeDisagrees'): void {
+  public ToggleFlag(flag: 'undecided' | 'differs' | 'ruleChanged' | 'typeDisagrees' | 'factsChanged'): void {
     this.updatePrefs({ [flag]: !this.Prefs[flag] });
   }
 
@@ -525,10 +542,12 @@ export class AppealRecommendationsDashboardComponent extends BaseDashboard {
     this.ReasoningError = null;
     this.Documents = [];
     this.DocumentsError = null;
+    this.resetRecNote();
     this.ReasonPending = null;
     this.QueueDone = false;
     this.publishAgentContext();
     this.cdr.markForCheck();
+    void this.loadRecNoteFor(row);
     const inFlight = this.prefetching.get(row.id);
     if (inFlight) await inFlight;
     // the rep may have moved on while this waited: never write one subject's reasoning under another (final review I3)
@@ -626,6 +645,80 @@ export class AppealRecommendationsDashboardComponent extends BaseDashboard {
     this.Reasoning = null;
     this.publishAgentContext();
     this.cdr.markForCheck();
+  }
+
+  // ───── Appeal Rec Notes (part 3) ─────
+
+  private resetRecNote(): void {
+    this.RecNote = null; this.RecNoteError = null; this.RecNoteStatus = null; this.RecNoteEditing = false;
+    this.RecNoteDraft = ''; this.RedraftInstruction = ''; this.RecNoteBuiltFromOpen = false;
+  }
+
+  private async loadRecNoteFor(row: RecommendationListRow): Promise<void> {
+    if (!row.recNote.id) return;
+    try {
+      const d = await this.recNoteApi.load(this.ProviderToUse, row.recNote.id);
+      if (this.Selected?.id === row.id) this.RecNote = d;
+    } catch (e) {
+      if (this.Selected?.id === row.id) this.RecNoteError = e instanceof Error ? e.message : String(e);
+    }
+    this.cdr.markForCheck();
+  }
+
+  public EditRecNote(): void {
+    this.RecNoteDraft = this.RecNote?.text ?? '';
+    this.RecNoteEditing = true;
+    this.cdr.markForCheck();
+  }
+
+  public CancelRecNoteEdit(): void {
+    this.RecNoteEditing = false;
+    this.cdr.markForCheck();
+  }
+
+  public async SaveRecNote(): Promise<void> {
+    if (!this.RecNote) return;
+    await this.runRecNote(async () => { this.applyRecNote(await this.recNoteApi.saveEdit(this.ProviderToUse, this.RecNote!.id, this.RecNoteDraft)); this.RecNoteEditing = false; });
+  }
+
+  public async RevertRecNote(): Promise<void> {
+    if (!this.RecNote) return;
+    await this.runRecNote(async () => this.applyRecNote(await this.recNoteApi.revert(this.ProviderToUse, this.RecNote!.id)));
+  }
+
+  /** One model call on the server; the server's checker governs, and a failed draft comes back as the template note. */
+  public async RedraftRecNote(): Promise<void> {
+    const row = this.Selected;
+    if (!row) return;
+    await this.runRecNote(async () => {
+      const r = await this.recNoteApi.redraft(this.ProviderToUse, row.id, this.RedraftInstruction || null);
+      const id = row.recNote.id ?? (await this.recNoteApi.findId(this.ProviderToUse, row.id));
+      const d = id ? await this.recNoteApi.load(this.ProviderToUse, id) : null;
+      if (this.Selected?.id !== row.id) return;
+      if (d) this.applyRecNote(d);
+      this.RecNoteStatus = r.origin === 'template' ? 'Redrafted as the template: the draft did not pass the checker.' : 'Redrafted.';
+      this.RedraftInstruction = '';
+    });
+  }
+
+  private async runRecNote(work: () => Promise<void>): Promise<void> {
+    this.IsRecNoteBusy = true; this.RecNoteError = null; this.RecNoteStatus = null;
+    this.cdr.markForCheck();
+    try { await work(); } catch (e) { this.RecNoteError = e instanceof Error ? e.message : String(e); }
+    finally { this.IsRecNoteBusy = false; this.cdr.markForCheck(); }
+  }
+
+  /** The note on the open subject and on its row everywhere it appears, without a reload. */
+  private applyRecNote(d: RecNoteDetail): void {
+    const id = this.Selected?.id;
+    if (!id) return;
+    this.RecNote = d;
+    const recNote = { id: d.id, text: d.text, origin: d.origin, factsChanged: d.factsChanged };
+    const patch = (r: RecommendationListRow): RecommendationListRow => (r.id === id ? { ...r, recNote } : r);
+    this.AllRows = this.AllRows.map(patch);
+    this.Selected = patch(this.Selected!);
+    this.recompute();
+    this.publishAgentContext();
   }
 
   /** Puts a saved note on the row everywhere it appears, without a reload. */

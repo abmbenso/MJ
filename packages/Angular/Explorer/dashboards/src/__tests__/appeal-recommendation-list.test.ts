@@ -94,6 +94,25 @@ describe('applyFilters, workOrderSort, totals', () => {
   });
 });
 
+describe('the Appeal Rec Note on a row (part 3)', () => {
+  it('toListRow reads the note columns at the end of the view', () => {
+    const r = toListRow({ ...byCase('standalone'), RecNoteID: 'N1', RecNoteText: 'Yes — fixture note.', RecNoteOrigin: 'template', RecNoteFactsChangedSinceEdit: true } as ViewRow);
+    expect(r.recNote).toEqual({ id: 'N1', text: 'Yes — fixture note.', origin: 'template', factsChanged: true });
+    expect(toListRow({ ...byCase('standalone'), RecNoteID: null, RecNoteText: null, RecNoteOrigin: null, RecNoteFactsChangedSinceEdit: null } as ViewRow).recNote)
+      .toEqual({ id: null, text: null, origin: null, factsChanged: false });
+  });
+  it('exports the note and its origin', () => {
+    const e = exportRow({ ...row('standalone'), recNote: { id: 'N1', text: 'Yes — fixture note.', origin: 'edited', factsChanged: false } });
+    expect(e['Appeal Rec Note']).toBe('Yes — fixture note.'); expect(e['Note Origin']).toBe('edited');
+  });
+  it('the facts-changed filter keeps only edited notes whose facts changed', () => {
+    const all4 = { ...DEFAULT_FILTERS, recommendations: new Set(['Yes', 'Maybe', 'No', 'Not read']) };
+    const flagged = { ...rows[0], recNote: { id: 'N', text: 'x', origin: 'edited' as const, factsChanged: true } };
+    const list = [flagged, ...rows.slice(1)];
+    expect(applyFilters(list, { ...all4, factsChanged: true }).map((r) => r.id)).toEqual([flagged.id]);
+  });
+});
+
 describe('exportRow', () => {
   it('writes every parcel number and the full note, as plain values', () => {
     const e = exportRow({ ...row('provisional group'), note: 'Call the owner about vacancy.' });
