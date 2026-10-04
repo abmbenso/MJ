@@ -38,10 +38,11 @@ export const DECISION_REASONS: Array<{ code: RepRecReason; label: string }> = [
 export const LIST_MAX_ROWS = 15000;
 
 type ViewRow = indianataxvwAppealRecommendationListEntityType;
-export type Recommendation = 'Yes' | 'Maybe' | 'No' | 'Not read';
+/** The Auto Rec as the screen shows it. An exempt subject reads Exempt whatever its stored verdict (2026-10-04). */
+export type Recommendation = 'Yes' | 'Maybe' | 'No' | 'Exempt' | 'Not read';
 
 export const RECOMMENDATION_LABEL: Record<string, Recommendation> = { Appeal: 'Yes', Consider: 'Maybe', No: 'No', 'not-available': 'Not read' };
-export const RECOMMENDATION_ORDER: Recommendation[] = ['Yes', 'Maybe', 'No', 'Not read'];
+export const RECOMMENDATION_ORDER: Recommendation[] = ['Yes', 'Maybe', 'No', 'Exempt', 'Not read'];
 const UNIT_LABEL: Record<string, string> = { '$/SF': 'SF', '$/unit': 'units', '$/key': 'keys', '$/acre': 'acres' };
 
 /** One row of the screen. Field names are the screen's; `id` is the AppealRecommendation row. */
@@ -124,7 +125,7 @@ export function toListRow(v: ViewRow): RecommendationListRow {
   return {
     id: String(v.ID), assessmentYear: Number(v.AssessmentYear), subjectKind: String(v.SubjectKind), subjectParcelId: str(v.SubjectParcelID), propertyId: str(v.PropertyID),
     groupingStatus: str(v.GroupingStatus),
-    recommendation: RECOMMENDATION_LABEL[String(v.Verdict)] ?? 'Not read', verdict: String(v.Verdict), notAvailableReason: str(v.NotAvailableReason), tier: str(v.ConfidenceTier),
+    recommendation: v.Exempt ? 'Exempt' : (RECOMMENDATION_LABEL[String(v.Verdict)] ?? 'Not read'), verdict: String(v.Verdict), notAvailableReason: str(v.NotAvailableReason), tier: str(v.ConfidenceTier),
     workOrder, isWorkable: workOrder != null,
     taxpayerName, taxpayerText: `${taxpayerName ?? '—'}${others(ownerCount, 'other owner', 'other owners')}`,
     entityName, entityText: entityName ? `${entityName}${others(entityCount, 'other', 'others')}` : '—',
@@ -149,7 +150,8 @@ export function toListRow(v: ViewRow): RecommendationListRow {
     cardUrl: cardUrlOf(parcelNumber, str(v.LeadGISParcelNumber), num(v.AssessmentYear)),
     subClass: str(v.PropertySubClass),
     decision: (str(v.Decision) as RepRec | null), decisionId: str(v.DecisionID), decisionReason: str(v.DecisionReason),
-    decisionRuleVerdict: str(v.DecisionRuleVerdict), decisionDiffers: !!v.DecisionDiffers, decisionRuleChanged: !!v.DecisionRuleChanged,
+    // any call on an exempt subject differs from its Exempt Auto Rec
+    decisionRuleVerdict: str(v.DecisionRuleVerdict), decisionDiffers: !!v.DecisionDiffers || (!!v.Exempt && v.Decision != null), decisionRuleChanged: !!v.DecisionRuleChanged,
     decidedBy: str(v.DecidedBy),
     displayName: str(v.DisplayName), nameSource: str(v.PropertyName) ? 'Confirmed' : str(v.DisplayName) ? 'CoStar' : null, displayType: str(v.DisplayType), displaySecondaryType: str(v.DisplaySecondaryType),
     typeSource: str(v.TypeSource), typeDisagrees: !!v.TypeDisagrees, mappedNeedsReview: !!v.ClassMappedNeedsReview,

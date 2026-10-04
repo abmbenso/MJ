@@ -87,7 +87,7 @@ describe('buildAgentContext', () => {
   it('counts by recommendation and describes the selected subject without its note', () => {
     const selected = { ...rows[0], note: 'PRIVATE NOTE TEXT' };
     const ctx = buildAgentContext({ year: 2026, all: rows, shown: rows.slice(0, 3), selected, filterSummary: 'Yes, Maybe' });
-    expect(ctx['AutoRecCounts']).toEqual({ Yes: 5, Maybe: 0, No: 1, 'Not read': 0 });
+    expect(ctx['AutoRecCounts']).toEqual({ Yes: 4, Maybe: 0, No: 1, Exempt: 1, 'Not read': 0 });
     expect(ctx['RepRecCounts']).toEqual({ Yes: 0, No: 0, Maybe: 0, Undecided: 6 });
     expect(ctx['Shown']).toBe(3);
     expect((ctx['Selected'] as Record<string, unknown>)['AutoRec']).toBe('Yes');

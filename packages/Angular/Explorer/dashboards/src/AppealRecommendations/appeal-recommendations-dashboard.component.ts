@@ -615,7 +615,7 @@ export class AppealRecommendationsDashboardComponent extends BaseDashboard {
     const who = (this.ProviderToUse.CurrentUser as { Name?: string } | null)?.Name ?? null;
     const patch = (r: RecommendationListRow): RecommendationListRow => (r.id !== id ? r : {
       ...r, decisionId, decision, decisionReason: reason, decidedBy: decision ? who : null, decisionRuleVerdict: decision ? r.verdict : null,
-      decisionDiffers: decision != null && decision !== (RECOMMENDATION_LABEL[r.verdict] ?? 'Not read'), decisionRuleChanged: false,
+      decisionDiffers: decision != null && decision !== r.recommendation, decisionRuleChanged: false,
     });
     this.AllRows = this.AllRows.map(patch);
     if (this.Selected?.id === id) this.Selected = patch(this.Selected);

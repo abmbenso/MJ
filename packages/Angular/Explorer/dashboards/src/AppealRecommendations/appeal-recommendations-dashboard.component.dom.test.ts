@@ -104,16 +104,16 @@ describe('Appeal Recommendation screen', () => {
     expect(listCalls(h.state)[1]).toMatchObject({ ResultType: 'simple', MaxRows: LIST_MAX_ROWS, ExtraFilter: 'AssessmentYear = 2026' });
     expect(h.c.AllRows.length).toBe(6);
     expect(h.c.VisibleRows.map((r) => r.recommendation)).not.toContain('No');
-    expect(h.c.VisibleRows.length).toBe(5);
+    expect(h.c.VisibleRows.length).toBe(4);   // Yes and Maybe; the exempt subject reads Exempt (2026-10-04)
     expect(h.c.VisibleRows[0].workOrder).toBe(1);
-    expect(text(h)).toContain('5 of 6');
+    expect(text(h)).toContain('4 of 6');
   });
 
   it('a recommendation chip adds the No subjects and is remembered for the account', async () => {
     const h = mount();
     await settle(h);
     h.c.ToggleRecommendation('No');
-    expect(h.c.VisibleRows.length).toBe(6);
+    expect(h.c.VisibleRows.length).toBe(5);   // Yes, Maybe and No; Exempt has its own chip
     expect(UserInfoEngine.Instance.SetSettingDebounced).toHaveBeenCalledWith(PREFS_KEY, expect.stringContaining('"No"'));
   });
 
@@ -280,8 +280,8 @@ describe('Appeal review, part 1: the Rep Rec queue (plan 2026-10-03, revisions 1
     const h = mount(); await settle(h);
     await h.c.OpenSubject(h.c.VisibleRows[0]); h.c.ReviewMode = true;
     await h.c.OnKey(key('y'), null); h.fixture.detectChanges();
-    expect(h.c.Progress).toEqual({ decided: 1, total: 5 });
-    expect((h.fixture.nativeElement as HTMLElement).textContent).toContain('1 of 5 decided');
+    expect(h.c.Progress).toEqual({ decided: 1, total: 4 });
+    expect((h.fixture.nativeElement as HTMLElement).textContent).toContain('1 of 4 decided');
   });
 
   it('U undoes the last call and goes back to that subject (revision 1, G3)', async () => {
@@ -301,14 +301,14 @@ describe('Appeal review, part 1: the Rep Rec queue (plan 2026-10-03, revisions 1
     await h.c.OpenSubject(h.c.VisibleRows[0]); await h.c.Decide('Yes', null);
     h.state.saved.length = 0;
     h.c.OpenBulk();
-    expect(h.c.BulkCount).toBe(5);                          // Yes and Maybe rows in view; the No row is not
+    expect(h.c.BulkCount).toBe(4);                          // Yes and Maybe rows in view; the No and Exempt rows are not
     await h.c.ConfirmBulk('Maybe', false);
-    expect(decisions(h)).toHaveLength(4);                   // the decided row is skipped
+    expect(decisions(h)).toHaveLength(3);                   // the decided row is skipped
     expect(decisions(h).every((x) => x['Decision'] === 'Maybe')).toBe(true);
     expect(h.c.AllRows.find((r) => r.recommendation === 'No')!.decision).toBeNull();
     h.state.saved.length = 0;
     await h.c.ConfirmBulk('No', true);
-    expect(decisions(h)).toHaveLength(5);                   // overwrite reaches every row in view
+    expect(decisions(h)).toHaveLength(4);                   // overwrite reaches every row in view
   });
 
   it('the drawer header shows name, type, class and sub-class; the strip shows what the call turns on; documents load grouped', async () => {
@@ -422,6 +422,7 @@ describe('Appeal review, part 1: the Rep Rec queue (plan 2026-10-03, revisions 1
 
   it('the Not appealed chip keeps only properties nobody appealed (part 2)', async () => {
     const h = mount(); await settle(h);
+    h.c.ToggleRecommendation('Exempt');   // the fixture's not-appealed subject is the exempt one, now under its own Auto Rec
     h.c.SetPriorAppealFilter('not-appealed');
     expect(h.c.VisibleRows.length).toBeGreaterThan(0);
     expect(h.c.VisibleRows.every((r) => r.priorAppeal?.code === 'not-appealed')).toBe(true);

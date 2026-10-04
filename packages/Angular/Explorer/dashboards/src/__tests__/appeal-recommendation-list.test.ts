@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { RunView, IMetadataProvider } from '@memberjunction/core';
 import type { indianataxvwAppealRecommendationListEntityType } from 'mj_generatedentities';
 import {
-  toListRow, applyFilters, workOrderSort, totals, fetchRecommendationList, saveNote, exportRow,
+  toListRow, applyFilters, RECOMMENDATION_ORDER, workOrderSort, totals, fetchRecommendationList, saveNote, exportRow,
   RECOMMENDATION_LABEL, LIST_MAX_ROWS, DEFAULT_FILTERS, APPEAL_RECOMMENDATION_LIST_ENTITY,
   progress, nextRow, saveDecision, bulkDecision, DECISION_REASONS,
 } from '../AppealRecommendations/appeal-recommendation-list';
@@ -110,6 +110,22 @@ describe('the Appeal Rec Note on a row (part 3)', () => {
     const flagged = { ...rows[0], recNote: { id: 'N', text: 'x', origin: 'edited' as const, factsChanged: true } };
     const list = [flagged, ...rows.slice(1)];
     expect(applyFilters(list, { ...all4, factsChanged: true }).map((r) => r.id)).toEqual([flagged.id]);
+  });
+});
+
+describe('Exempt is its own Auto Rec value (2026-10-04: 103 exempt subjects read Yes, Maybe or No)', () => {
+  it('an exempt subject reads Exempt whatever its stored verdict, and sorts after No', () => {
+    const r = toListRow({ ...byCase('standalone'), Exempt: true, Verdict: 'Appeal' } as ViewRow);
+    expect(r.recommendation).toBe('Exempt');
+    expect(RECOMMENDATION_ORDER).toEqual(['Yes', 'Maybe', 'No', 'Exempt', 'Not read']);
+  });
+  it('a Rep Rec on an exempt subject differs from the Auto Rec', () => {
+    const r = toListRow({ ...byCase('standalone'), Exempt: true, Verdict: 'Appeal', Decision: 'Yes', DecisionDiffers: false } as ViewRow);
+    expect(r.decisionDiffers).toBe(true);
+  });
+  it('the default view leaves exempt subjects out (Yes and Maybe only)', () => {
+    const ex = toListRow({ ...byCase('standalone'), Exempt: true, Verdict: 'Appeal' } as ViewRow);
+    expect(applyFilters([ex], DEFAULT_FILTERS)).toEqual([]);
   });
 });
 
