@@ -46,6 +46,17 @@ export interface AISkillImportMarkdownOutput {
     warnings: string[];
 }
 
+export interface AppealRecNotesRedraftInput {
+    recommendationId: string;
+    instruction?: string;
+}
+
+export interface AppealRecNotesRedraftOutput {
+    noteText: string;
+    origin: 'drafted' | 'template';
+    failures: string[];
+}
+
 /** Input for `ClientPortfolio.Import` (spec §3.4). Rows are already parsed by the caller; the file bytes travel for provenance only. */
 export interface ClientPortfolioImportInput {
     /** Existing `Clients.ID`; the operation never creates a client. */
@@ -713,6 +724,22 @@ export class AISkillImportMarkdownOperation extends BaseRemotableOperation<AISki
     public readonly OperationKey = "AISkill.ImportMarkdown";
     public readonly ExecutionMode = 'Sync' as const;
     public readonly RequiredScope = "aiskill:manage";
+    public readonly RequiresSystemUser = false;
+}
+
+// ============================================================
+// AppealRecNotes.Redraft — Redraft Appeal Rec Note
+// ============================================================
+/**
+ * Redraft Appeal Rec Note
+ * Redrafts one subject's Appeal Rec Note from its current fact sheet, with an optional rep instruction; the checker governs and a failed draft falls back to the template.
+ * GenerationType=Manual — the server body is supplied by a hand-authored subclass registered
+ * under 'AppealRecNotes.Redraft'. This generated base provides the typed contract only (client-safe).
+ */
+export class AppealRecNotesRedraftOperation extends BaseRemotableOperation<AppealRecNotesRedraftInput, AppealRecNotesRedraftOutput> {
+    public readonly OperationKey = "AppealRecNotes.Redraft";
+    public readonly ExecutionMode = 'Sync' as const;
+    public readonly RequiredScope = "appealrecnotes:redraft";
     public readonly RequiresSystemUser = false;
 }
 

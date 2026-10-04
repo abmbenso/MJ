@@ -855,6 +855,135 @@ export const indianataxAppealOutcomeSchema = z.object({
 export type indianataxAppealOutcomeEntityType = z.infer<typeof indianataxAppealOutcomeSchema>;
 
 /**
+ * zod schema definition for the entity Appeal Rec Notes
+ */
+export const indianataxAppealRecNoteSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: uniqueidentifier
+        * * Default Value: newsequentialid()
+        * * Description: Primary key.`),
+    SubjectKind: z.string().describe(`
+        * * Field Name: SubjectKind
+        * * Display Name: Subject Kind
+        * * SQL Data Type: nvarchar(10)
+        * * Description: Parcel (a standalone parcel or a provisional group, keyed by its lead parcel) or Property (a confirmed property); keyed like AppealRecommendationNote so a note survives recommendation rebuilds.`),
+    ParcelID: z.string().nullable().describe(`
+        * * Field Name: ParcelID
+        * * Display Name: Parcel
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+        * * Description: The subject's lead parcel, for SubjectKind Parcel.`),
+    PropertyID: z.string().nullable().describe(`
+        * * Field Name: PropertyID
+        * * Display Name: Property
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Properties (vwProperties.ID)
+        * * Description: The confirmed property, for SubjectKind Property.`),
+    AssessmentYear: z.number().describe(`
+        * * Field Name: AssessmentYear
+        * * Display Name: Assessment Year
+        * * SQL Data Type: int
+        * * Description: The assessment year the note is about.`),
+    NoteText: z.string().describe(`
+        * * Field Name: NoteText
+        * * Display Name: Note Text
+        * * SQL Data Type: nvarchar(600)
+        * * Description: The note shown in the Appeal Rec Notes column: one to two sentences opening with the Auto Rec word (Yes / Maybe / No / Not read).`),
+    Origin: z.union([z.literal('drafted'), z.literal('edited'), z.literal('template')]).describe(`
+        * * Field Name: Origin
+        * * Display Name: Origin
+        * * SQL Data Type: nvarchar(10)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * drafted
+    *   * edited
+    *   * template
+        * * Description: drafted (a writing-model draft that passed the checker), template (the fallback sentence built from the fact sheet) or edited (a rep's words).`),
+    DraftText: z.string().nullable().describe(`
+        * * Field Name: DraftText
+        * * Display Name: Draft Text
+        * * SQL Data Type: nvarchar(600)
+        * * Description: The last machine note (drafted or template), kept under an edit so the rep can revert to it.`),
+    DraftOrigin: z.union([z.literal('drafted'), z.literal('template')]).nullable().describe(`
+        * * Field Name: DraftOrigin
+        * * Display Name: Draft Origin
+        * * SQL Data Type: nvarchar(10)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * drafted
+    *   * template
+        * * Description: drafted or template: the origin of DraftText, restored by Revert.`),
+    FactSheet: z.string().describe(`
+        * * Field Name: FactSheet
+        * * Display Name: Fact Sheet
+        * * SQL Data Type: nvarchar(MAX)
+        * * Description: The fact sheet the note was built from (JSON: items with id, kind, text, values, source documents). Never a sale price, the ask, savings at the ask or the floor value (IC 6-1.1-35-9; spec §9.2).`),
+    FactSheetHash: z.string().describe(`
+        * * Field Name: FactSheetHash
+        * * Display Name: Fact Sheet Hash
+        * * SQL Data Type: char(64)
+        * * Description: SHA-256 of the canonical fact sheet; a changed hash redrafts the note (an edited note is flagged instead).`),
+    AppealRecommendationID: z.string().describe(`
+        * * Field Name: AppealRecommendationID
+        * * Display Name: Appeal Recommendation
+        * * SQL Data Type: uniqueidentifier
+        * * Description: The recommendation the note was written for.`),
+    RuleVersion: z.string().describe(`
+        * * Field Name: RuleVersion
+        * * Display Name: Rule Version
+        * * SQL Data Type: nvarchar(60)
+        * * Description: The recommendation rule version (MethodologyVersion) the note was written against.`),
+    AIPromptRunID: z.string().nullable().describe(`
+        * * Field Name: AIPromptRunID
+        * * Display Name: AI Prompt Run
+        * * SQL Data Type: uniqueidentifier
+        * * Description: The last MJ: AI Prompt Runs row for this draft (model, tokens, cost); null for a template-only subject.`),
+    CheckResult: z.string().nullable().describe(`
+        * * Field Name: CheckResult
+        * * Display Name: Check Result
+        * * SQL Data Type: nvarchar(1000)
+        * * Description: The checker's failures when the note fell back to the template; null when a draft passed or no model was called.`),
+    FactsChangedSinceEdit: z.boolean().describe(`
+        * * Field Name: FactsChangedSinceEdit
+        * * Display Name: Facts Changed Since Edit
+        * * SQL Data Type: bit
+        * * Default Value: 0
+        * * Description: 1 when the facts changed after a rep edited the note: the reps text is kept and the fresh draft is in DraftText.`),
+    EditedByUserID: z.string().nullable().describe(`
+        * * Field Name: EditedByUserID
+        * * Display Name: Edited By User
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: MJ: Users (vwUsers.ID)
+        * * Description: The user who edited the note (Origin edited).`),
+    __mj_CreatedAt: z.date().describe(`
+        * * Field Name: __mj_CreatedAt
+        * * Display Name: Created At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    __mj_UpdatedAt: z.date().describe(`
+        * * Field Name: __mj_UpdatedAt
+        * * Display Name: Updated At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    Parcel: z.string().nullable().describe(`
+        * * Field Name: Parcel
+        * * Display Name: Parcel Reference
+        * * SQL Data Type: nvarchar(30)`),
+    Property: z.string().nullable().describe(`
+        * * Field Name: Property
+        * * Display Name: Property Reference
+        * * SQL Data Type: nvarchar(200)`),
+    EditedByUser: z.string().nullable().describe(`
+        * * Field Name: EditedByUser
+        * * Display Name: Edited By
+        * * SQL Data Type: nvarchar(100)`),
+});
+
+export type indianataxAppealRecNoteEntityType = z.infer<typeof indianataxAppealRecNoteSchema>;
+
+/**
  * zod schema definition for the entity Appeal Recommendation Decisions
  */
 export const indianataxAppealRecommendationDecisionSchema = z.object({
@@ -1419,6 +1548,22 @@ export const indianataxvwAppealRecommendationListSchema = z.object({
         * * Display Name: Type Disagrees
         * * SQL Data Type: bit
         * * Description: 1 when CoStar's type and the class code's mapped type name different kinds of property (first word compared).`),
+    RecNoteID: z.string().nullable().describe(`
+        * * Field Name: RecNoteID
+        * * Display Name: Rec Note ID
+        * * SQL Data Type: uniqueidentifier`),
+    RecNoteText: z.string().nullable().describe(`
+        * * Field Name: RecNoteText
+        * * Display Name: Rec Note Text
+        * * SQL Data Type: nvarchar(600)`),
+    RecNoteOrigin: z.string().nullable().describe(`
+        * * Field Name: RecNoteOrigin
+        * * Display Name: Rec Note Origin
+        * * SQL Data Type: nvarchar(10)`),
+    RecNoteFactsChangedSinceEdit: z.boolean().nullable().describe(`
+        * * Field Name: RecNoteFactsChangedSinceEdit
+        * * Display Name: Rec Note Facts Changed Since Edit
+        * * SQL Data Type: bit`),
 });
 
 export type indianataxvwAppealRecommendationListEntityType = z.infer<typeof indianataxvwAppealRecommendationListSchema>;
@@ -15889,6 +16034,394 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
 
 /**
+ * Appeal Rec Notes - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: AppealRecNote
+ * * Base View: vwAppealRecNotes
+ * * @description Appeal Rec Notes: the one-to-two sentence rep note per subject and year for the appeal recommendation (appeal review part 3).
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Appeal Rec Notes')
+export class indianataxAppealRecNoteEntity extends BaseEntity<indianataxAppealRecNoteEntityType> {
+    /**
+    * Loads the Appeal Rec Notes record from the database
+    * @param ID: string - primary key value to load the Appeal Rec Notes record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxAppealRecNoteEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * Validate() method override for Appeal Rec Notes entity. This is an auto-generated method that invokes the generated validators for this entity for the following fields:
+    * * Table-Level: If the origin is not 'edited', the edited by user ID field can be null. However, if the origin is 'edited', the edited by user ID must be populated to track which user made the edit.
+    * * Table-Level: Each subject must be either a Parcel with a ParcelID and no PropertyID, or a Property with a PropertyID and no ParcelID. A subject cannot be both types simultaneously, and it must be one of these two types.
+    * @public
+    * @method
+    * @override
+    */
+    public override Validate(): ValidationResult {
+        const result = super.Validate();
+        this.ValidateEditedByUserIDRequiredWhenOriginEdited(result);
+        this.ValidateSubjectKindWithParcelAndPropertyID(result);
+        result.Success = result.Success && (result.Errors.length === 0);
+
+        return result;
+    }
+
+    /**
+    * If the origin is not 'edited', the edited by user ID field can be null. However, if the origin is 'edited', the edited by user ID must be populated to track which user made the edit.
+    * @param result - the ValidationResult object to add any errors or warnings to
+    * @public
+    * @method
+    */
+    public ValidateEditedByUserIDRequiredWhenOriginEdited(result: ValidationResult) {
+    	if (this.Origin != null && this.Origin === 'edited' && this.EditedByUserID == null) {
+    		result.Errors.push(new ValidationErrorInfo(
+    			"EditedByUserID",
+    			"When the origin is 'edited', the edited by user ID must be specified to identify who made the edit.",
+    			this.EditedByUserID,
+    			ValidationErrorType.Failure
+    		));
+    	}
+    }
+
+    /**
+    * Each subject must be either a Parcel with a ParcelID and no PropertyID, or a Property with a PropertyID and no ParcelID. A subject cannot be both types simultaneously, and it must be one of these two types.
+    * @param result - the ValidationResult object to add any errors or warnings to
+    * @public
+    * @method
+    */
+    public ValidateSubjectKindWithParcelAndPropertyID(result: ValidationResult) {
+    	const isParcel = this.SubjectKind === 'Parcel';
+    	const isProperty = this.SubjectKind === 'Property';
+    	const hasParcelID = this.ParcelID != null;
+    	const hasPropertyID = this.PropertyID != null;
+    
+    	if (isParcel && (!hasParcelID || hasPropertyID)) {
+    		result.Errors.push(new ValidationErrorInfo(
+    			"SubjectKind",
+    			"Parcel subjects must have a ParcelID and cannot have a PropertyID.",
+    			this.SubjectKind,
+    			ValidationErrorType.Failure
+    		));
+    	}
+    
+    	if (isProperty && (!hasPropertyID || hasParcelID)) {
+    		result.Errors.push(new ValidationErrorInfo(
+    			"SubjectKind",
+    			"Property subjects must have a PropertyID and cannot have a ParcelID.",
+    			this.SubjectKind,
+    			ValidationErrorType.Failure
+    		));
+    	}
+    
+    	if (!isParcel && !isProperty) {
+    		result.Errors.push(new ValidationErrorInfo(
+    			"SubjectKind",
+    			"SubjectKind must be either 'Parcel' or 'Property'.",
+    			this.SubjectKind,
+    			ValidationErrorType.Failure
+    		));
+    	}
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: uniqueidentifier
+    * * Default Value: newsequentialid()
+    * * Description: Primary key.
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: SubjectKind
+    * * Display Name: Subject Kind
+    * * SQL Data Type: nvarchar(10)
+    * * Description: Parcel (a standalone parcel or a provisional group, keyed by its lead parcel) or Property (a confirmed property); keyed like AppealRecommendationNote so a note survives recommendation rebuilds.
+    */
+    get SubjectKind(): string {
+        return this.Get('SubjectKind');
+    }
+    set SubjectKind(value: string) {
+        this.Set('SubjectKind', value);
+    }
+
+    /**
+    * * Field Name: ParcelID
+    * * Display Name: Parcel
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+    * * Description: The subject's lead parcel, for SubjectKind Parcel.
+    */
+    get ParcelID(): string | null {
+        return this.Get('ParcelID');
+    }
+    set ParcelID(value: string | null) {
+        this.Set('ParcelID', value);
+    }
+
+    /**
+    * * Field Name: PropertyID
+    * * Display Name: Property
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Properties (vwProperties.ID)
+    * * Description: The confirmed property, for SubjectKind Property.
+    */
+    get PropertyID(): string | null {
+        return this.Get('PropertyID');
+    }
+    set PropertyID(value: string | null) {
+        this.Set('PropertyID', value);
+    }
+
+    /**
+    * * Field Name: AssessmentYear
+    * * Display Name: Assessment Year
+    * * SQL Data Type: int
+    * * Description: The assessment year the note is about.
+    */
+    get AssessmentYear(): number {
+        return this.Get('AssessmentYear');
+    }
+    set AssessmentYear(value: number) {
+        this.Set('AssessmentYear', value);
+    }
+
+    /**
+    * * Field Name: NoteText
+    * * Display Name: Note Text
+    * * SQL Data Type: nvarchar(600)
+    * * Description: The note shown in the Appeal Rec Notes column: one to two sentences opening with the Auto Rec word (Yes / Maybe / No / Not read).
+    */
+    get NoteText(): string {
+        return this.Get('NoteText');
+    }
+    set NoteText(value: string) {
+        this.Set('NoteText', value);
+    }
+
+    /**
+    * * Field Name: Origin
+    * * Display Name: Origin
+    * * SQL Data Type: nvarchar(10)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * drafted
+    *   * edited
+    *   * template
+    * * Description: drafted (a writing-model draft that passed the checker), template (the fallback sentence built from the fact sheet) or edited (a rep's words).
+    */
+    get Origin(): 'drafted' | 'edited' | 'template' {
+        return this.Get('Origin');
+    }
+    set Origin(value: 'drafted' | 'edited' | 'template') {
+        this.Set('Origin', value);
+    }
+
+    /**
+    * * Field Name: DraftText
+    * * Display Name: Draft Text
+    * * SQL Data Type: nvarchar(600)
+    * * Description: The last machine note (drafted or template), kept under an edit so the rep can revert to it.
+    */
+    get DraftText(): string | null {
+        return this.Get('DraftText');
+    }
+    set DraftText(value: string | null) {
+        this.Set('DraftText', value);
+    }
+
+    /**
+    * * Field Name: DraftOrigin
+    * * Display Name: Draft Origin
+    * * SQL Data Type: nvarchar(10)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * drafted
+    *   * template
+    * * Description: drafted or template: the origin of DraftText, restored by Revert.
+    */
+    get DraftOrigin(): 'drafted' | 'template' | null {
+        return this.Get('DraftOrigin');
+    }
+    set DraftOrigin(value: 'drafted' | 'template' | null) {
+        this.Set('DraftOrigin', value);
+    }
+
+    /**
+    * * Field Name: FactSheet
+    * * Display Name: Fact Sheet
+    * * SQL Data Type: nvarchar(MAX)
+    * * Description: The fact sheet the note was built from (JSON: items with id, kind, text, values, source documents). Never a sale price, the ask, savings at the ask or the floor value (IC 6-1.1-35-9; spec §9.2).
+    */
+    get FactSheet(): string {
+        return this.Get('FactSheet');
+    }
+    set FactSheet(value: string) {
+        this.Set('FactSheet', value);
+    }
+
+    /**
+    * * Field Name: FactSheetHash
+    * * Display Name: Fact Sheet Hash
+    * * SQL Data Type: char(64)
+    * * Description: SHA-256 of the canonical fact sheet; a changed hash redrafts the note (an edited note is flagged instead).
+    */
+    get FactSheetHash(): string {
+        return this.Get('FactSheetHash');
+    }
+    set FactSheetHash(value: string) {
+        this.Set('FactSheetHash', value);
+    }
+
+    /**
+    * * Field Name: AppealRecommendationID
+    * * Display Name: Appeal Recommendation
+    * * SQL Data Type: uniqueidentifier
+    * * Description: The recommendation the note was written for.
+    */
+    get AppealRecommendationID(): string {
+        return this.Get('AppealRecommendationID');
+    }
+    set AppealRecommendationID(value: string) {
+        this.Set('AppealRecommendationID', value);
+    }
+
+    /**
+    * * Field Name: RuleVersion
+    * * Display Name: Rule Version
+    * * SQL Data Type: nvarchar(60)
+    * * Description: The recommendation rule version (MethodologyVersion) the note was written against.
+    */
+    get RuleVersion(): string {
+        return this.Get('RuleVersion');
+    }
+    set RuleVersion(value: string) {
+        this.Set('RuleVersion', value);
+    }
+
+    /**
+    * * Field Name: AIPromptRunID
+    * * Display Name: AI Prompt Run
+    * * SQL Data Type: uniqueidentifier
+    * * Description: The last MJ: AI Prompt Runs row for this draft (model, tokens, cost); null for a template-only subject.
+    */
+    get AIPromptRunID(): string | null {
+        return this.Get('AIPromptRunID');
+    }
+    set AIPromptRunID(value: string | null) {
+        this.Set('AIPromptRunID', value);
+    }
+
+    /**
+    * * Field Name: CheckResult
+    * * Display Name: Check Result
+    * * SQL Data Type: nvarchar(1000)
+    * * Description: The checker's failures when the note fell back to the template; null when a draft passed or no model was called.
+    */
+    get CheckResult(): string | null {
+        return this.Get('CheckResult');
+    }
+    set CheckResult(value: string | null) {
+        this.Set('CheckResult', value);
+    }
+
+    /**
+    * * Field Name: FactsChangedSinceEdit
+    * * Display Name: Facts Changed Since Edit
+    * * SQL Data Type: bit
+    * * Default Value: 0
+    * * Description: 1 when the facts changed after a rep edited the note: the reps text is kept and the fresh draft is in DraftText.
+    */
+    get FactsChangedSinceEdit(): boolean {
+        return this.Get('FactsChangedSinceEdit');
+    }
+    set FactsChangedSinceEdit(value: boolean) {
+        this.Set('FactsChangedSinceEdit', value);
+    }
+
+    /**
+    * * Field Name: EditedByUserID
+    * * Display Name: Edited By User
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: MJ: Users (vwUsers.ID)
+    * * Description: The user who edited the note (Origin edited).
+    */
+    get EditedByUserID(): string | null {
+        return this.Get('EditedByUserID');
+    }
+    set EditedByUserID(value: string | null) {
+        this.Set('EditedByUserID', value);
+    }
+
+    /**
+    * * Field Name: __mj_CreatedAt
+    * * Display Name: Created At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_CreatedAt(): Date {
+        return this.Get('__mj_CreatedAt');
+    }
+
+    /**
+    * * Field Name: __mj_UpdatedAt
+    * * Display Name: Updated At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_UpdatedAt(): Date {
+        return this.Get('__mj_UpdatedAt');
+    }
+
+    /**
+    * * Field Name: Parcel
+    * * Display Name: Parcel Reference
+    * * SQL Data Type: nvarchar(30)
+    */
+    get Parcel(): string | null {
+        return this.Get('Parcel');
+    }
+
+    /**
+    * * Field Name: Property
+    * * Display Name: Property Reference
+    * * SQL Data Type: nvarchar(200)
+    */
+    get Property(): string | null {
+        return this.Get('Property');
+    }
+
+    /**
+    * * Field Name: EditedByUser
+    * * Display Name: Edited By
+    * * SQL Data Type: nvarchar(100)
+    */
+    get EditedByUser(): string | null {
+        return this.Get('EditedByUser');
+    }
+}
+
+
+/**
  * Appeal Recommendation Decisions - strongly typed entity sub-class
  * * Schema: indiana_tax
  * * Base Table: AppealRecommendationDecision
@@ -17481,6 +18014,54 @@ export class indianataxvwAppealRecommendationListEntity extends BaseEntity<india
     }
     set TypeDisagrees(value: boolean | null) {
         this.Set('TypeDisagrees', value);
+    }
+
+    /**
+    * * Field Name: RecNoteID
+    * * Display Name: Rec Note ID
+    * * SQL Data Type: uniqueidentifier
+    */
+    get RecNoteID(): string | null {
+        return this.Get('RecNoteID');
+    }
+    set RecNoteID(value: string | null) {
+        this.Set('RecNoteID', value);
+    }
+
+    /**
+    * * Field Name: RecNoteText
+    * * Display Name: Rec Note Text
+    * * SQL Data Type: nvarchar(600)
+    */
+    get RecNoteText(): string | null {
+        return this.Get('RecNoteText');
+    }
+    set RecNoteText(value: string | null) {
+        this.Set('RecNoteText', value);
+    }
+
+    /**
+    * * Field Name: RecNoteOrigin
+    * * Display Name: Rec Note Origin
+    * * SQL Data Type: nvarchar(10)
+    */
+    get RecNoteOrigin(): string | null {
+        return this.Get('RecNoteOrigin');
+    }
+    set RecNoteOrigin(value: string | null) {
+        this.Set('RecNoteOrigin', value);
+    }
+
+    /**
+    * * Field Name: RecNoteFactsChangedSinceEdit
+    * * Display Name: Rec Note Facts Changed Since Edit
+    * * SQL Data Type: bit
+    */
+    get RecNoteFactsChangedSinceEdit(): boolean | null {
+        return this.Get('RecNoteFactsChangedSinceEdit');
+    }
+    set RecNoteFactsChangedSinceEdit(value: boolean | null) {
+        this.Set('RecNoteFactsChangedSinceEdit', value);
     }
 }
 

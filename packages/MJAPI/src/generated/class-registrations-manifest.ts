@@ -11,8 +11,9 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
-// @abmbenso/mj-indiana-tax-server (5 classes)
+// @abmbenso/mj-indiana-tax-server (6 classes)
 import {
+    AppealRecNotesRedraftServerOperation,
     BuildParcelRundownAction,
     ClientAppealEntityServer,
     ClientPortfolioImportServerOperation,
@@ -20,7 +21,7 @@ import {
     ParcelRundownBuildServerOperation,
 } from '@abmbenso/mj-indiana-tax-server';
 
-// mj_generatedentities (113 classes)
+// mj_generatedentities (114 classes)
 import {
     bigboxretailParcelBurdenShiftEntity,
     bigboxretailParcelSettlementEntity,
@@ -41,6 +42,7 @@ import {
     indianataxAppealFilingEntity,
     indianataxAppealLeadEntity,
     indianataxAppealOutcomeEntity,
+    indianataxAppealRecNoteEntity,
     indianataxAppealRecommendationDecisionEntity,
     indianataxAppealRecommendationEntity,
     indianataxAppealRecommendationEvidenceEntity,
@@ -143,6 +145,7 @@ import {
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const CLASS_REGISTRATIONS: any[] = [
+    AppealRecNotesRedraftServerOperation,
     BuildParcelRundownAction,
     ClientAppealEntityServer,
     ClientPortfolioImportServerOperation,
@@ -167,6 +170,7 @@ export const CLASS_REGISTRATIONS: any[] = [
     indianataxAppealFilingEntity,
     indianataxAppealLeadEntity,
     indianataxAppealOutcomeEntity,
+    indianataxAppealRecNoteEntity,
     indianataxAppealRecommendationDecisionEntity,
     indianataxAppealRecommendationEntity,
     indianataxAppealRecommendationEvidenceEntity,
@@ -267,7 +271,7 @@ export const CLASS_REGISTRATIONS: any[] = [
 export const CLASS_REGISTRATIONS_MANIFEST_LOADED = true;
 
 /** Total @RegisterClass decorated classes discovered in dependency tree */
-export const CLASS_REGISTRATIONS_COUNT = 118;
+export const CLASS_REGISTRATIONS_COUNT = 120;
 
 /** Packages imported by this manifest */
 export const CLASS_REGISTRATIONS_PACKAGES = [

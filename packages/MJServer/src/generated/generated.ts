@@ -94223,6 +94223,7 @@ export class MJUser_ {
     // Relationship field to Properties not generated: its GraphQL type is not declared in this file.
 // Relationship field to Client Imports not generated: its GraphQL type is not declared in this file.
 // Relationship field to Appeal Recommendation Decisions not generated: its GraphQL type is not declared in this file.
+// Relationship field to Appeal Rec Notes not generated: its GraphQL type is not declared in this file.
 
 }
 
@@ -95491,6 +95492,7 @@ export class MJUserResolverBase extends ResolverBase {
         // Relationship to Properties not generated: its GraphQL type is not declared in this file.
 // Relationship to Client Imports not generated: its GraphQL type is not declared in this file.
 // Relationship to Appeal Recommendation Decisions not generated: its GraphQL type is not declared in this file.
+// Relationship to Appeal Rec Notes not generated: its GraphQL type is not declared in this file.
 
     @Mutation(() => MJUser_)
     async CreateMJUser(

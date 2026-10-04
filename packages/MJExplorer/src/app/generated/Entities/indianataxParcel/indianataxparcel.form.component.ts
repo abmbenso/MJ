@@ -64,7 +64,8 @@ export class indianataxParcelFormComponent extends BaseFormComponent {
             { sectionKey: 'appealRecommendationEvidences', sectionName: 'Appeal Recommendation Evidences', isExpanded: false },
             { sectionKey: 'appealRecommendationNotes', sectionName: 'Appeal Recommendation Notes', isExpanded: false },
             { sectionKey: 'appealRecommendationDecisions', sectionName: 'Appeal Recommendation Decisions', isExpanded: false },
-            { sectionKey: 'appealFilings', sectionName: 'Appeal Filings', isExpanded: false }
+            { sectionKey: 'appealFilings', sectionName: 'Appeal Filings', isExpanded: false },
+            { sectionKey: 'appealRecNotes', sectionName: 'Appeal Rec Notes', isExpanded: false }
         ]);
     }
 }
