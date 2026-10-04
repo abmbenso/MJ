@@ -97,4 +97,12 @@ describe('buildAgentContext', () => {
     expect(Object.keys(ctx['Selected'] as Record<string, unknown>)).not.toContain('RepRec');
     expect(Object.keys(ctx['Selected'] as Record<string, unknown>)).not.toContain('RepRecDiffers');
   });
+  it('never carries the ask or a savings figure: either can disclose a confidential SDF price (IC 6-1.1-35-9; spec §9.2)', () => {
+    const selected = { ...rows[0], ask: 1234567, savingsAtAsk: 76543, expectedSavings: 54321 };
+    const ctx = buildAgentContext({ year: 2026, all: rows, shown: rows, selected, filterSummary: '' });
+    const keys = Object.keys(ctx['Selected'] as Record<string, unknown>);
+    for (const k of ['Ask', 'SavingsAtAsk', 'ExpectedSavings', 'Floor']) expect(keys).not.toContain(k);
+    const json = JSON.stringify(ctx);
+    for (const v of ['1234567', '76543', '54321']) expect(json).not.toContain(v);
+  });
 });

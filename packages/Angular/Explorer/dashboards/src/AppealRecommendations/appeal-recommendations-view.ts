@@ -179,8 +179,9 @@ export function parsePrefs(raw: string | undefined | null): AppealRecPrefs {
 export const serializePrefs = (p: AppealRecPrefs): string => JSON.stringify(p);
 
 /**
- * What the agent sees: counts, the filters in words, and the selected subject's verdict and figures. Never the Rep Notes
- * text (practitioner's private working notes), never an edited Appeal Rec Note's text, and never a sale price.
+ * What the agent sees: counts, the filters in words, and the selected subject's verdict and public figures. Never the Rep
+ * Notes text (practitioner's private working notes), never an edited Appeal Rec Note's text, and never the ask, the floor
+ * or a savings figure, any of which can carry a confidential sale price.
  */
 export function buildAgentContext(a: { year: number | null; all: RecommendationListRow[]; shown: RecommendationListRow[]; selected: RecommendationListRow | null; filterSummary: string }): Record<string, unknown> {
   const counts = Object.fromEntries(RECOMMENDATION_ORDER.map((r) => [r, a.all.filter((x) => x.recommendation === r).length]));
@@ -193,7 +194,9 @@ export function buildAgentContext(a: { year: number | null; all: RecommendationL
       // the Rep Rec enters the agent context as counts only (RepRecCounts above; spec §5.1)
       AutoRec: s.recommendation, PropertyType: s.displayType, TypeSource: s.typeSource, Tier: s.tier, PriorYearAppeal: s.priorAppeal?.text ?? null, WorkOrder: s.workOrder, Address: s.address, Taxpayer: s.taxpayerName, Entity: s.entityName,
       Parcels: s.memberCount, CurrentAV: s.currentAV, PriorAVAsDetermined: s.priorAV, AVPerUnit: s.avPerUnit, Unit: s.unitLabel || null,
-      Ask: s.ask, SavingsAtAsk: s.savingsAtAsk, Likelihood: s.likelihood, ExpectedSavings: s.expectedSavings, HasNote: !!s.note,
+      // never the ask, the floor or a savings figure: the ask can be a sale comparable's price per unit, so any of them can
+      // disclose a confidential SDF price (IC 6-1.1-35-9) to the outside model (spec 2026-10-03 §9.2, the same rule as the notes)
+      Likelihood: s.likelihood, HasNote: !!s.note,
       // a machine-written note carries no price; an edited one is the rep's words, so only its origin (part 3)
       RecNote: s.recNote?.origin ? (s.recNote.origin === 'edited' ? { Origin: 'edited' } : { Text: s.recNote.text, Origin: s.recNote.origin }) : null,
     } : null,
