@@ -120,7 +120,12 @@ export class AnthropicLLM extends BaseLLM {
      *   are capped at {@link MAX_CACHE_BREAKPOINTS}.
      */
     private pushTextBlocks(out: AnthropicTextBlock[], text: string, enableCaching: boolean, cacheLastSegment: boolean): void {
+        // Anthropic rejects empty text blocks outright ("text content blocks must be non-empty") and, separately,
+        // any cache_control on an empty block. A message with nothing to say contributes no block at all.
         if (!text.includes(ANTHROPIC_CACHE_BREAKPOINT)) {
+            if (text.trim().length === 0) {
+                return;
+            }
             const block: AnthropicTextBlock = { type: "text", text };
             if (enableCaching && cacheLastSegment) {
                 block.cache_control = { type: "ephemeral" };
@@ -137,6 +142,9 @@ export class AnthropicLLM extends BaseLLM {
         let breakpointsUsed = 0;
         for (let i = 0; i < segments.length; i++) {
             const isFinalSegment = i === segments.length - 1;
+            if (segments[i].trim().length === 0) {
+                continue; // a marker at the very start or end of the text leaves an empty segment: skip it
+            }
             const block: AnthropicTextBlock = { type: "text", text: segments[i] };
             if (enableCaching && !isFinalSegment && breakpointsUsed < MAX_CACHE_BREAKPOINTS) {
                 block.cache_control = { type: "ephemeral" };
@@ -177,15 +185,15 @@ export class AnthropicLLM extends BaseLLM {
                 // Note: video_url, audio_url not yet supported by Anthropic
             }
         } else {
-            // Fallback for any other type
-            const textBlock: any = {
-                type: "text",
-                text: String(content)
-            };
-            if (enableCaching) {
-                textBlock.cache_control = { type: "ephemeral" };
+            // Fallback for any other type (same empty-text rule as above)
+            const text = String(content ?? '');
+            if (text.trim().length > 0) {
+                const textBlock: AnthropicTextBlock = { type: "text", text };
+                if (enableCaching) {
+                    textBlock.cache_control = { type: "ephemeral" };
+                }
+                formattedBlocks.push(textBlock);
             }
-            formattedBlocks.push(textBlock);
         }
 
         return formattedBlocks;
@@ -328,34 +336,36 @@ export class AnthropicLLM extends BaseLLM {
      * @returns Formatted messages
      */
     protected formatMessagesWithCaching(messages: ChatMessage[], enableCaching: boolean = true): any[] {
+        // A message whose content formats to no blocks (empty text — e.g. a response placeholder that
+        // reached the history) is dropped: Anthropic rejects empty text blocks, and the cache breakpoint
+        // must sit on the last message that is actually sent, not on the last one we were given.
+        const kept = messages.filter(m => this.formatContentWithCaching(m.content, false).length > 0);
         const result: any[] = [];
         let lastRole = "assistant";
 
-        for (let i = 0; i < messages.length; i++) {
+        for (let i = 0; i < kept.length; i++) {
             // If we have two messages with the same role back-to-back, insert an assistant message
-            if (messages[i].role === lastRole) {
+            if (kept[i].role === lastRole) {
                 result.push({
                     role: "assistant",
                     content: [{ type: "text", text: "OK" }]
                 });
             }
 
-            // Apply caching only to the last message
-            const isLastMessage = i === (messages.length - 1);
+            // Apply caching only to the last (surviving) message
+            const isLastMessage = i === (kept.length - 1);
 
-            // Format the content - now returns an array of content blocks
+            // Format the content - returns an array of content blocks
             const contentBlocks = this.formatContentWithCaching(
-                messages[i].content,
+                kept[i].content,
                 enableCaching && isLastMessage
             );
 
-            const formattedMsg: any = {
-                role: this.ConvertMJToAnthropicRole(messages[i].role),
+            result.push({
+                role: this.ConvertMJToAnthropicRole(kept[i].role),
                 content: contentBlocks
-            };
-
-            result.push(formattedMsg);
-            lastRole = messages[i].role;
+            });
+            lastRole = kept[i].role;
         }
 
         return result;

@@ -167,6 +167,41 @@ describe('AnthropicLLM', () => {
         });
     });
 
+    describe('empty text handling (Anthropic rejects empty text blocks, cached or not)', () => {
+        const fmtContent = (content: unknown, enableCaching: boolean) =>
+            (instance as ReturnType<typeof Object.create>)['formatContentWithCaching'](content, enableCaching);
+        const fmtMessages = (messages: unknown[], enableCaching: boolean) =>
+            (instance as ReturnType<typeof Object.create>)['formatMessagesWithCaching'](messages, enableCaching);
+
+        it('produces no block for empty or whitespace-only text, even with caching on', () => {
+            expect(fmtContent('', true)).toEqual([]);
+            expect(fmtContent('   \n', true)).toEqual([]);
+        });
+
+        it('drops a message whose content is empty and keeps the cache breakpoint on the last real message', () => {
+            // the shape that produced "messages.1.content.0.text: cache_control cannot be set for empty text blocks":
+            // the user's turn followed by an assistant turn with no text (a response placeholder)
+            const out = fmtMessages([
+                { role: ChatMessageRole.user, content: 'Decide this appeal.' },
+                { role: ChatMessageRole.assistant, content: '' },
+            ], true);
+            expect(out).toHaveLength(1);
+            expect(out[0].role).toBe('user');
+            expect(out[0].content[0].text).toBe('Decide this appeal.');
+            expect(out[0].content[0].cache_control).toEqual({ type: 'ephemeral' });
+        });
+
+        it('still inserts the "OK" bridge between two consecutive same-role messages after a drop', () => {
+            const out = fmtMessages([
+                { role: ChatMessageRole.user, content: 'first' },
+                { role: ChatMessageRole.assistant, content: '' },
+                { role: ChatMessageRole.user, content: 'second' },
+            ], true);
+            expect(out.map((m: { role: string }) => m.role)).toEqual(['user', 'assistant', 'user']);
+            expect(out[1].content[0].text).toBe('OK');
+        });
+    });
+
     describe('formatContentWithCaching', () => {
         const callMethod = (content: unknown, enableCaching: boolean = true): unknown[] => {
             return (instance as ReturnType<typeof Object.create>)['formatContentWithCaching'](content, enableCaching);
