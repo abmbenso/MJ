@@ -109,6 +109,8 @@ import { indianataxProspectTaskFormComponent } from "./Entities/indianataxProspe
 import { indianataxProspectFormComponent } from "./Entities/indianataxProspect/indianataxprospect.form.component";
 import { indianataxPTABOAAppealBasisFormComponent } from "./Entities/indianataxPTABOAAppealBasis/indianataxptaboaappealbasis.form.component";
 import { indianataxPTABOAAppealFormComponent } from "./Entities/indianataxPTABOAAppeal/indianataxptaboaappeal.form.component";
+import { indianataxPTABOAForm115FormComponent } from "./Entities/indianataxPTABOAForm115/indianataxptaboaform115.form.component";
+import { indianataxPTABOAMinutesExceptionFormComponent } from "./Entities/indianataxPTABOAMinutesException/indianataxptaboaminutesexception.form.component";
 import { indianataxResearchTaskFormComponent } from "./Entities/indianataxResearchTask/indianataxresearchtask.form.component";
 import { indianataxSaleConveyanceMemberFormComponent } from "./Entities/indianataxSaleConveyanceMember/indianataxsaleconveyancemember.form.component";
 import { indianataxSaleConveyanceFormComponent } from "./Entities/indianataxSaleConveyance/indianataxsaleconveyance.form.component";
@@ -291,12 +293,12 @@ declarations: [
     indianataxProspectFormComponent,
     indianataxPTABOAAppealBasisFormComponent,
     indianataxPTABOAAppealFormComponent,
+    indianataxPTABOAForm115FormComponent,
+    indianataxPTABOAMinutesExceptionFormComponent,
     indianataxResearchTaskFormComponent,
     indianataxSaleConveyanceMemberFormComponent,
     indianataxSaleConveyanceFormComponent,
-    indianataxSaleReassessmentScenarioProbabilityFormComponent,
-    indianataxSaleTransactionFormComponent,
-    indianataxSourceDocumentFormComponent],
+    indianataxSaleReassessmentScenarioProbabilityFormComponent],
 imports: [
     CommonModule,
     FormsModule,
@@ -313,6 +315,8 @@ export class GeneratedForms_SubModule_4 { }
 
 @NgModule({
 declarations: [
+    indianataxSaleTransactionFormComponent,
+    indianataxSourceDocumentFormComponent,
     indianataxSourceRegistryFormComponent,
     indianataxStatuteSectionFormComponent,
     bigboxretailvwStoreAnalysisFormComponent,

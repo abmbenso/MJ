@@ -67,7 +67,9 @@ export class indianataxSourceDocumentFormComponent extends BaseFormComponent {
             { sectionKey: 'appealOutcomes', sectionName: 'Appeal Outcomes', isExpanded: false },
             { sectionKey: 'parcelIndexes', sectionName: 'Parcel Indexes', isExpanded: false },
             { sectionKey: 'appealRecommendationEvidences', sectionName: 'Appeal Recommendation Evidences', isExpanded: false },
-            { sectionKey: 'appealFilings', sectionName: 'Appeal Filings', isExpanded: false }
+            { sectionKey: 'appealFilings', sectionName: 'Appeal Filings', isExpanded: false },
+            { sectionKey: 'pTABOAForm115s', sectionName: 'PTABOA Form 115s', isExpanded: false },
+            { sectionKey: 'pTABOAMinutesExceptions', sectionName: 'PTABOA Minutes Exceptions', isExpanded: false }
         ]);
     }
 }

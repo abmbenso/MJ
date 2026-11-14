@@ -729,7 +729,7 @@ export const indianataxAppealOutcomeSchema = z.object({
         * * Description: County-PTABOA or State-IBTR: which board decided.`),
     Kind: z.union([z.literal('Disposition'), z.literal('Exemption'), z.literal('Valuation'), z.literal('Withdrawal')]).describe(`
         * * Field Name: Kind
-        * * Display Name: Outcome Kind
+        * * Display Name: Appeal Kind
         * * SQL Data Type: nvarchar(20)
     * * Value List Type: List
     * * Possible Values 
@@ -740,7 +740,7 @@ export const indianataxAppealOutcomeSchema = z.object({
         * * Description: Valuation = a value was decided; Exemption = a Form 136 case (no valuation); Withdrawal = the petition was withdrawn; Disposition = an IBTR result with no extracted value.`),
     Certainty: z.union([z.literal('Disposition'), z.literal('Provisional'), z.literal('Ratified')]).describe(`
         * * Field Name: Certainty
-        * * Display Name: Decision Certainty
+        * * Display Name: Certainty
         * * SQL Data Type: nvarchar(20)
     * * Value List Type: List
     * * Possible Values 
@@ -780,7 +780,7 @@ export const indianataxAppealOutcomeSchema = z.object({
         * * Description: The board's own case or petition number as the record prints it; null where the record carries none.`),
     DispositionText: z.string().nullable().describe(`
         * * Field Name: DispositionText
-        * * Display Name: Disposition Text
+        * * Display Name: Disposition
         * * SQL Data Type: nvarchar(200)
         * * Description: The result in the record's own words (the agenda action, the card column's revision reason, or the IBTR disposition).`),
     SourceDocumentID: z.string().nullable().describe(`
@@ -815,7 +815,7 @@ export const indianataxAppealOutcomeSchema = z.object({
         * * Description: The row that stands for this parcel-year at this level: the latest DecidedAt, ties broken Ratified over Provisional.`),
     Agenda115Differs: z.boolean().describe(`
         * * Field Name: Agenda115Differs
-        * * Display Name: Agenda and Form 115 Differ
+        * * Display Name: Agenda 115 Differs
         * * SQL Data Type: bit
         * * Default Value: 0
         * * Description: The agenda after-value and the matched Form 115 total disagree (44 cases on 2026-09-24); the Form 115 wins.`),
@@ -834,21 +834,27 @@ export const indianataxAppealOutcomeSchema = z.object({
         * * Display Name: Updated At
         * * SQL Data Type: datetimeoffset
         * * Default Value: getutcdate()`),
+    PTABOAForm115ID: z.string().nullable().describe(`
+        * * Field Name: PTABOAForm115ID
+        * * Display Name: PTABOA Form 115
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: PTABOA Form 115s (vwPTABOAForm115s.ID)
+        * * Description: The Form 115 this outcome rests on. For an outcome of its own (no listing claims the form) it is the only source and is unique; NULL for outcomes from a listing, an IBTR appeal or a card valuation column.`),
     Parcel: z.string().describe(`
         * * Field Name: Parcel
-        * * Display Name: Parcel Reference
+        * * Display Name: Parcel Number
         * * SQL Data Type: nvarchar(30)`),
     SourceDocument: z.string().nullable().describe(`
         * * Field Name: SourceDocument
-        * * Display Name: Source Document Reference
+        * * Display Name: Source Document Name
         * * SQL Data Type: nvarchar(500)`),
     PTABOAAppeal: z.string().nullable().describe(`
         * * Field Name: PTABOAAppeal
-        * * Display Name: PTABOA Appeal Reference
+        * * Display Name: PTABOA Appeal Display
         * * SQL Data Type: nvarchar(50)`),
     IBTRAppeal: z.string().nullable().describe(`
         * * Field Name: IBTRAppeal
-        * * Display Name: IBTR Appeal Reference
+        * * Display Name: IBTR Appeal Display
         * * SQL Data Type: nvarchar(200)`),
 });
 
@@ -11217,6 +11223,22 @@ export const indianataxPTABOAAppealSchema = z.object({
         * * Display Name: Final Determination Total Assessment Value
         * * SQL Data Type: decimal(14, 2)
         * * Description: Total assessed value (Land + Improvement) from the actual ratified Form 115, once confirmed. Compare against AfterTotalAV (the agenda's own prediction) -- a mismatch here is a genuine "the board changed what the parties proposed" case, the specific scenario this table's Final Determination columns exist to catch. NULL (unconfirmed) is expected for most recent appeals -- Final Determination batches lag the agenda by weeks to months.`),
+    SourcePage: z.number().nullable().describe(`
+        * * Field Name: SourcePage
+        * * Display Name: Source Page
+        * * SQL Data Type: int
+        * * Description: The page of the agenda PDF the listing appears on (the agenda parser's source_page). Used to match a minutes exception that names a page range. NULL if not read.`),
+    PetitionerName: z.string().nullable().describe(`
+        * * Field Name: PetitionerName
+        * * Display Name: Petitioner Name
+        * * SQL Data Type: nvarchar(200)
+        * * Description: The petitioner as the agenda names it (the agenda parser's petitioner_name). Used to match a minutes exception that names a group. NULL if not read.`),
+    PTABOAForm115ID: z.string().nullable().describe(`
+        * * Field Name: PTABOAForm115ID
+        * * Display Name: PTABOA Form 115 ID
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: PTABOA Form 115s (vwPTABOAForm115s.ID)
+        * * Description: The Form 115 matched to this listing (latest listing of the case on the parcel only), whose printed values stamp the FinalDetermination columns. NULL when no form is matched.`),
     Parcel: z.string().describe(`
         * * Field Name: Parcel
         * * Display Name: Parcel
@@ -11232,6 +11254,217 @@ export const indianataxPTABOAAppealSchema = z.object({
 });
 
 export type indianataxPTABOAAppealEntityType = z.infer<typeof indianataxPTABOAAppealSchema>;
+
+/**
+ * zod schema definition for the entity PTABOA Form 115s
+ */
+export const indianataxPTABOAForm115Schema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: uniqueidentifier
+        * * Default Value: newsequentialid()
+        * * Description: Primary key.`),
+    SourceDocumentID: z.string().describe(`
+        * * Field Name: SourceDocumentID
+        * * Display Name: Source Document ID
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Source Documents (vwSourceDocuments.ID)
+        * * Description: The batch PDF (SourceDocument, document type PTABOAFinalDeterminationApproval or PTABOAFinalDeterminationWithdrawal) the form was read from.`),
+    FormIndex: z.number().describe(`
+        * * Field Name: FormIndex
+        * * Display Name: Form Index
+        * * SQL Data Type: int
+        * * Description: 0-based position of the form within its batch PDF.`),
+    BatchKind: z.union([z.literal('Approval'), z.literal('Withdrawal')]).describe(`
+        * * Field Name: BatchKind
+        * * Display Name: Batch Kind
+        * * SQL Data Type: nvarchar(12)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * Approval
+    *   * Withdrawal
+        * * Description: Approval or Withdrawal: the kind of batch the form came in. A withdrawal form never produces a board value.`),
+    BatchMonth: z.date().describe(`
+        * * Field Name: BatchMonth
+        * * Display Name: Batch Month
+        * * SQL Data Type: date
+        * * Description: The month the batch covers (first day of the month).`),
+    PetitionNumber: z.string().nullable().describe(`
+        * * Field Name: PetitionNumber
+        * * Display Name: Petition Number
+        * * SQL Data Type: nvarchar(50)
+        * * Description: The petition number printed on the form (for example 49-xxx-yy-0-4-nnnnn); NULL if none is printed.`),
+    LocalParcelNumber: z.string().describe(`
+        * * Field Name: LocalParcelNumber
+        * * Display Name: Local Parcel Number
+        * * SQL Data Type: nvarchar(20)
+        * * Description: The local parcel number printed on the form, as the county writes it.`),
+    ParcelID: z.string().nullable().describe(`
+        * * Field Name: ParcelID
+        * * Display Name: Parcel
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+        * * Description: The parcel the local parcel number resolves to, when it does; NULL otherwise.`),
+    AssessmentYear: z.number().nullable().describe(`
+        * * Field Name: AssessmentYear
+        * * Display Name: Assessment Year
+        * * SQL Data Type: smallint
+        * * Description: The assessment year printed on the form; NULL if not read.`),
+    LandAV: z.number().nullable().describe(`
+        * * Field Name: LandAV
+        * * Display Name: Land AV
+        * * SQL Data Type: decimal(18, 2)
+        * * Description: Land assessed value in Section IV/V of the form as printed; NULL if not printed.`),
+    ImprovementAV: z.number().nullable().describe(`
+        * * Field Name: ImprovementAV
+        * * Display Name: Improvement AV
+        * * SQL Data Type: decimal(18, 2)
+        * * Description: Improvement assessed value as printed; NULL if not printed.`),
+    DeductionsAV: z.number().nullable().describe(`
+        * * Field Name: DeductionsAV
+        * * Display Name: Deductions AV
+        * * SQL Data Type: decimal(18, 2)
+        * * Description: Deductions as printed; NULL if not printed.`),
+    TotalAV: z.number().nullable().describe(`
+        * * Field Name: TotalAV
+        * * Display Name: Total AV
+        * * SQL Data Type: decimal(18, 2)
+        * * Description: Total assessed value as printed; NULL if not printed.`),
+    TaxpayerName: z.string().nullable().describe(`
+        * * Field Name: TaxpayerName
+        * * Display Name: Taxpayer Name
+        * * SQL Data Type: nvarchar(300)
+        * * Description: The taxpayer name printed on the form.`),
+    AuthorizedRep: z.string().nullable().describe(`
+        * * Field Name: AuthorizedRep
+        * * Display Name: Authorized Representative
+        * * SQL Data Type: nvarchar(300)
+        * * Description: The authorized representative named on the form, if any.`),
+    MeetingDate: z.date().nullable().describe(`
+        * * Field Name: MeetingDate
+        * * Display Name: Meeting Date
+        * * SQL Data Type: date
+        * * Description: The date of the PTABOA meeting the form reports; NULL if not read.`),
+    ResultOf: z.string().nullable().describe(`
+        * * Field Name: ResultOf
+        * * Display Name: Result Of
+        * * SQL Data Type: nvarchar(400)
+        * * Description: The forms stated result (the Result of line) as printed.`),
+    SectionVText: z.string().nullable().describe(`
+        * * Field Name: SectionVText
+        * * Display Name: Section V Text
+        * * SQL Data Type: nvarchar(MAX)
+        * * Description: The full text of Section V (the determination), kept so a reversal or special result can be read without reopening the PDF.`),
+    IsReversal: z.boolean().describe(`
+        * * Field Name: IsReversal
+        * * Display Name: Is Reversal
+        * * SQL Data Type: bit
+        * * Description: 1 when an approval forms Section V contains "original assessed value" (case-insensitive): the board reversed to the original assessed value.`),
+    __mj_CreatedAt: z.date().describe(`
+        * * Field Name: __mj_CreatedAt
+        * * Display Name: Created At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    __mj_UpdatedAt: z.date().describe(`
+        * * Field Name: __mj_UpdatedAt
+        * * Display Name: Updated At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    SourceDocument: z.string().describe(`
+        * * Field Name: SourceDocument
+        * * Display Name: Source Document
+        * * SQL Data Type: nvarchar(500)`),
+    Parcel: z.string().nullable().describe(`
+        * * Field Name: Parcel
+        * * Display Name: Parcel Name
+        * * SQL Data Type: nvarchar(30)`),
+});
+
+export type indianataxPTABOAForm115EntityType = z.infer<typeof indianataxPTABOAForm115Schema>;
+
+/**
+ * zod schema definition for the entity PTABOA Minutes Exceptions
+ */
+export const indianataxPTABOAMinutesExceptionSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: ID
+        * * SQL Data Type: uniqueidentifier
+        * * Default Value: newsequentialid()
+        * * Description: Primary key.`),
+    SourceDocumentID: z.string().describe(`
+        * * Field Name: SourceDocumentID
+        * * Display Name: Source Document
+        * * SQL Data Type: uniqueidentifier
+        * * Related Entity/Foreign Key: Source Documents (vwSourceDocuments.ID)
+        * * Description: The minutes PDF (SourceDocument, document type PTABOAMinutes) the sentence was read from.`),
+    MeetingDate: z.date().describe(`
+        * * Field Name: MeetingDate
+        * * Display Name: Meeting Date
+        * * SQL Data Type: date
+        * * Description: The date of the PTABOA meeting the minutes record.`),
+    SentenceIndex: z.number().describe(`
+        * * Field Name: SentenceIndex
+        * * Display Name: Sentence Index
+        * * SQL Data Type: int
+        * * Description: 0-based position of the sentence within the minutes.`),
+    ItemIndex: z.number().describe(`
+        * * Field Name: ItemIndex
+        * * Display Name: Item Index
+        * * SQL Data Type: int
+        * * Description: 0-based position of the item within the sentence (a sentence can name several parcels, pages or groups).`),
+    ExceptionKind: z.union([z.literal('PreviouslyVoted'), z.literal('Tabled')]).describe(`
+        * * Field Name: ExceptionKind
+        * * Display Name: Exception Kind
+        * * SQL Data Type: nvarchar(20)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * PreviouslyVoted
+    *   * Tabled
+        * * Description: Tabled (the item was tabled; its agreement is provisional) or PreviouslyVoted (the item was voted earlier; never demotes).`),
+    LocalParcelNumber: z.string().nullable().describe(`
+        * * Field Name: LocalParcelNumber
+        * * Display Name: Local Parcel Number
+        * * SQL Data Type: nvarchar(20)
+        * * Description: The local parcel number the item names; NULL unless the item is a parcel. At most one of LocalParcelNumber, PageFrom and GroupName is set; none when the sentence names nothing.`),
+    PageFrom: z.number().nullable().describe(`
+        * * Field Name: PageFrom
+        * * Display Name: Page From
+        * * SQL Data Type: int
+        * * Description: First agenda page of a named page range; NULL unless the item is a page range.`),
+    PageTo: z.number().nullable().describe(`
+        * * Field Name: PageTo
+        * * Display Name: Page To
+        * * SQL Data Type: int
+        * * Description: Last agenda page of a named page range (equal to PageFrom for a single page); NULL unless the item is a page range.`),
+    GroupName: z.string().nullable().describe(`
+        * * Field Name: GroupName
+        * * Display Name: Group Name
+        * * SQL Data Type: nvarchar(200)
+        * * Description: The group named, for example all parcels associated with a named property; matched case-insensitively against the listing petitioner name. NULL unless the item is a group.`),
+    SentenceText: z.string().describe(`
+        * * Field Name: SentenceText
+        * * Display Name: Sentence Text
+        * * SQL Data Type: nvarchar(MAX)
+        * * Description: The minutes sentence the item was read from, verbatim.`),
+    __mj_CreatedAt: z.date().describe(`
+        * * Field Name: __mj_CreatedAt
+        * * Display Name: Created At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    __mj_UpdatedAt: z.date().describe(`
+        * * Field Name: __mj_UpdatedAt
+        * * Display Name: Updated At
+        * * SQL Data Type: datetimeoffset
+        * * Default Value: getutcdate()`),
+    SourceDocument: z.string().describe(`
+        * * Field Name: SourceDocument
+        * * Display Name: Source Document Name
+        * * SQL Data Type: nvarchar(500)`),
+});
+
+export type indianataxPTABOAMinutesExceptionEntityType = z.infer<typeof indianataxPTABOAMinutesExceptionSchema>;
 
 /**
  * zod schema definition for the entity Research Tasks
@@ -11871,7 +12104,7 @@ export const indianataxSourceDocumentSchema = z.object({
         * * Display Name: ID
         * * SQL Data Type: uniqueidentifier
         * * Default Value: newsequentialid()`),
-    DocumentType: z.union([z.literal('APRARequest'), z.literal('APRAResponse'), z.literal('BoardDecision'), z.literal('ClientSpreadsheet'), z.literal('CountyParcelList'), z.literal('Form'), z.literal('Form11'), z.literal('IBTRDecision'), z.literal('MarketDataExport'), z.literal('Memo'), z.literal('Other'), z.literal('PTABOAAgenda'), z.literal('PTABOAFinalDeterminationApproval'), z.literal('PTABOAFinalDeterminationWithdrawal'), z.literal('PropertyRecordCard'), z.literal('ReferenceText'), z.literal('Regulation'), z.literal('StatewideParcelDataset'), z.literal('Statute'), z.literal('TaxHistoryReport')]).describe(`
+    DocumentType: z.union([z.literal('APRARequest'), z.literal('APRAResponse'), z.literal('BoardDecision'), z.literal('ClientSpreadsheet'), z.literal('CountyParcelList'), z.literal('Form'), z.literal('Form11'), z.literal('IBTRDecision'), z.literal('MarketDataExport'), z.literal('Memo'), z.literal('Other'), z.literal('PTABOAAgenda'), z.literal('PTABOAFinalDeterminationApproval'), z.literal('PTABOAFinalDeterminationWithdrawal'), z.literal('PTABOAMinutes'), z.literal('PropertyRecordCard'), z.literal('ReferenceText'), z.literal('Regulation'), z.literal('StatewideParcelDataset'), z.literal('Statute'), z.literal('TaxHistoryReport')]).describe(`
         * * Field Name: DocumentType
         * * Display Name: Document Type
         * * SQL Data Type: nvarchar(50)
@@ -11891,6 +12124,7 @@ export const indianataxSourceDocumentSchema = z.object({
     *   * PTABOAAgenda
     *   * PTABOAFinalDeterminationApproval
     *   * PTABOAFinalDeterminationWithdrawal
+    *   * PTABOAMinutes
     *   * PropertyRecordCard
     *   * ReferenceText
     *   * Regulation
@@ -15662,32 +15896,39 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * Validate() method override for Appeal Outcomes entity. This is an auto-generated method that invokes the generated validators for this entity for the following fields:
-    * * Table-Level: Exactly one of the three appeal or valuation reference fields (PTABOAAppealID, IBTRAppealID, or CardValuationColumnID) must be populated. A record cannot have multiple references or no references - it must be associated with exactly one type of appeal or card valuation.
+    * * Table-Level: Exactly one of the three appeal or valuation fields (PTABOAAppealID, IBTRAppealID, or CardValuationColumnID) must be populated, OR if none of those three are populated, the PTABOAForm115ID must be populated. This ensures that every valuation record is linked to at least one source of appeal or form data for audit and tracking purposes.
     * @public
     * @method
     * @override
     */
     public override Validate(): ValidationResult {
         const result = super.Validate();
-        this.ValidateExactlyOneAppealOrValuationReference(result);
+        this.ValidateAppealAndValuationSourceRequired(result);
         result.Success = result.Success && (result.Errors.length === 0);
 
         return result;
     }
 
     /**
-    * Exactly one of the three appeal or valuation reference fields (PTABOAAppealID, IBTRAppealID, or CardValuationColumnID) must be populated. A record cannot have multiple references or no references - it must be associated with exactly one type of appeal or card valuation.
+    * Exactly one of the three appeal or valuation fields (PTABOAAppealID, IBTRAppealID, or CardValuationColumnID) must be populated, OR if none of those three are populated, the PTABOAForm115ID must be populated. This ensures that every valuation record is linked to at least one source of appeal or form data for audit and tracking purposes.
     * @param result - the ValidationResult object to add any errors or warnings to
     * @public
     * @method
     */
-    public ValidateExactlyOneAppealOrValuationReference(result: ValidationResult) {
-    	const nonNullCount = (this.PTABOAAppealID != null ? 1 : 0) + (this.IBTRAppealID != null ? 1 : 0) + (this.CardValuationColumnID != null ? 1 : 0);
-    	if (nonNullCount !== 1) {
+    public ValidateAppealAndValuationSourceRequired(result: ValidationResult) {
+    	const ptaboaAppealPopulated = this.PTABOAAppealID != null ? 1 : 0;
+    	const ibtrAppealPopulated = this.IBTRAppealID != null ? 1 : 0;
+    	const cardValuationPopulated = this.CardValuationColumnID != null ? 1 : 0;
+    	const appealSourceCount = ptaboaAppealPopulated + ibtrAppealPopulated + cardValuationPopulated;
+    	
+    	const hasExactlyOneAppealSource = appealSourceCount === 1;
+    	const hasNoAppealSourceButHasForm115 = appealSourceCount === 0 && this.PTABOAForm115ID != null;
+    	
+    	if (!hasExactlyOneAppealSource && !hasNoAppealSourceButHasForm115) {
     		result.Errors.push(new ValidationErrorInfo(
-    			"AppealOrValuation",
-    			"Exactly one of PTABOAAppealID, IBTRAppealID, or CardValuationColumnID must be provided. Currently " + nonNullCount + " field(s) are populated.",
-    			"PTABOAAppealID, IBTRAppealID, CardValuationColumnID",
+    			"PTABOAAppealID, IBTRAppealID, CardValuationColumnID, PTABOAForm115ID",
+    			"Valuation record must have exactly one of the following: PTABOAAppealID, IBTRAppealID, or CardValuationColumnID. If none of these are provided, PTABOAForm115ID must be populated.",
+    			null,
     			ValidationErrorType.Failure
     		));
     	}
@@ -15752,7 +15993,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: Kind
-    * * Display Name: Outcome Kind
+    * * Display Name: Appeal Kind
     * * SQL Data Type: nvarchar(20)
     * * Value List Type: List
     * * Possible Values 
@@ -15771,7 +16012,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: Certainty
-    * * Display Name: Decision Certainty
+    * * Display Name: Certainty
     * * SQL Data Type: nvarchar(20)
     * * Value List Type: List
     * * Possible Values 
@@ -15867,7 +16108,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: DispositionText
-    * * Display Name: Disposition Text
+    * * Display Name: Disposition
     * * SQL Data Type: nvarchar(200)
     * * Description: The result in the record's own words (the agenda action, the card column's revision reason, or the IBTR disposition).
     */
@@ -15950,7 +16191,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: Agenda115Differs
-    * * Display Name: Agenda and Form 115 Differ
+    * * Display Name: Agenda 115 Differs
     * * SQL Data Type: bit
     * * Default Value: 0
     * * Description: The agenda after-value and the matched Form 115 total disagree (44 cases on 2026-09-24); the Form 115 wins.
@@ -15996,8 +16237,22 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
     }
 
     /**
+    * * Field Name: PTABOAForm115ID
+    * * Display Name: PTABOA Form 115
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: PTABOA Form 115s (vwPTABOAForm115s.ID)
+    * * Description: The Form 115 this outcome rests on. For an outcome of its own (no listing claims the form) it is the only source and is unique; NULL for outcomes from a listing, an IBTR appeal or a card valuation column.
+    */
+    get PTABOAForm115ID(): string | null {
+        return this.Get('PTABOAForm115ID');
+    }
+    set PTABOAForm115ID(value: string | null) {
+        this.Set('PTABOAForm115ID', value);
+    }
+
+    /**
     * * Field Name: Parcel
-    * * Display Name: Parcel Reference
+    * * Display Name: Parcel Number
     * * SQL Data Type: nvarchar(30)
     */
     get Parcel(): string {
@@ -16006,7 +16261,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: SourceDocument
-    * * Display Name: Source Document Reference
+    * * Display Name: Source Document Name
     * * SQL Data Type: nvarchar(500)
     */
     get SourceDocument(): string | null {
@@ -16015,7 +16270,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: PTABOAAppeal
-    * * Display Name: PTABOA Appeal Reference
+    * * Display Name: PTABOA Appeal Display
     * * SQL Data Type: nvarchar(50)
     */
     get PTABOAAppeal(): string | null {
@@ -16024,7 +16279,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: IBTRAppeal
-    * * Display Name: IBTR Appeal Reference
+    * * Display Name: IBTR Appeal Display
     * * SQL Data Type: nvarchar(200)
     */
     get IBTRAppeal(): string | null {
@@ -42949,6 +43204,46 @@ export class indianataxPTABOAAppealEntity extends BaseEntity<indianataxPTABOAApp
     }
 
     /**
+    * * Field Name: SourcePage
+    * * Display Name: Source Page
+    * * SQL Data Type: int
+    * * Description: The page of the agenda PDF the listing appears on (the agenda parser's source_page). Used to match a minutes exception that names a page range. NULL if not read.
+    */
+    get SourcePage(): number | null {
+        return this.Get('SourcePage');
+    }
+    set SourcePage(value: number | null) {
+        this.Set('SourcePage', value);
+    }
+
+    /**
+    * * Field Name: PetitionerName
+    * * Display Name: Petitioner Name
+    * * SQL Data Type: nvarchar(200)
+    * * Description: The petitioner as the agenda names it (the agenda parser's petitioner_name). Used to match a minutes exception that names a group. NULL if not read.
+    */
+    get PetitionerName(): string | null {
+        return this.Get('PetitionerName');
+    }
+    set PetitionerName(value: string | null) {
+        this.Set('PetitionerName', value);
+    }
+
+    /**
+    * * Field Name: PTABOAForm115ID
+    * * Display Name: PTABOA Form 115 ID
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: PTABOA Form 115s (vwPTABOAForm115s.ID)
+    * * Description: The Form 115 matched to this listing (latest listing of the case on the parcel only), whose printed values stamp the FinalDetermination columns. NULL when no form is matched.
+    */
+    get PTABOAForm115ID(): string | null {
+        return this.Get('PTABOAForm115ID');
+    }
+    set PTABOAForm115ID(value: string | null) {
+        this.Set('PTABOAForm115ID', value);
+    }
+
+    /**
     * * Field Name: Parcel
     * * Display Name: Parcel
     * * SQL Data Type: nvarchar(30)
@@ -42973,6 +43268,586 @@ export class indianataxPTABOAAppealEntity extends BaseEntity<indianataxPTABOAApp
     */
     get FinalDeterminationSourceDocument(): string | null {
         return this.Get('FinalDeterminationSourceDocument');
+    }
+}
+
+
+/**
+ * PTABOA Form 115s - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: PTABOAForm115
+ * * Base View: vwPTABOAForm115s
+ * * @description One Form 115 (Notification of Final Assessment Determination) instance read from a monthly Marion PTABOA approval or withdrawal batch PDF. Keyed per form instance (SourceDocumentID, FormIndex); petition and parcel are indexed, not unique. Matched to PTABOAAppeal listings by petition number and local parcel number, then by parcel and assessment year.
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'PTABOA Form 115s')
+export class indianataxPTABOAForm115Entity extends BaseEntity<indianataxPTABOAForm115EntityType> {
+    /**
+    * Loads the PTABOA Form 115s record from the database
+    * @param ID: string - primary key value to load the PTABOA Form 115s record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxPTABOAForm115Entity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: uniqueidentifier
+    * * Default Value: newsequentialid()
+    * * Description: Primary key.
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: SourceDocumentID
+    * * Display Name: Source Document ID
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Source Documents (vwSourceDocuments.ID)
+    * * Description: The batch PDF (SourceDocument, document type PTABOAFinalDeterminationApproval or PTABOAFinalDeterminationWithdrawal) the form was read from.
+    */
+    get SourceDocumentID(): string {
+        return this.Get('SourceDocumentID');
+    }
+    set SourceDocumentID(value: string) {
+        this.Set('SourceDocumentID', value);
+    }
+
+    /**
+    * * Field Name: FormIndex
+    * * Display Name: Form Index
+    * * SQL Data Type: int
+    * * Description: 0-based position of the form within its batch PDF.
+    */
+    get FormIndex(): number {
+        return this.Get('FormIndex');
+    }
+    set FormIndex(value: number) {
+        this.Set('FormIndex', value);
+    }
+
+    /**
+    * * Field Name: BatchKind
+    * * Display Name: Batch Kind
+    * * SQL Data Type: nvarchar(12)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * Approval
+    *   * Withdrawal
+    * * Description: Approval or Withdrawal: the kind of batch the form came in. A withdrawal form never produces a board value.
+    */
+    get BatchKind(): 'Approval' | 'Withdrawal' {
+        return this.Get('BatchKind');
+    }
+    set BatchKind(value: 'Approval' | 'Withdrawal') {
+        this.Set('BatchKind', value);
+    }
+
+    /**
+    * * Field Name: BatchMonth
+    * * Display Name: Batch Month
+    * * SQL Data Type: date
+    * * Description: The month the batch covers (first day of the month).
+    */
+    get BatchMonth(): Date {
+        return this.Get('BatchMonth');
+    }
+    set BatchMonth(value: Date) {
+        this.Set('BatchMonth', value);
+    }
+
+    /**
+    * * Field Name: PetitionNumber
+    * * Display Name: Petition Number
+    * * SQL Data Type: nvarchar(50)
+    * * Description: The petition number printed on the form (for example 49-xxx-yy-0-4-nnnnn); NULL if none is printed.
+    */
+    get PetitionNumber(): string | null {
+        return this.Get('PetitionNumber');
+    }
+    set PetitionNumber(value: string | null) {
+        this.Set('PetitionNumber', value);
+    }
+
+    /**
+    * * Field Name: LocalParcelNumber
+    * * Display Name: Local Parcel Number
+    * * SQL Data Type: nvarchar(20)
+    * * Description: The local parcel number printed on the form, as the county writes it.
+    */
+    get LocalParcelNumber(): string {
+        return this.Get('LocalParcelNumber');
+    }
+    set LocalParcelNumber(value: string) {
+        this.Set('LocalParcelNumber', value);
+    }
+
+    /**
+    * * Field Name: ParcelID
+    * * Display Name: Parcel
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
+    * * Description: The parcel the local parcel number resolves to, when it does; NULL otherwise.
+    */
+    get ParcelID(): string | null {
+        return this.Get('ParcelID');
+    }
+    set ParcelID(value: string | null) {
+        this.Set('ParcelID', value);
+    }
+
+    /**
+    * * Field Name: AssessmentYear
+    * * Display Name: Assessment Year
+    * * SQL Data Type: smallint
+    * * Description: The assessment year printed on the form; NULL if not read.
+    */
+    get AssessmentYear(): number | null {
+        return this.Get('AssessmentYear');
+    }
+    set AssessmentYear(value: number | null) {
+        this.Set('AssessmentYear', value);
+    }
+
+    /**
+    * * Field Name: LandAV
+    * * Display Name: Land AV
+    * * SQL Data Type: decimal(18, 2)
+    * * Description: Land assessed value in Section IV/V of the form as printed; NULL if not printed.
+    */
+    get LandAV(): number | null {
+        return this.Get('LandAV');
+    }
+    set LandAV(value: number | null) {
+        this.Set('LandAV', value);
+    }
+
+    /**
+    * * Field Name: ImprovementAV
+    * * Display Name: Improvement AV
+    * * SQL Data Type: decimal(18, 2)
+    * * Description: Improvement assessed value as printed; NULL if not printed.
+    */
+    get ImprovementAV(): number | null {
+        return this.Get('ImprovementAV');
+    }
+    set ImprovementAV(value: number | null) {
+        this.Set('ImprovementAV', value);
+    }
+
+    /**
+    * * Field Name: DeductionsAV
+    * * Display Name: Deductions AV
+    * * SQL Data Type: decimal(18, 2)
+    * * Description: Deductions as printed; NULL if not printed.
+    */
+    get DeductionsAV(): number | null {
+        return this.Get('DeductionsAV');
+    }
+    set DeductionsAV(value: number | null) {
+        this.Set('DeductionsAV', value);
+    }
+
+    /**
+    * * Field Name: TotalAV
+    * * Display Name: Total AV
+    * * SQL Data Type: decimal(18, 2)
+    * * Description: Total assessed value as printed; NULL if not printed.
+    */
+    get TotalAV(): number | null {
+        return this.Get('TotalAV');
+    }
+    set TotalAV(value: number | null) {
+        this.Set('TotalAV', value);
+    }
+
+    /**
+    * * Field Name: TaxpayerName
+    * * Display Name: Taxpayer Name
+    * * SQL Data Type: nvarchar(300)
+    * * Description: The taxpayer name printed on the form.
+    */
+    get TaxpayerName(): string | null {
+        return this.Get('TaxpayerName');
+    }
+    set TaxpayerName(value: string | null) {
+        this.Set('TaxpayerName', value);
+    }
+
+    /**
+    * * Field Name: AuthorizedRep
+    * * Display Name: Authorized Representative
+    * * SQL Data Type: nvarchar(300)
+    * * Description: The authorized representative named on the form, if any.
+    */
+    get AuthorizedRep(): string | null {
+        return this.Get('AuthorizedRep');
+    }
+    set AuthorizedRep(value: string | null) {
+        this.Set('AuthorizedRep', value);
+    }
+
+    /**
+    * * Field Name: MeetingDate
+    * * Display Name: Meeting Date
+    * * SQL Data Type: date
+    * * Description: The date of the PTABOA meeting the form reports; NULL if not read.
+    */
+    get MeetingDate(): Date | null {
+        return this.Get('MeetingDate');
+    }
+    set MeetingDate(value: Date | null) {
+        this.Set('MeetingDate', value);
+    }
+
+    /**
+    * * Field Name: ResultOf
+    * * Display Name: Result Of
+    * * SQL Data Type: nvarchar(400)
+    * * Description: The forms stated result (the Result of line) as printed.
+    */
+    get ResultOf(): string | null {
+        return this.Get('ResultOf');
+    }
+    set ResultOf(value: string | null) {
+        this.Set('ResultOf', value);
+    }
+
+    /**
+    * * Field Name: SectionVText
+    * * Display Name: Section V Text
+    * * SQL Data Type: nvarchar(MAX)
+    * * Description: The full text of Section V (the determination), kept so a reversal or special result can be read without reopening the PDF.
+    */
+    get SectionVText(): string | null {
+        return this.Get('SectionVText');
+    }
+    set SectionVText(value: string | null) {
+        this.Set('SectionVText', value);
+    }
+
+    /**
+    * * Field Name: IsReversal
+    * * Display Name: Is Reversal
+    * * SQL Data Type: bit
+    * * Description: 1 when an approval forms Section V contains "original assessed value" (case-insensitive): the board reversed to the original assessed value.
+    */
+    get IsReversal(): boolean {
+        return this.Get('IsReversal');
+    }
+    set IsReversal(value: boolean) {
+        this.Set('IsReversal', value);
+    }
+
+    /**
+    * * Field Name: __mj_CreatedAt
+    * * Display Name: Created At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_CreatedAt(): Date {
+        return this.Get('__mj_CreatedAt');
+    }
+
+    /**
+    * * Field Name: __mj_UpdatedAt
+    * * Display Name: Updated At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_UpdatedAt(): Date {
+        return this.Get('__mj_UpdatedAt');
+    }
+
+    /**
+    * * Field Name: SourceDocument
+    * * Display Name: Source Document
+    * * SQL Data Type: nvarchar(500)
+    */
+    get SourceDocument(): string {
+        return this.Get('SourceDocument');
+    }
+
+    /**
+    * * Field Name: Parcel
+    * * Display Name: Parcel Name
+    * * SQL Data Type: nvarchar(30)
+    */
+    get Parcel(): string | null {
+        return this.Get('Parcel');
+    }
+}
+
+
+/**
+ * PTABOA Minutes Exceptions - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: PTABOAMinutesException
+ * * Base View: vwPTABOAMinutesExceptions
+ * * @description One item a Marion PTABOA board-minutes sentence carves out of the agenda's agreements: a parcel, a page range of the agenda, or a group of parcels named in a 'With exception to ...' sentence, a tie vote, or a 'were tabled' sentence. Tabled items make the agenda's agreement provisional; previously-voted items never do. A sentence that tables without naming anything has one row with no target.
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'PTABOA Minutes Exceptions')
+export class indianataxPTABOAMinutesExceptionEntity extends BaseEntity<indianataxPTABOAMinutesExceptionEntityType> {
+    /**
+    * Loads the PTABOA Minutes Exceptions record from the database
+    * @param ID: string - primary key value to load the PTABOA Minutes Exceptions record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxPTABOAMinutesExceptionEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * Validate() method override for PTABOA Minutes Exceptions entity. This is an auto-generated method that invokes the generated validators for this entity for the following fields:
+    * * Table-Level: At most one of the following fields can have a value: LocalParcelNumber, PageFrom, or GroupName. The constraint ensures that a document item record cannot specify multiple location references simultaneously - it must use either a parcel number, a page reference, or a group name, but not a combination of these.
+    * @public
+    * @method
+    * @override
+    */
+    public override Validate(): ValidationResult {
+        const result = super.Validate();
+        this.ValidateAtMostOneLocationReferenceField(result);
+        result.Success = result.Success && (result.Errors.length === 0);
+
+        return result;
+    }
+
+    /**
+    * At most one of the following fields can have a value: LocalParcelNumber, PageFrom, or GroupName. The constraint ensures that a document item record cannot specify multiple location references simultaneously - it must use either a parcel number, a page reference, or a group name, but not a combination of these.
+    * @param result - the ValidationResult object to add any errors or warnings to
+    * @public
+    * @method
+    */
+    public ValidateAtMostOneLocationReferenceField(result: ValidationResult) {
+    	let filledFieldCount = 0;
+    	
+    	if (this.LocalParcelNumber != null) {
+    		filledFieldCount++;
+    	}
+    	
+    	if (this.PageFrom != null) {
+    		filledFieldCount++;
+    	}
+    	
+    	if (this.GroupName != null) {
+    		filledFieldCount++;
+    	}
+    	
+    	if (filledFieldCount > 1) {
+    		result.Errors.push(new ValidationErrorInfo(
+    			"LocationReference",
+    			"Only one of the following fields can be specified: LocalParcelNumber, PageFrom, or GroupName. Please provide only one location reference.",
+    			"Multiple fields populated",
+    			ValidationErrorType.Failure
+    		));
+    	}
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: ID
+    * * SQL Data Type: uniqueidentifier
+    * * Default Value: newsequentialid()
+    * * Description: Primary key.
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: SourceDocumentID
+    * * Display Name: Source Document
+    * * SQL Data Type: uniqueidentifier
+    * * Related Entity/Foreign Key: Source Documents (vwSourceDocuments.ID)
+    * * Description: The minutes PDF (SourceDocument, document type PTABOAMinutes) the sentence was read from.
+    */
+    get SourceDocumentID(): string {
+        return this.Get('SourceDocumentID');
+    }
+    set SourceDocumentID(value: string) {
+        this.Set('SourceDocumentID', value);
+    }
+
+    /**
+    * * Field Name: MeetingDate
+    * * Display Name: Meeting Date
+    * * SQL Data Type: date
+    * * Description: The date of the PTABOA meeting the minutes record.
+    */
+    get MeetingDate(): Date {
+        return this.Get('MeetingDate');
+    }
+    set MeetingDate(value: Date) {
+        this.Set('MeetingDate', value);
+    }
+
+    /**
+    * * Field Name: SentenceIndex
+    * * Display Name: Sentence Index
+    * * SQL Data Type: int
+    * * Description: 0-based position of the sentence within the minutes.
+    */
+    get SentenceIndex(): number {
+        return this.Get('SentenceIndex');
+    }
+    set SentenceIndex(value: number) {
+        this.Set('SentenceIndex', value);
+    }
+
+    /**
+    * * Field Name: ItemIndex
+    * * Display Name: Item Index
+    * * SQL Data Type: int
+    * * Description: 0-based position of the item within the sentence (a sentence can name several parcels, pages or groups).
+    */
+    get ItemIndex(): number {
+        return this.Get('ItemIndex');
+    }
+    set ItemIndex(value: number) {
+        this.Set('ItemIndex', value);
+    }
+
+    /**
+    * * Field Name: ExceptionKind
+    * * Display Name: Exception Kind
+    * * SQL Data Type: nvarchar(20)
+    * * Value List Type: List
+    * * Possible Values 
+    *   * PreviouslyVoted
+    *   * Tabled
+    * * Description: Tabled (the item was tabled; its agreement is provisional) or PreviouslyVoted (the item was voted earlier; never demotes).
+    */
+    get ExceptionKind(): 'PreviouslyVoted' | 'Tabled' {
+        return this.Get('ExceptionKind');
+    }
+    set ExceptionKind(value: 'PreviouslyVoted' | 'Tabled') {
+        this.Set('ExceptionKind', value);
+    }
+
+    /**
+    * * Field Name: LocalParcelNumber
+    * * Display Name: Local Parcel Number
+    * * SQL Data Type: nvarchar(20)
+    * * Description: The local parcel number the item names; NULL unless the item is a parcel. At most one of LocalParcelNumber, PageFrom and GroupName is set; none when the sentence names nothing.
+    */
+    get LocalParcelNumber(): string | null {
+        return this.Get('LocalParcelNumber');
+    }
+    set LocalParcelNumber(value: string | null) {
+        this.Set('LocalParcelNumber', value);
+    }
+
+    /**
+    * * Field Name: PageFrom
+    * * Display Name: Page From
+    * * SQL Data Type: int
+    * * Description: First agenda page of a named page range; NULL unless the item is a page range.
+    */
+    get PageFrom(): number | null {
+        return this.Get('PageFrom');
+    }
+    set PageFrom(value: number | null) {
+        this.Set('PageFrom', value);
+    }
+
+    /**
+    * * Field Name: PageTo
+    * * Display Name: Page To
+    * * SQL Data Type: int
+    * * Description: Last agenda page of a named page range (equal to PageFrom for a single page); NULL unless the item is a page range.
+    */
+    get PageTo(): number | null {
+        return this.Get('PageTo');
+    }
+    set PageTo(value: number | null) {
+        this.Set('PageTo', value);
+    }
+
+    /**
+    * * Field Name: GroupName
+    * * Display Name: Group Name
+    * * SQL Data Type: nvarchar(200)
+    * * Description: The group named, for example all parcels associated with a named property; matched case-insensitively against the listing petitioner name. NULL unless the item is a group.
+    */
+    get GroupName(): string | null {
+        return this.Get('GroupName');
+    }
+    set GroupName(value: string | null) {
+        this.Set('GroupName', value);
+    }
+
+    /**
+    * * Field Name: SentenceText
+    * * Display Name: Sentence Text
+    * * SQL Data Type: nvarchar(MAX)
+    * * Description: The minutes sentence the item was read from, verbatim.
+    */
+    get SentenceText(): string {
+        return this.Get('SentenceText');
+    }
+    set SentenceText(value: string) {
+        this.Set('SentenceText', value);
+    }
+
+    /**
+    * * Field Name: __mj_CreatedAt
+    * * Display Name: Created At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_CreatedAt(): Date {
+        return this.Get('__mj_CreatedAt');
+    }
+
+    /**
+    * * Field Name: __mj_UpdatedAt
+    * * Display Name: Updated At
+    * * SQL Data Type: datetimeoffset
+    * * Default Value: getutcdate()
+    */
+    get __mj_UpdatedAt(): Date {
+        return this.Get('__mj_UpdatedAt');
+    }
+
+    /**
+    * * Field Name: SourceDocument
+    * * Display Name: Source Document Name
+    * * SQL Data Type: nvarchar(500)
+    */
+    get SourceDocument(): string {
+        return this.Get('SourceDocument');
     }
 }
 
@@ -44657,6 +45532,7 @@ export class indianataxSourceDocumentEntity extends BaseEntity<indianataxSourceD
     *   * PTABOAAgenda
     *   * PTABOAFinalDeterminationApproval
     *   * PTABOAFinalDeterminationWithdrawal
+    *   * PTABOAMinutes
     *   * PropertyRecordCard
     *   * ReferenceText
     *   * Regulation
@@ -44665,10 +45541,10 @@ export class indianataxSourceDocumentEntity extends BaseEntity<indianataxSourceD
     *   * TaxHistoryReport
     * * Description: What kind of document this is. APRARequest = a public-records request letter as sent; APRAResponse = a file a county returned in response; ClientSpreadsheet = a portfolio spreadsheet a taxpayer supplied, stored by the ClientPortfolio.Import operation under DataSource TaxpayerProvided. Other values: PropertyRecordCard, TaxHistoryReport, PTABOAAgenda, PTABOAFinalDeterminationApproval/Withdrawal, BoardDecision, IBTRDecision (if present), Form, Statute, Regulation, ReferenceText, Memo, StatewideParcelDataset, CountyParcelList, MarketDataExport, Other.
     */
-    get DocumentType(): 'APRARequest' | 'APRAResponse' | 'BoardDecision' | 'ClientSpreadsheet' | 'CountyParcelList' | 'Form' | 'Form11' | 'IBTRDecision' | 'MarketDataExport' | 'Memo' | 'Other' | 'PTABOAAgenda' | 'PTABOAFinalDeterminationApproval' | 'PTABOAFinalDeterminationWithdrawal' | 'PropertyRecordCard' | 'ReferenceText' | 'Regulation' | 'StatewideParcelDataset' | 'Statute' | 'TaxHistoryReport' {
+    get DocumentType(): 'APRARequest' | 'APRAResponse' | 'BoardDecision' | 'ClientSpreadsheet' | 'CountyParcelList' | 'Form' | 'Form11' | 'IBTRDecision' | 'MarketDataExport' | 'Memo' | 'Other' | 'PTABOAAgenda' | 'PTABOAFinalDeterminationApproval' | 'PTABOAFinalDeterminationWithdrawal' | 'PTABOAMinutes' | 'PropertyRecordCard' | 'ReferenceText' | 'Regulation' | 'StatewideParcelDataset' | 'Statute' | 'TaxHistoryReport' {
         return this.Get('DocumentType');
     }
-    set DocumentType(value: 'APRARequest' | 'APRAResponse' | 'BoardDecision' | 'ClientSpreadsheet' | 'CountyParcelList' | 'Form' | 'Form11' | 'IBTRDecision' | 'MarketDataExport' | 'Memo' | 'Other' | 'PTABOAAgenda' | 'PTABOAFinalDeterminationApproval' | 'PTABOAFinalDeterminationWithdrawal' | 'PropertyRecordCard' | 'ReferenceText' | 'Regulation' | 'StatewideParcelDataset' | 'Statute' | 'TaxHistoryReport') {
+    set DocumentType(value: 'APRARequest' | 'APRAResponse' | 'BoardDecision' | 'ClientSpreadsheet' | 'CountyParcelList' | 'Form' | 'Form11' | 'IBTRDecision' | 'MarketDataExport' | 'Memo' | 'Other' | 'PTABOAAgenda' | 'PTABOAFinalDeterminationApproval' | 'PTABOAFinalDeterminationWithdrawal' | 'PTABOAMinutes' | 'PropertyRecordCard' | 'ReferenceText' | 'Regulation' | 'StatewideParcelDataset' | 'Statute' | 'TaxHistoryReport') {
         this.Set('DocumentType', value);
     }
 

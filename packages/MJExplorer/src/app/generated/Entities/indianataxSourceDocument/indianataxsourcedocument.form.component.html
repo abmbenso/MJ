@@ -1362,6 +1362,56 @@
         }
     </mj-collapsible-panel>
 
+    <!-- PTABOA Form 115s Section -->
+    <mj-collapsible-panel
+        SectionKey="pTABOAForm115s"
+        SectionName="PTABOA Form 115s"
+        Icon="fa fa-file-invoice"
+        Variant="related-entity"
+        [Form]="this"
+        [FormContext]="formContext"
+        [BadgeCount]="GetSectionRowCount('pTABOAForm115s')"
+        [DefaultExpanded]="false">
+        @if (record.IsSaved) {
+        <div>
+            <mj-explorer-entity-data-grid
+                [Params]="BuildRelationshipViewParamsByEntityName('PTABOA Form 115s','SourceDocumentID')"
+                [NewRecordValues]="NewRecordValues('PTABOA Form 115s')"
+                [AllowLoad]="IsSectionExpanded('pTABOAForm115s')"
+                [ShowToolbar]="false"
+                (Navigate)="OnFormNavigate($event)"
+                (AfterDataLoad)="SetSectionRowCount('pTABOAForm115s', $event.totalRowCount)"
+                >
+            </mj-explorer-entity-data-grid>
+        </div>
+        }
+    </mj-collapsible-panel>
+
+    <!-- PTABOA Minutes Exceptions Section -->
+    <mj-collapsible-panel
+        SectionKey="pTABOAMinutesExceptions"
+        SectionName="PTABOA Minutes Exceptions"
+        Icon="fa fa-file-alt"
+        Variant="related-entity"
+        [Form]="this"
+        [FormContext]="formContext"
+        [BadgeCount]="GetSectionRowCount('pTABOAMinutesExceptions')"
+        [DefaultExpanded]="false">
+        @if (record.IsSaved) {
+        <div>
+            <mj-explorer-entity-data-grid
+                [Params]="BuildRelationshipViewParamsByEntityName('PTABOA Minutes Exceptions','SourceDocumentID')"
+                [NewRecordValues]="NewRecordValues('PTABOA Minutes Exceptions')"
+                [AllowLoad]="IsSectionExpanded('pTABOAMinutesExceptions')"
+                [ShowToolbar]="false"
+                (Navigate)="OnFormNavigate($event)"
+                (AfterDataLoad)="SetSectionRowCount('pTABOAMinutesExceptions', $event.totalRowCount)"
+                >
+            </mj-explorer-entity-data-grid>
+        </div>
+        }
+    </mj-collapsible-panel>
+
     <mj-form-panel-slot Entity="{{record.EntityInfo.Name}}" Slot="after-related" [Record]="record" [FormComponent]="this" [FormContext]="formContext"></mj-form-panel-slot>
 </mj-record-form-container>
         
