@@ -21,7 +21,7 @@ import {
     ParcelRundownBuildServerOperation,
 } from '@abmbenso/mj-indiana-tax-server';
 
-// mj_generatedentities (114 classes)
+// mj_generatedentities (116 classes)
 import {
     bigboxretailParcelBurdenShiftEntity,
     bigboxretailParcelSettlementEntity,
@@ -106,6 +106,8 @@ import {
     indianataxOwnerPortfolioRunEntity,
     indianataxPTABOAAppealBasisEntity,
     indianataxPTABOAAppealEntity,
+    indianataxPTABOAForm115Entity,
+    indianataxPTABOAMinutesExceptionEntity,
     indianataxParcelEntity,
     indianataxParcelIndexEntity,
     indianataxParcelYearHeadlineEntity,
@@ -234,6 +236,8 @@ export const CLASS_REGISTRATIONS: any[] = [
     indianataxOwnerPortfolioRunEntity,
     indianataxPTABOAAppealBasisEntity,
     indianataxPTABOAAppealEntity,
+    indianataxPTABOAForm115Entity,
+    indianataxPTABOAMinutesExceptionEntity,
     indianataxParcelEntity,
     indianataxParcelIndexEntity,
     indianataxParcelYearHeadlineEntity,
@@ -271,7 +275,7 @@ export const CLASS_REGISTRATIONS: any[] = [
 export const CLASS_REGISTRATIONS_MANIFEST_LOADED = true;
 
 /** Total @RegisterClass decorated classes discovered in dependency tree */
-export const CLASS_REGISTRATIONS_COUNT = 120;
+export const CLASS_REGISTRATIONS_COUNT = 122;
 
 /** Packages imported by this manifest */
 export const CLASS_REGISTRATIONS_PACKAGES = [
