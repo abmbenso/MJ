@@ -18,6 +18,16 @@ describe('the columns', () => {
     expect(APPEAL_REC_COLUMNS.find((c) => c.key === 'note')!.label).toBe('Rep Notes');
     expect(APPEAL_REC_COLUMNS.find((c) => c.key === 'recNote')!.label).toBe('Appeal Rec Notes');
   });
+  it('the Card cell is a control carrying the county parcel number, not a link to the county address', () => {
+    const render = APPEAL_REC_COLUMNS.find((c) => c.key === 'card')!.colDef.cellRenderer as (p: { value: string | null }) => string;
+    const html = render({ value: '9990001' });
+    expect(html).toContain('data-card-gis="9990001"');
+    expect(html).toContain('Card');
+    expect(html).not.toContain('maps.indy.gov');
+    expect(render({ value: null })).toBe('not on file');
+    expect(render({ value: '"><script>' })).not.toContain('<script>');
+    expect(APPEAL_REC_COLUMNS.find((c) => c.key === 'card')!.colDef.field).toBe('cardGis');
+  });
   it('the Appeal Rec Notes cell marks a template note, an edited note and facts changed since an edit (part 3)', () => {
     const fmt = APPEAL_REC_COLUMNS.find((c) => c.key === 'recNote')!.colDef.valueGetter as (p: { data: unknown }) => string;
     const base = { ...rows[0] };

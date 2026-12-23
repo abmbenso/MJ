@@ -190,6 +190,20 @@ export interface ClientPortfolioPrepareOutput {
     addressProbes: number;
 }
 
+export interface HeldRecordCardReadInput {
+    gisParcelNumber: string;
+}
+
+export interface HeldRecordCardReadOutput {
+    held: boolean;
+    reason?: string;
+    pdfBase64?: string;
+    fileName?: string;
+    title?: string;
+    retrievedAt?: string;
+    contentHash?: string;
+}
+
 /** The control action to apply to a running/paused experiment session. */
 export type PredictiveStudioExperimentSessionAction = 'pause' | 'resume' | 'cancel';
 
@@ -772,6 +786,22 @@ export class ClientPortfolioPrepareOperation extends BaseRemotableOperation<Clie
     public readonly OperationKey = "ClientPortfolio.Prepare";
     public readonly ExecutionMode = 'Sync' as const;
     public readonly RequiredScope = "clientportfolio:import";
+    public readonly RequiresSystemUser = false;
+}
+
+// ============================================================
+// HeldRecordCard.Read — Read Held Record Card
+// ============================================================
+/**
+ * Read Held Record Card
+ * Returns this project's held copy of one Marion County property record card as a PDF, with the date it was retrieved from the county and its recorded hash. Served only when the file still matches that hash.
+ * GenerationType=Manual — the server body is supplied by a hand-authored subclass registered
+ * under 'HeldRecordCard.Read'. This generated base provides the typed contract only (client-safe).
+ */
+export class HeldRecordCardReadOperation extends BaseRemotableOperation<HeldRecordCardReadInput, HeldRecordCardReadOutput> {
+    public readonly OperationKey = "HeldRecordCard.Read";
+    public readonly ExecutionMode = 'Sync' as const;
+    public readonly RequiredScope = "heldrecordcard:read";
     public readonly RequiresSystemUser = false;
 }
 

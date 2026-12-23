@@ -73,9 +73,10 @@ export function columnsForYear(year: number | null): AppealRecColumn[] {
         'arl-src-class': (p) => p.data?.typeSource === 'Class code' && !!p.data?.displaySecondaryType },
       tooltipValueGetter: (p) => p.data?.typeSource ?? null }),
     col('parcel', 'Parcel', { field: 'parcelText', minWidth: 170, filter: TEXT, tooltipField: 'allParcelNumbers' }),
-    col('card', 'Card', { field: 'cardUrl', width: 95, sortable: false,
-      cellRenderer: (p: { value: string | null }) => (p.value ? `<a href="${escapeAttr(p.value)}" target="_blank" rel="noopener noreferrer">Card ↗</a>` : 'not on file'),
-      headerTooltip: 'The county\'s record card for the largest parcel; the drawer links every parcel\'s card.' }),
+    col('card', 'Card', { field: 'cardGis', width: 95, sortable: false,
+      // A control, not a link to the county: the county's report address no longer opens from another site (held-card.ts).
+      cellRenderer: (p: { value: string | null }) => (p.value ? `<button type="button" class="arl-card-link" data-card-gis="${escapeAttr(p.value)}">Card ↗</button>` : 'not on file'),
+      headerTooltip: 'Our held copy of the county\'s record card for the largest parcel, with its retrieval date; the drawer has every parcel\'s card.' }),
     col('address', 'Address', { field: 'address', minWidth: 220, filter: TEXT, valueFormatter: plain }),
     col('neighborhood', 'Neighborhood', { field: 'neighborhood', width: 130, filter: TEXT, valueFormatter: plain }),
     col('built', 'Built', { field: 'yearBuilt', width: 90, filter: NUM, valueFormatter: plain,

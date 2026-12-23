@@ -50,6 +50,8 @@ export class AppealRecommendationsGridComponent {
   private columns: AppealRecColumn[] = columnsForYear(null);
 
   @Output() RowClicked = new EventEmitter<RecommendationListRow>();
+  /** The Card control in a row was clicked (emitted inside the click, so the listener may open a tab). */
+  @Output() CardClicked = new EventEmitter<RecommendationListRow>();
   /** The displayed rows, in displayed order, after every filter and sort change. */
   @Output() DisplayedRowsChanged = new EventEmitter<RecommendationListRow[]>();
 
@@ -86,7 +88,10 @@ export class AppealRecommendationsGridComponent {
   }
 
   public OnRowClicked(e: RowClickedEvent<RecommendationListRow>): void {
-    if (e.data) this.RowClicked.emit(e.data);
+    if (!e.data) return;
+    const target = e.event?.target;
+    if (target instanceof Element && target.closest('[data-card-gis]')) this.CardClicked.emit(e.data);
+    this.RowClicked.emit(e.data);
   }
 
   private emitDisplayed(): void {

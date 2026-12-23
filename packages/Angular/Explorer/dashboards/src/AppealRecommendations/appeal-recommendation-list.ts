@@ -66,6 +66,8 @@ export interface RecommendationListRow {
   priorAppeal: PropertyStatus | null; currentBoard: PropertyStatus | null;
   /** The county record card of the lead parcel (Property Search's buildVerifyLink); null where none can be built. */
   cardUrl: string | null;
+  /** The lead parcel's 7-digit county number: what the Card link opens our held copy by (held-card.ts). */
+  cardGis: string | null;
   subClass: string | null;
   /** The Rep Rec: the practitioner's own call, with what the Auto Rec said when it was made. */
   decision: RepRec | null; decisionId: string | null; decisionReason: string | null; decisionRuleVerdict: string | null;
@@ -91,6 +93,9 @@ const sameParcels = (a: string, b: string): boolean => {
   const norm = (s: string): string => s.split(';').map((x) => x.trim()).filter(Boolean).sort().join(';');
   return norm(a) === norm(b);
 };
+
+/** A usable county parcel number, or null ('—' and blanks give null). */
+const gisOf = (gis: string | null): string | null => (gis && gis.trim() && gis !== '—' ? gis.trim() : null);
 
 /** A Marion record-card link from a GIS parcel number, or null ('—' and blanks give null). */
 function cardUrlOf(parcelNumber: string | null, gis: string | null, year: number | null): string | null {
@@ -148,6 +153,7 @@ export function toListRow(v: ViewRow): RecommendationListRow {
     noteMemberParcels: str(v.NoteMemberParcels),
     noteMembersChanged: !!v.NoteID && !!v.NoteMemberParcels && !sameParcels(String(v.NoteMemberParcels), String(v.AllParcelNumbers ?? '')),
     cardUrl: cardUrlOf(parcelNumber, str(v.LeadGISParcelNumber), num(v.AssessmentYear)),
+    cardGis: gisOf(str(v.LeadGISParcelNumber)),
     subClass: str(v.PropertySubClass),
     decision: (str(v.Decision) as RepRec | null), decisionId: str(v.DecisionID), decisionReason: str(v.DecisionReason),
     // any call on an exempt subject differs from its Exempt Auto Rec

@@ -253,6 +253,11 @@ describe('the Rep Rec (plan 2026-10-03, revisions 1 and 2)', () => {
     expect(r.members.map((m) => m.cardUrl).every((u) => u === null || /^https?:\/\//.test(u))).toBe(true);
     expect(r.members.filter((m) => m.cardUrl).length).toBe(3);
   });
+  it('carries the lead parcel\'s county number for the Card link (the county address no longer opens from a link)', () => {
+    const r = row('provisional group');
+    expect(r.cardGis).toBe('1083256');
+    expect(r.members.filter((m) => m.gis).length).toBe(3);
+  });
   it('name, type and secondary type: CoStar first, else the class code, with the source', () => {
     expect(row('standalone')).toMatchObject({ displayName: 'Market Tower', displayType: 'Office', typeSource: 'CoStar', subClass: 'COM OFF O/147 - ELEVATOR-449' });
     expect(row('confirmed')).toMatchObject({ displayType: 'Hospitality', displaySecondaryType: 'Hotel', typeSource: 'Class code' });

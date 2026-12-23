@@ -104,7 +104,7 @@
         }
         <div class="arl-grid-host">
           <mj-appeal-recommendations-grid [Rows]="VisibleRows" [Year]="Year" [VisibleColumnKeys]="Prefs.visibleColumns"
-            (RowClicked)="OpenSubject($event)" (DisplayedRowsChanged)="OnDisplayedRowsChanged($event)"></mj-appeal-recommendations-grid>
+            (RowClicked)="OpenSubject($event)" (CardClicked)="OnCardClicked($event)" (DisplayedRowsChanged)="OnDisplayedRowsChanged($event)"></mj-appeal-recommendations-grid>
         </div>
       }
     </div>
@@ -224,12 +224,16 @@
               <tbody>
                 @for (m of s.members; track m.parcelNumber) {
                   <tr><td>{{ m.parcelNumber }}</td>
-                    <td>@if (m.cardUrl) { <a [href]="m.cardUrl" target="_blank" rel="noopener noreferrer">Card ↗</a> } @else { not on file }</td>
+                    <td>@if (m.gis) { <button type="button" class="arl-card-link" data-testid="arl-member-card" (click)="OpenCard(m.gis)">Card ↗</button> } @else { not on file }</td>
                     <td>{{ m.owner }}</td><td>{{ m.entity }}</td><td>{{ MemberStatus(m.gis) }}
                       @if (MemberStatusDocument(m.gis)?.url; as u) { <a [href]="u" [attr.title]="MemberStatusDocument(m.gis)!.title" target="_blank" rel="noopener noreferrer" data-testid="arl-member-status-doc">Form 115 ↗</a> }</td></tr>
                 }
               </tbody>
             </table>
+            @if (CardStatus) {
+              <p class="arl-k arl-card-status" data-testid="arl-card-status">{{ CardStatus }}
+                <a [href]="CountyCardSearchUrl" target="_blank" rel="noopener noreferrer">County search page ↗</a></p>
+            }
           }
           <div class="arl-actions">
             <button mjButton variant="secondary" size="sm" (click)="AnalyzeProperty()" [disabled]="!s.leadParcelId">

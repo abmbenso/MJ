@@ -17,6 +17,7 @@ import {
 import { DocumentGroup, fetchSubjectDocuments } from './appeal-recommendation-documents';
 import { RecNoteDetail, findRecNoteId, loadRecNote, redraftRecNote, revertRecNote, saveRecNoteEdit } from './appeal-rec-note';
 import { SubjectCache, isTypingTarget, keyAction } from './appeal-review-keys';
+import { COUNTY_CARD_SEARCH_URL, HeldCardDeps, browserCardDeps, openCard } from './held-card';
 import { ParcelStatus, StatusDocument, fetchAppealStatuses, rollUpStatus } from './appeal-status';
 import { APPEAL_REC_COLUMNS, AppealRecPrefs, DEFAULT_PREFS, PREFS_KEY, buildAgentContext, columnsForYear, parsePrefs, serializePrefs } from './appeal-recommendations-view';
 
@@ -120,6 +121,9 @@ export class AppealRecommendationsDashboardComponent extends BaseDashboard {
   public RedraftInstruction = '';
   public RecNoteBuiltFromOpen = false;
   protected recNoteApi: RecNoteApi = { load: loadRecNote, saveEdit: saveRecNoteEdit, revert: revertRecNote, redraft: redraftRecNote, findId: findRecNoteId };
+  /** What the last Card click opened: our held copy with its retrieval date, or the county's search page and why. */
+  public CardStatus: string | null = null;
+  public readonly CountyCardSearchUrl = COUNTY_CARD_SEARCH_URL;
   public IsDocumentsLoading = false;
   public DocumentsError: string | null = null;
   private undoStack: Array<{ rowId: string; prev: RepRec | null; prevReason: string | null; newDecisionId: string }> = [];
@@ -356,7 +360,7 @@ export class AppealRecommendationsDashboardComponent extends BaseDashboard {
       case 'next': await this.move(1); break;
       case 'previous': await this.move(-1); break;
       case 'undo': await this.Undo(); break;
-      case 'card': if (this.Selected.cardUrl) window.open(this.Selected.cardUrl, '_blank', 'noopener'); break;
+      case 'card': await this.OpenCard(this.Selected.cardGis); break;
       case 'documents': (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>('[data-testid="arl-documents"]')?.scrollIntoView?.({ behavior: 'smooth' }); break;
       case 'analyze': await this.AnalyzeProperty(); break;
       case 'help': this.ShowKeyHelp = !this.ShowKeyHelp; break;
@@ -534,6 +538,7 @@ export class AppealRecommendationsDashboardComponent extends BaseDashboard {
   }
 
   private async select(row: RecommendationListRow): Promise<void> {
+    if (this.Selected?.id !== row.id) this.CardStatus = null;
     this.Selected = row;
     this.SlideInVisible = true;
     this.NoteDraft = row.note ?? '';
@@ -645,6 +650,25 @@ export class AppealRecommendationsDashboardComponent extends BaseDashboard {
     this.Reasoning = null;
     this.publishAgentContext();
     this.cdr.markForCheck();
+  }
+
+  // ───── The Card link: our held copy, else the county's search page (held-card.ts) ─────
+
+  /** The browser seams of the Card link; a test replaces this. */
+  protected cardDeps(): HeldCardDeps { return browserCardDeps(this.ProviderToUse); }
+
+  /** Opens one parcel's card. Call it inside the click: the tab must open before the read, or the browser blocks it. */
+  public async OpenCard(gis: string | null, subjectId: string | null = this.Selected?.id ?? null): Promise<void> {
+    const r = await openCard(this.cardDeps(), gis);
+    // the answer belongs to the subject it was asked for; one that arrives after the rep moved on is dropped
+    if (this.Selected && this.Selected.id !== subjectId) return;
+    this.CardStatus = r.message;
+    this.cdr.markForCheck();
+  }
+
+  /** The Card control of a grid row. The row click that follows opens the drawer, where the result shows. */
+  public async OnCardClicked(row: RecommendationListRow): Promise<void> {
+    await this.OpenCard(row.cardGis, row.id);
   }
 
   // ───── Appeal Rec Notes (part 3) ─────

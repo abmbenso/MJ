@@ -79,3 +79,7 @@
 .arl-recnote-builtfrom summary { cursor: pointer; font-size: 0.8rem; color: var(--mj-text-secondary); }
 .arl-recnote-builtfrom ul { margin: var(--mj-space-1) 0 0; padding-left: var(--mj-space-4); display: flex; flex-direction: column; gap: var(--mj-space-1); font-size: 0.85rem; }
 .arl-recnote-builtfrom a { margin-left: var(--mj-space-2); }
+/* The Card control: a button that reads as a link (it opens our held copy; the county address cannot be linked). */
+.arl-card-link { background: none; border: 0; padding: 0; font: inherit; color: var(--mj-text-link); cursor: pointer; }
+.arl-card-link:hover { text-decoration: underline; }
+.arl-card-status { margin: var(--mj-space-1) 0 0; }

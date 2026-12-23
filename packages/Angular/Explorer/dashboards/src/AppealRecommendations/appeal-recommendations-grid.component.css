@@ -15,3 +15,6 @@
 /* CoStar values are always labelled as CoStar (final review I5). */
 .arl-grid ::ng-deep .arl-src-costar::after { content: ' · CoStar'; font-size: 0.6875rem; color: var(--mj-text-muted); }
 .arl-grid ::ng-deep .arl-type-disagrees { color: var(--mj-status-warning-text); }
+/* The Card control in a row: a button that reads as a link (see held-card.ts). */
+.arl-grid ::ng-deep .arl-card-link { background: none; border: 0; padding: 0; font: inherit; color: var(--mj-text-link); cursor: pointer; }
+.arl-grid ::ng-deep .arl-card-link:hover { text-decoration: underline; }

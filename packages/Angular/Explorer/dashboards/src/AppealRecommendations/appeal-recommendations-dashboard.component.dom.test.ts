@@ -1,3 +1,4 @@
+import type { HeldCardDeps } from './held-card';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -557,3 +558,70 @@ describe('Appeal Rec Notes in the drawer (part 3)', () => {
     expect(h.c.VisibleRows[0].recNote.factsChanged).toBe(true);
   });
 });
+
+describe('the Card link opens our held copy (the county address no longer opens from a link)', () => {
+  // Invented answers: no real card.
+  function seam(h: Harness, read: HeldCardDeps['read']): { deps: HeldCardDeps; navigated: string[]; copied: string[] } {
+    const navigated: string[] = []; const copied: string[] = [];
+    const deps: HeldCardDeps = { read, openTab: () => ({ navigate: (u) => void navigated.push(u), close: (): void => undefined }),
+      pdfUrl: () => 'blob:held', copy: async (t) => void copied.push(t) };
+    (h.c as unknown as { cardDeps: () => HeldCardDeps }).cardDeps = () => deps;
+    return { deps, navigated, copied };
+  }
+  async function openGroup(h: Harness): Promise<HTMLElement> {
+    await settle(h);
+    await h.c.OpenSubject(h.c.VisibleRows.find((r) => r.memberCount > 1)!);
+    h.fixture.detectChanges();
+    return h.fixture.nativeElement as HTMLElement;
+  }
+
+  it('each member\'s Card control opens the held copy and the drawer says when it was retrieved', async () => {
+    const h = mount();
+    const asked: string[] = [];
+    const s = seam(h, async (gis) => { asked.push(gis); return { held: true, pdfBase64: 'JVBERi0=', retrievedAt: '2026-08-25T14:03:11.000Z' }; });
+    const el = await openGroup(h);
+    const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('[data-testid="arl-members"] [data-testid="arl-member-card"]'));
+    expect(buttons.length).toBe(3);
+    expect(el.querySelector('[data-testid="arl-members"] a[href*="maps.indy.gov/AssessorPropertyCards.Reports.Service"]')).toBeNull();
+    buttons[0].click();
+    await vi.waitFor(() => expect(h.c.CardStatus).not.toBeNull());
+    h.fixture.detectChanges();
+    expect(asked).toEqual([h.c.Selected!.members[0].gis]);
+    expect(s.navigated).toEqual(['blob:held']);
+    const status = el.querySelector('[data-testid="arl-card-status"]')!;
+    expect(status.textContent).toContain('retrieved from the county on 2026-08-25');
+    expect(status.querySelector('a')!.getAttribute('href')).toBe('https://maps.indy.gov/AssessorPropertyCards/');
+  });
+
+  it('with no held copy the county search page opens and the parcel number is copied', async () => {
+    const h = mount();
+    const s = seam(h, async () => ({ held: false, reason: 'No copy of this card is on file.' }));
+    await openGroup(h);
+    await h.c.OpenCard(h.c.Selected!.members[0].gis);
+    h.fixture.detectChanges();
+    expect(s.navigated).toEqual(['https://maps.indy.gov/AssessorPropertyCards/']);
+    expect(s.copied).toEqual([h.c.Selected!.members[0].gis]);
+    expect(h.c.CardStatus).toContain('No copy of this card is on file.');
+  });
+
+  it('the status clears when another property is opened', async () => {
+    const h = mount();
+    seam(h, async () => ({ held: true, pdfBase64: 'JVBERi0=', retrievedAt: '2026-08-25T14:03:11.000Z' }));
+    await openGroup(h);
+    await h.c.OpenCard(h.c.Selected!.cardGis);
+    expect(h.c.CardStatus).not.toBeNull();
+    await h.c.OpenSubject(h.c.VisibleRows.find((r) => r.id !== h.c.Selected!.id)!);
+    expect(h.c.CardStatus).toBeNull();
+  });
+
+  it('a Card click in the grid opens the card for that row', async () => {
+    const h = mount();
+    const asked: string[] = [];
+    seam(h, async (gis) => { asked.push(gis); return { held: true, pdfBase64: 'JVBERi0=', retrievedAt: '2026-08-25T14:03:11.000Z' }; });
+    await settle(h);
+    const r = h.c.VisibleRows[0];
+    await h.c.OnCardClicked(r);
+    expect(asked).toEqual([r.cardGis]);
+  });
+});
+
