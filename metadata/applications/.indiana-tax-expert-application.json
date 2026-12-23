@@ -16,6 +16,13 @@
           "isDefault": true
         },
         {
+          "Label": "Statewide C&I Roll",
+          "Icon": "fa-solid fa-table-list",
+          "ResourceType": "Custom",
+          "DriverClass": "StatewideRollResource",
+          "isDefault": false
+        },
+        {
           "Label": "Analyze a Property",
           "Icon": "fa-solid fa-scale-balanced",
           "ResourceType": "Custom",
@@ -186,8 +193,8 @@
       "ID": "A20836AC-1F4B-4A50-B5A1-B5728CFAD6AC"
     },
     "sync": {
-      "lastModified": "2026-10-03T03:46:42.849Z",
-      "checksum": "b09da13e41b4e1fdf17275b3611d67a22ea06a8cffed1c92e0fd295186a53e5f"
+      "lastModified": "2026-12-22T20:37:36.452Z",
+      "checksum": "b11e571b2347c1fc06c1f162533305ee7033c436f2ba820c949dde6e12bc47ab"
     }
   }
 ]

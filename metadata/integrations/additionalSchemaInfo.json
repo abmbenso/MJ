@@ -15,7 +15,7 @@
       "ViewName": "vwStoreYear",
       "SchemaName": "big_box_retail",
       "EntityName": "Store Year",
-      "Description": "One row per store per assessment year \u2014 the long counterpart to Store Analysis, which spells the same measures into 44 year-suffixed columns. Year is an ordinary filterable column here, a new assessment year needs no schema change, and event-shaped evidence (sales, burden shifts) fits naturally where a wide layout would leave it ~95% NULL. Read-only; primary Store rows only.",
+      "Description": "One row per store per assessment year — the long counterpart to Store Analysis, which spells the same measures into 44 year-suffixed columns. Year is an ordinary filterable column here, a new assessment year needs no schema change, and event-shaped evidence (sales, burden shifts) fits naturally where a wide layout would leave it ~95% NULL. Read-only; primary Store rows only.",
       "PrimaryKey": [
         "StoreID",
         "AssessmentYear"
@@ -44,6 +44,15 @@
       "SchemaName": "indiana_tax",
       "EntityName": "Parcel Appeal Statuses",
       "Description": "One appeal status per parcel and year: the county appeal list (AppealFiling) reconciled with the board record (AppealOutcome); the board wins. Shown beside the appeal recommendation, never an input to it. Read-only; mj-indiana-tax V202610031410.",
+      "PrimaryKey": [
+        "ID"
+      ]
+    },
+    {
+      "ViewName": "vwStatewideCommercialRoll",
+      "SchemaName": "indiana_tax",
+      "EntityName": "Statewide Commercial Roll",
+      "Description": "One row per Indiana commercial or industrial parcel for assessment year 2025: class, DLGF priced square feet and predominant use, the DLGF 2025 value as submitted and the best record on file (each with source and document date), the billed tax for pay 2026, and the resolved owner from the latest statewide owner-portfolio run. Read-only; mj-indiana-tax V202612221000.",
       "PrimaryKey": [
         "ID"
       ]
