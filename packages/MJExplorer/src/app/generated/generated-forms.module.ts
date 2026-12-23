@@ -118,6 +118,7 @@ import { indianataxSaleReassessmentScenarioProbabilityFormComponent } from "./En
 import { indianataxSaleTransactionFormComponent } from "./Entities/indianataxSaleTransaction/indianataxsaletransaction.form.component";
 import { indianataxSourceDocumentFormComponent } from "./Entities/indianataxSourceDocument/indianataxsourcedocument.form.component";
 import { indianataxSourceRegistryFormComponent } from "./Entities/indianataxSourceRegistry/indianataxsourceregistry.form.component";
+import { indianataxvwStatewideCommercialRollFormComponent } from "./Entities/indianataxvwStatewideCommercialRoll/indianataxvwstatewidecommercialroll.form.component";
 import { indianataxStatuteSectionFormComponent } from "./Entities/indianataxStatuteSection/indianataxstatutesection.form.component";
 import { bigboxretailvwStoreAnalysisFormComponent } from "./Entities/bigboxretailvwStoreAnalysis/bigboxretailvwstoreanalysis.form.component";
 import { bigboxretailStoreAssessmentFormComponent } from "./Entities/bigboxretailStoreAssessment/bigboxretailstoreassessment.form.component";
@@ -318,6 +319,7 @@ declarations: [
     indianataxSaleTransactionFormComponent,
     indianataxSourceDocumentFormComponent,
     indianataxSourceRegistryFormComponent,
+    indianataxvwStatewideCommercialRollFormComponent,
     indianataxStatuteSectionFormComponent,
     bigboxretailvwStoreAnalysisFormComponent,
     bigboxretailStoreAssessmentFormComponent,

@@ -17,7 +17,7 @@ import { MaxLength } from 'class-validator';
 import * as mj_core_schema_server_object_types from '@memberjunction/server'
 
 
-import { indianataxAdjustmentCodeEntity, indianataxAppealAnalysisEntity, indianataxAppealAnalysisAssumptionEntity, indianataxAppealAnalysisCompDecisionEntity, indianataxAppealAnalysisIndicationEntity, indianataxAppealFilingEntity, indianataxAppealLeadEntity, indianataxAppealOutcomeEntity, indianataxAppealRecNoteEntity, indianataxAppealRecommendationDecisionEntity, indianataxAppealRecommendationEvidenceEntity, indianataxvwAppealRecommendationListEntity, indianataxAppealRecommendationNoteEntity, indianataxAppealRecommendationParcelEntity, indianataxAppealRecommendationSignalEntity, indianataxAppealRecommendationEntity, indianataxAppealStagePlaybookNoteEntity, indianataxAppealStageStatuteEntity, indianataxAppealStageEntity, indianataxAppealTriageLineEntity, indianataxAppealTriageEntity, indianataxAPRARequestEventEntity, indianataxAPRARequestEntity, indianataxAPRAResponseFileEntity, indianataxAssessmentNoticeEntity, indianataxAssessmentEntity, indianataxBoardDecisionEntity, indianataxCardImprovementEntity, indianataxCardNoteEntity, indianataxCardSummaryEntity, indianataxCardValuationColumnEntity, indianataxClientAppealStatusEntity, indianataxClientAppealEntity, indianataxClientAuthorizationEntity, indianataxClientContactEntity, indianataxClientImportEntity, indianataxClientPropertyEntity, indianataxClientTaskEntity, indianataxClientEntity, indianataxCoStarIncomeInputEntity, indianataxCoStarPropertyEntity, indianataxComparableAssessmentMemberEntity, indianataxComparableAssessmentSetEntity, indianataxCountyEntity, indianataxCountyAssessmentCycleEntity, indianataxCountyAssessorImprovementSegmentEntity, indianataxCountyAssessorImprovementEntity, indianataxCountyAssessorRecordEntity, indianataxCountyAssessorSaleHistoryEntity, indianataxCountyContactEntity, indianataxCountyResourceEntity, indianataxDataSourceEntity, indianataxDLGFBuildingDetailEntity, indianataxDLGFBuildingEntity, indianataxDLGFImprovementEntity, indianataxDLGFLandEntity, indianataxDocumentAcquisitionEntity, indianataxDocumentCatalogEntity, indianataxFairAndAccurateLeadEntity, indianataxFormCatalogEntity, indianataxIBTRAppealEntity, indianataxIBTRDecisionChunkEntity, indianataxIBTRDecisionCitationEntity, indianataxIBTRDecisionHoldingEntity, indianataxIBTRDecisionIssueEntity, indianataxIBTRDecisionPartyEntity, indianataxJurisdictionDeadlineAnchorEntity, indianataxLegalAuthorityEntity, indianataxLegalAuthorityChunkEntity, indianataxLegalAuthoritySectionEntity, indianataxMarketAssumptionEntity, indianataxOwnerPortfolioParcelEntity, indianataxOwnerPortfolioRunEntity, indianataxOwnerPortfolioEntity, indianataxvwParcelAppealStatusEntity, bigboxretailParcelBurdenShiftEntity, indianataxParcelIndexEntity, bigboxretailParcelSettlementEntity, indianataxvwParcelSourceDocumentEntity, bigboxretailParcelTransferEntity, indianataxParcelYearHeadlineEntity, indianataxParcelEntity, indianataxPropertyEntity, indianataxPropertyClassMapEntity, indianataxPropertyParcelEntity, indianataxPropertySuggestionEvidenceEntity, indianataxProspectActivityEntity, indianataxProspectContactEntity, indianataxProspectParcelEntity, indianataxProspectSnapshotEntity, indianataxProspectTaskEntity, indianataxProspectEntity, indianataxPTABOAAppealBasisEntity, indianataxPTABOAAppealEntity, indianataxPTABOAForm115Entity, indianataxPTABOAMinutesExceptionEntity, indianataxResearchTaskEntity, indianataxSaleConveyanceMemberEntity, indianataxSaleConveyanceEntity, indianataxSaleReassessmentScenarioProbabilityEntity, indianataxSaleTransactionEntity, indianataxSourceDocumentEntity, indianataxSourceRegistryEntity, indianataxStatuteSectionEntity, bigboxretailvwStoreAnalysisEntity, bigboxretailStoreAssessmentEntity, bigboxretailStoreTaxEntity, bigboxretailvwStoreYearEntity, bigboxretailStoreEntity, indianataxTaxAdjustmentEntity, indianataxTaxBillEntity, indianataxTaxCourtCaseEntity, indianataxTaxCourtIBTRLinkEntity, indianataxTaxHistoryYearEntity, indianataxValuationAnalysisEntity, indianataxValuationCompEntity } from 'mj_generatedentities';
+import { indianataxAdjustmentCodeEntity, indianataxAppealAnalysisEntity, indianataxAppealAnalysisAssumptionEntity, indianataxAppealAnalysisCompDecisionEntity, indianataxAppealAnalysisIndicationEntity, indianataxAppealFilingEntity, indianataxAppealLeadEntity, indianataxAppealOutcomeEntity, indianataxAppealRecNoteEntity, indianataxAppealRecommendationDecisionEntity, indianataxAppealRecommendationEvidenceEntity, indianataxvwAppealRecommendationListEntity, indianataxAppealRecommendationNoteEntity, indianataxAppealRecommendationParcelEntity, indianataxAppealRecommendationSignalEntity, indianataxAppealRecommendationEntity, indianataxAppealStagePlaybookNoteEntity, indianataxAppealStageStatuteEntity, indianataxAppealStageEntity, indianataxAppealTriageLineEntity, indianataxAppealTriageEntity, indianataxAPRARequestEventEntity, indianataxAPRARequestEntity, indianataxAPRAResponseFileEntity, indianataxAssessmentNoticeEntity, indianataxAssessmentEntity, indianataxBoardDecisionEntity, indianataxCardImprovementEntity, indianataxCardNoteEntity, indianataxCardSummaryEntity, indianataxCardValuationColumnEntity, indianataxClientAppealStatusEntity, indianataxClientAppealEntity, indianataxClientAuthorizationEntity, indianataxClientContactEntity, indianataxClientImportEntity, indianataxClientPropertyEntity, indianataxClientTaskEntity, indianataxClientEntity, indianataxCoStarIncomeInputEntity, indianataxCoStarPropertyEntity, indianataxComparableAssessmentMemberEntity, indianataxComparableAssessmentSetEntity, indianataxCountyEntity, indianataxCountyAssessmentCycleEntity, indianataxCountyAssessorImprovementSegmentEntity, indianataxCountyAssessorImprovementEntity, indianataxCountyAssessorRecordEntity, indianataxCountyAssessorSaleHistoryEntity, indianataxCountyContactEntity, indianataxCountyResourceEntity, indianataxDataSourceEntity, indianataxDLGFBuildingDetailEntity, indianataxDLGFBuildingEntity, indianataxDLGFImprovementEntity, indianataxDLGFLandEntity, indianataxDocumentAcquisitionEntity, indianataxDocumentCatalogEntity, indianataxFairAndAccurateLeadEntity, indianataxFormCatalogEntity, indianataxIBTRAppealEntity, indianataxIBTRDecisionChunkEntity, indianataxIBTRDecisionCitationEntity, indianataxIBTRDecisionHoldingEntity, indianataxIBTRDecisionIssueEntity, indianataxIBTRDecisionPartyEntity, indianataxJurisdictionDeadlineAnchorEntity, indianataxLegalAuthorityEntity, indianataxLegalAuthorityChunkEntity, indianataxLegalAuthoritySectionEntity, indianataxMarketAssumptionEntity, indianataxOwnerPortfolioParcelEntity, indianataxOwnerPortfolioRunEntity, indianataxOwnerPortfolioEntity, indianataxvwParcelAppealStatusEntity, bigboxretailParcelBurdenShiftEntity, indianataxParcelIndexEntity, bigboxretailParcelSettlementEntity, indianataxvwParcelSourceDocumentEntity, bigboxretailParcelTransferEntity, indianataxParcelYearHeadlineEntity, indianataxParcelEntity, indianataxPropertyEntity, indianataxPropertyClassMapEntity, indianataxPropertyParcelEntity, indianataxPropertySuggestionEvidenceEntity, indianataxProspectActivityEntity, indianataxProspectContactEntity, indianataxProspectParcelEntity, indianataxProspectSnapshotEntity, indianataxProspectTaskEntity, indianataxProspectEntity, indianataxPTABOAAppealBasisEntity, indianataxPTABOAAppealEntity, indianataxPTABOAForm115Entity, indianataxPTABOAMinutesExceptionEntity, indianataxResearchTaskEntity, indianataxSaleConveyanceMemberEntity, indianataxSaleConveyanceEntity, indianataxSaleReassessmentScenarioProbabilityEntity, indianataxSaleTransactionEntity, indianataxSourceDocumentEntity, indianataxSourceRegistryEntity, indianataxvwStatewideCommercialRollEntity, indianataxStatuteSectionEntity, bigboxretailvwStoreAnalysisEntity, bigboxretailStoreAssessmentEntity, bigboxretailStoreTaxEntity, bigboxretailvwStoreYearEntity, bigboxretailStoreEntity, indianataxTaxAdjustmentEntity, indianataxTaxBillEntity, indianataxTaxCourtCaseEntity, indianataxTaxCourtIBTRLinkEntity, indianataxTaxHistoryYearEntity, indianataxValuationAnalysisEntity, indianataxValuationCompEntity } from 'mj_generatedentities';
     
 
 //****************************************************************************
@@ -31173,6 +31173,221 @@ export class indianataxSourceRegistryResolver extends ResolverBase {
         const provider = GetReadWriteProvider(providers);
         const key = new CompositeKey([{FieldName: 'ID', Value: ID}]);
         return this.DeleteRecord('Source Registries', key, options, provider, userPayload, pubSub);
+    }
+    
+}
+
+//****************************************************************************
+// ENTITY CLASS for Statewide Commercial Roll
+//****************************************************************************
+@ObjectType()
+export class indianataxvwStatewideCommercialRoll_ {
+    @Field({description: `Unique identifier for this statewide commercial roll record`}) 
+    @MaxLength(36)
+    ID: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    ParcelID?: string;
+        
+    @Field(() => Int) 
+    CountyNumber: number;
+        
+    @Field() 
+    @MaxLength(50)
+    CountyName: string;
+        
+    @Field() 
+    @MaxLength(18)
+    StateParcelNumber: string;
+        
+    @Field() 
+    @MaxLength(24)
+    StateParcelNumberFormatted: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(120)
+    SitusAddress?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(60)
+    SitusCity?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(200)
+    TaxpayerName?: string;
+        
+    @Field(() => Int, {nullable: true}) 
+    TaxpayerNamePayYear?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(3)
+    PropertyClassCode?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(120)
+    PropertyClassLabel?: string;
+        
+    @Field(() => Int, {nullable: true}) 
+    ClassAssessmentYear?: number;
+        
+    @Field() 
+    @MaxLength(20)
+    ClassSource: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(20)
+    StatutoryGroup?: string;
+        
+    @Field(() => Int, {nullable: true}) 
+    AssessmentYear?: number;
+        
+    @Field(() => Int, {nullable: true}) 
+    BuildingCount?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    PricedSF?: number;
+        
+    @Field(() => Int, {nullable: true}) 
+    SizeYear?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(9)
+    SizeSource?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(20)
+    PredominantUseCode?: string;
+        
+    @Field(() => Float, {nullable: true}) 
+    DlgfLandAV?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    DlgfImprovementAV?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    DlgfTotalAV?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(13)
+    DlgfSourceName?: string;
+        
+    @Field({nullable: true}) 
+    DlgfDocumentDate?: Date;
+        
+    @Field(() => Boolean, {nullable: true}) 
+    DlgfAllocatedToLand?: boolean;
+        
+    @Field(() => Float, {nullable: true}) 
+    BestLandAV?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    BestImprovementAV?: number;
+        
+    @Field(() => Float, {nullable: true}) 
+    BestTotalAV?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(100)
+    BestSourceName?: string;
+        
+    @Field({nullable: true}) 
+    BestDocumentDate?: Date;
+        
+    @Field(() => Boolean, {nullable: true}) 
+    BestIsCountyRecord?: boolean;
+        
+    @Field(() => Boolean, {nullable: true}) 
+    BestAllocatedToLand?: boolean;
+        
+    @Field(() => Float, {nullable: true}) 
+    Tax?: number;
+        
+    @Field(() => Int, {nullable: true}) 
+    TaxPayYear?: number;
+        
+    @Field({nullable: true}) 
+    @MaxLength(100)
+    TaxSourceName?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(36)
+    OwnerPortfolioID?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(300)
+    OwnerLabel?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(12)
+    OwnerGroupKeyType?: string;
+        
+    @Field(() => Int, {nullable: true}) 
+    OwnerParcelCount?: number;
+        
+    @Field(() => Int, {nullable: true}) 
+    OwnerCountyCount?: number;
+        
+    @Field({nullable: true}) 
+    OwnerRunDate?: Date;
+        
+}
+//****************************************************************************
+// RESOLVER for Statewide Commercial Roll
+//****************************************************************************
+@ObjectType()
+export class RunindianataxvwStatewideCommercialRollViewResult {
+    @Field(() => [indianataxvwStatewideCommercialRoll_])
+    Results: indianataxvwStatewideCommercialRoll_[];
+
+    @Field(() => String, {nullable: true})
+    UserViewRunID?: string;
+
+    @Field(() => Int, {nullable: true})
+    RowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    TotalRowCount: number;
+
+    @Field(() => Int, {nullable: true})
+    ExecutionTime: number;
+
+    @Field({nullable: true})
+    ErrorMessage?: string;
+
+    @Field(() => Boolean, {nullable: false})
+    Success: boolean;
+}
+
+@Resolver(indianataxvwStatewideCommercialRoll_)
+export class indianataxvwStatewideCommercialRollResolver extends ResolverBase {
+    @Query(() => RunindianataxvwStatewideCommercialRollViewResult)
+    async RunindianataxvwStatewideCommercialRollViewByID(@Arg('input', () => RunViewByIDInput) input: RunViewByIDInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByIDGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxvwStatewideCommercialRollViewResult)
+    async RunindianataxvwStatewideCommercialRollViewByName(@Arg('input', () => RunViewByNameInput) input: RunViewByNameInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        return super.RunViewByNameGeneric(input, provider, userPayload, pubSub);
+    }
+
+    @Query(() => RunindianataxvwStatewideCommercialRollViewResult)
+    async RunindianataxvwStatewideCommercialRollDynamicView(@Arg('input', () => RunDynamicViewInput) input: RunDynamicViewInput, @Ctx() { providers, userPayload }: AppContext, @PubSub() pubSub: PubSubEngine) {
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        input.EntityName = 'Statewide Commercial Roll';
+        return super.RunDynamicViewGeneric(input, provider, userPayload, pubSub);
+    }
+    @Query(() => indianataxvwStatewideCommercialRoll_, { nullable: true })
+    async indianataxvwStatewideCommercialRoll(@Arg('ID', () => String) ID: string, @Ctx() { userPayload, providers }: AppContext, @PubSub() pubSub: PubSubEngine): Promise<indianataxvwStatewideCommercialRoll_ | null> {
+        this.CheckUserReadPermissions('Statewide Commercial Roll', userPayload);
+        const provider = GetReadOnlyProvider(providers, { allowFallbackToReadWrite: true });
+        const sSQL = `SELECT * FROM ${provider.QuoteSchemaAndView('indiana_tax', 'vwStatewideCommercialRoll')} WHERE ${provider.QuoteIdentifier('ID')}=${provider.BuildParameterPlaceholder(0)} ` + this.getRowLevelSecurityWhereClause(provider, 'Statewide Commercial Roll', userPayload, EntityPermissionType.Read, 'AND');
+        this.createRecordAccessAuditLogRecord(provider, userPayload, 'Statewide Commercial Roll', ID)
+        const rows = await provider.ExecuteSQL(sSQL, [ID], undefined, this.GetUserFromPayload(userPayload));
+        const result = await this.MapFieldNamesToCodeNames('Statewide Commercial Roll', rows && rows.length > 0 ? rows[0] : null, this.GetUserFromPayload(userPayload));
+        return result;
     }
     
 }

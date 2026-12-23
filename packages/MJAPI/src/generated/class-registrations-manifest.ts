@@ -21,7 +21,7 @@ import {
     ParcelRundownBuildServerOperation,
 } from '@abmbenso/mj-indiana-tax-server';
 
-// mj_generatedentities (116 classes)
+// mj_generatedentities (117 classes)
 import {
     bigboxretailParcelBurdenShiftEntity,
     bigboxretailParcelSettlementEntity,
@@ -139,6 +139,7 @@ import {
     indianataxvwAppealRecommendationListEntity,
     indianataxvwParcelAppealStatusEntity,
     indianataxvwParcelSourceDocumentEntity,
+    indianataxvwStatewideCommercialRollEntity,
 } from 'mj_generatedentities';
 
 /**
@@ -269,13 +270,14 @@ export const CLASS_REGISTRATIONS: any[] = [
     indianataxvwAppealRecommendationListEntity,
     indianataxvwParcelAppealStatusEntity,
     indianataxvwParcelSourceDocumentEntity,
+    indianataxvwStatewideCommercialRollEntity,
 ];
 
 /** Marker constant indicating the manifest has been loaded. */
 export const CLASS_REGISTRATIONS_MANIFEST_LOADED = true;
 
 /** Total @RegisterClass decorated classes discovered in dependency tree */
-export const CLASS_REGISTRATIONS_COUNT = 122;
+export const CLASS_REGISTRATIONS_COUNT = 123;
 
 /** Packages imported by this manifest */
 export const CLASS_REGISTRATIONS_PACKAGES = [

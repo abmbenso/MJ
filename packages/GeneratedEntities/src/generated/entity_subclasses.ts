@@ -12287,6 +12287,187 @@ export const indianataxSourceRegistrySchema = z.object({
 export type indianataxSourceRegistryEntityType = z.infer<typeof indianataxSourceRegistrySchema>;
 
 /**
+ * zod schema definition for the entity Statewide Commercial Roll
+ */
+export const indianataxvwStatewideCommercialRollSchema = z.object({
+    ID: z.string().describe(`
+        * * Field Name: ID
+        * * Display Name: Record ID
+        * * SQL Data Type: uniqueidentifier
+        * * Description: Unique identifier for this statewide commercial roll record`),
+    ParcelID: z.string().nullable().describe(`
+        * * Field Name: ParcelID
+        * * Display Name: Parcel
+        * * SQL Data Type: uniqueidentifier`),
+    CountyNumber: z.number().describe(`
+        * * Field Name: CountyNumber
+        * * Display Name: County Number
+        * * SQL Data Type: int`),
+    CountyName: z.string().describe(`
+        * * Field Name: CountyName
+        * * Display Name: County Name
+        * * SQL Data Type: nvarchar(50)`),
+    StateParcelNumber: z.string().describe(`
+        * * Field Name: StateParcelNumber
+        * * Display Name: State Parcel Number
+        * * SQL Data Type: nvarchar(18)`),
+    StateParcelNumberFormatted: z.string().describe(`
+        * * Field Name: StateParcelNumberFormatted
+        * * Display Name: State Parcel Number (Formatted)
+        * * SQL Data Type: nvarchar(24)`),
+    SitusAddress: z.string().nullable().describe(`
+        * * Field Name: SitusAddress
+        * * Display Name: Street Address
+        * * SQL Data Type: nvarchar(120)`),
+    SitusCity: z.string().nullable().describe(`
+        * * Field Name: SitusCity
+        * * Display Name: City
+        * * SQL Data Type: nvarchar(60)`),
+    TaxpayerName: z.string().nullable().describe(`
+        * * Field Name: TaxpayerName
+        * * Display Name: Taxpayer Name
+        * * SQL Data Type: nvarchar(200)`),
+    TaxpayerNamePayYear: z.number().nullable().describe(`
+        * * Field Name: TaxpayerNamePayYear
+        * * Display Name: Taxpayer Name Year
+        * * SQL Data Type: int`),
+    PropertyClassCode: z.string().nullable().describe(`
+        * * Field Name: PropertyClassCode
+        * * Display Name: Property Class Code
+        * * SQL Data Type: nvarchar(3)`),
+    PropertyClassLabel: z.string().nullable().describe(`
+        * * Field Name: PropertyClassLabel
+        * * Display Name: Property Class
+        * * SQL Data Type: nvarchar(120)`),
+    ClassAssessmentYear: z.number().nullable().describe(`
+        * * Field Name: ClassAssessmentYear
+        * * Display Name: Class Assessment Year
+        * * SQL Data Type: int`),
+    ClassSource: z.string().describe(`
+        * * Field Name: ClassSource
+        * * Display Name: Class Source
+        * * SQL Data Type: nvarchar(20)`),
+    StatutoryGroup: z.string().nullable().describe(`
+        * * Field Name: StatutoryGroup
+        * * Display Name: Statutory Group
+        * * SQL Data Type: nvarchar(20)`),
+    AssessmentYear: z.number().nullable().describe(`
+        * * Field Name: AssessmentYear
+        * * Display Name: Assessment Year
+        * * SQL Data Type: int`),
+    BuildingCount: z.number().nullable().describe(`
+        * * Field Name: BuildingCount
+        * * Display Name: Number of Buildings
+        * * SQL Data Type: int`),
+    PricedSF: z.number().nullable().describe(`
+        * * Field Name: PricedSF
+        * * Display Name: Priced Square Footage
+        * * SQL Data Type: decimal(38, 2)`),
+    SizeYear: z.number().nullable().describe(`
+        * * Field Name: SizeYear
+        * * Display Name: Size Data Year
+        * * SQL Data Type: int`),
+    SizeSource: z.string().nullable().describe(`
+        * * Field Name: SizeSource
+        * * Display Name: Size Data Source
+        * * SQL Data Type: nvarchar(9)`),
+    PredominantUseCode: z.string().nullable().describe(`
+        * * Field Name: PredominantUseCode
+        * * Display Name: Predominant Use Code
+        * * SQL Data Type: nvarchar(20)`),
+    DlgfLandAV: z.number().nullable().describe(`
+        * * Field Name: DlgfLandAV
+        * * Display Name: DLGF Land AV
+        * * SQL Data Type: decimal(14, 2)`),
+    DlgfImprovementAV: z.number().nullable().describe(`
+        * * Field Name: DlgfImprovementAV
+        * * Display Name: DLGF Improvement AV
+        * * SQL Data Type: decimal(14, 2)`),
+    DlgfTotalAV: z.number().nullable().describe(`
+        * * Field Name: DlgfTotalAV
+        * * Display Name: DLGF Total AV
+        * * SQL Data Type: decimal(14, 2)`),
+    DlgfSourceName: z.string().nullable().describe(`
+        * * Field Name: DlgfSourceName
+        * * Display Name: DLGF Source
+        * * SQL Data Type: nvarchar(13)`),
+    DlgfDocumentDate: z.date().nullable().describe(`
+        * * Field Name: DlgfDocumentDate
+        * * Display Name: DLGF Document Date
+        * * SQL Data Type: date`),
+    DlgfAllocatedToLand: z.boolean().nullable().describe(`
+        * * Field Name: DlgfAllocatedToLand
+        * * Display Name: DLGF Allocated to Land
+        * * SQL Data Type: bit`),
+    BestLandAV: z.number().nullable().describe(`
+        * * Field Name: BestLandAV
+        * * Display Name: Best Land AV
+        * * SQL Data Type: decimal(18, 2)`),
+    BestImprovementAV: z.number().nullable().describe(`
+        * * Field Name: BestImprovementAV
+        * * Display Name: Best Improvement AV
+        * * SQL Data Type: decimal(18, 2)`),
+    BestTotalAV: z.number().nullable().describe(`
+        * * Field Name: BestTotalAV
+        * * Display Name: Best Total AV
+        * * SQL Data Type: decimal(18, 2)`),
+    BestSourceName: z.string().nullable().describe(`
+        * * Field Name: BestSourceName
+        * * Display Name: Best Source
+        * * SQL Data Type: nvarchar(100)`),
+    BestDocumentDate: z.date().nullable().describe(`
+        * * Field Name: BestDocumentDate
+        * * Display Name: Best Document Date
+        * * SQL Data Type: date`),
+    BestIsCountyRecord: z.boolean().nullable().describe(`
+        * * Field Name: BestIsCountyRecord
+        * * Display Name: Best Is County Record
+        * * SQL Data Type: bit`),
+    BestAllocatedToLand: z.boolean().nullable().describe(`
+        * * Field Name: BestAllocatedToLand
+        * * Display Name: Best Allocated to Land
+        * * SQL Data Type: bit`),
+    Tax: z.number().nullable().describe(`
+        * * Field Name: Tax
+        * * Display Name: Tax Amount
+        * * SQL Data Type: decimal(18, 2)`),
+    TaxPayYear: z.number().nullable().describe(`
+        * * Field Name: TaxPayYear
+        * * Display Name: Tax Pay Year
+        * * SQL Data Type: int`),
+    TaxSourceName: z.string().nullable().describe(`
+        * * Field Name: TaxSourceName
+        * * Display Name: Tax Source
+        * * SQL Data Type: nvarchar(100)`),
+    OwnerPortfolioID: z.string().nullable().describe(`
+        * * Field Name: OwnerPortfolioID
+        * * Display Name: Owner Portfolio
+        * * SQL Data Type: uniqueidentifier`),
+    OwnerLabel: z.string().nullable().describe(`
+        * * Field Name: OwnerLabel
+        * * Display Name: Owner Name
+        * * SQL Data Type: nvarchar(300)`),
+    OwnerGroupKeyType: z.string().nullable().describe(`
+        * * Field Name: OwnerGroupKeyType
+        * * Display Name: Owner Grouping Type
+        * * SQL Data Type: nvarchar(12)`),
+    OwnerParcelCount: z.number().nullable().describe(`
+        * * Field Name: OwnerParcelCount
+        * * Display Name: Owner Parcel Count
+        * * SQL Data Type: int`),
+    OwnerCountyCount: z.number().nullable().describe(`
+        * * Field Name: OwnerCountyCount
+        * * Display Name: Owner County Count
+        * * SQL Data Type: int`),
+    OwnerRunDate: z.date().nullable().describe(`
+        * * Field Name: OwnerRunDate
+        * * Display Name: Owner Portfolio Run Date
+        * * SQL Data Type: datetimeoffset`),
+});
+
+export type indianataxvwStatewideCommercialRollEntityType = z.infer<typeof indianataxvwStatewideCommercialRollSchema>;
+
+/**
  * zod schema definition for the entity Statute Sections
  */
 export const indianataxStatuteSectionSchema = z.object({
@@ -45905,6 +46086,578 @@ export class indianataxSourceRegistryEntity extends BaseEntity<indianataxSourceR
     */
     get __mj_UpdatedAt(): Date {
         return this.Get('__mj_UpdatedAt');
+    }
+}
+
+
+/**
+ * Statewide Commercial Roll - strongly typed entity sub-class
+ * * Schema: indiana_tax
+ * * Base Table: vwStatewideCommercialRoll
+ * * Base View: vwStatewideCommercialRoll
+ * * Primary Key: ID
+ * @extends {BaseEntity}
+ * @class
+ * @public
+ */
+@RegisterClass(BaseEntity, 'Statewide Commercial Roll')
+export class indianataxvwStatewideCommercialRollEntity extends BaseEntity<indianataxvwStatewideCommercialRollEntityType> {
+    /**
+    * Loads the Statewide Commercial Roll record from the database
+    * @param ID: string - primary key value to load the Statewide Commercial Roll record.
+    * @param EntityRelationshipsToLoad - (optional) the relationships to load
+    * @returns {Promise<boolean>} - true if successful, false otherwise
+    * @public
+    * @async
+    * @memberof indianataxvwStatewideCommercialRollEntity
+    * @method
+    * @override
+    */
+    public async Load(ID: string, EntityRelationshipsToLoad?: string[]) : Promise<boolean> {
+        const compositeKey: CompositeKey = new CompositeKey();
+        compositeKey.KeyValuePairs.push({ FieldName: 'ID', Value: ID });
+        return await super.InnerLoad(compositeKey, EntityRelationshipsToLoad);
+    }
+
+    /**
+    * Statewide Commercial Roll - AllowCreateAPI and AllowUpdateAPI are both set to 0 in the database.  Save is not allowed, so this method is generated to override the base class method and throw an error. To enable save for this entity, set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.
+    * @public
+    * @method
+    * @override
+    * @memberof indianataxvwStatewideCommercialRollEntity
+    * @throws {Error} - Save is not allowed for Statewide Commercial Roll, to enable it set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.
+    */
+    public override async Save(options?: EntitySaveOptions) : Promise<boolean> {
+        throw new Error('Save is not allowed for Statewide Commercial Roll, to enable it set AllowCreateAPI and/or AllowUpdateAPI to 1 in the database.');
+    }
+
+    /**
+    * Statewide Commercial Roll - AllowDeleteAPI is set to 0 in the database.  Delete is not allowed, so this method is generated to override the base class method and throw an error. To enable delete for this entity, set AllowDeleteAPI to 1 in the database.
+    * @public
+    * @method
+    * @override
+    * @memberof indianataxvwStatewideCommercialRollEntity
+    * @throws {Error} - Delete is not allowed for Statewide Commercial Roll, to enable it set AllowDeleteAPI to 1 in the database.
+    */
+    public override async Delete(): Promise<boolean> {
+        throw new Error('Delete is not allowed for Statewide Commercial Roll, to enable it set AllowDeleteAPI to 1 in the database.');
+    }
+
+    /**
+    * * Field Name: ID
+    * * Display Name: Record ID
+    * * SQL Data Type: uniqueidentifier
+    * * Description: Unique identifier for this statewide commercial roll record
+    */
+    get ID(): string {
+        return this.Get('ID');
+    }
+    set ID(value: string) {
+        this.Set('ID', value);
+    }
+
+    /**
+    * * Field Name: ParcelID
+    * * Display Name: Parcel
+    * * SQL Data Type: uniqueidentifier
+    */
+    get ParcelID(): string | null {
+        return this.Get('ParcelID');
+    }
+    set ParcelID(value: string | null) {
+        this.Set('ParcelID', value);
+    }
+
+    /**
+    * * Field Name: CountyNumber
+    * * Display Name: County Number
+    * * SQL Data Type: int
+    */
+    get CountyNumber(): number {
+        return this.Get('CountyNumber');
+    }
+    set CountyNumber(value: number) {
+        this.Set('CountyNumber', value);
+    }
+
+    /**
+    * * Field Name: CountyName
+    * * Display Name: County Name
+    * * SQL Data Type: nvarchar(50)
+    */
+    get CountyName(): string {
+        return this.Get('CountyName');
+    }
+    set CountyName(value: string) {
+        this.Set('CountyName', value);
+    }
+
+    /**
+    * * Field Name: StateParcelNumber
+    * * Display Name: State Parcel Number
+    * * SQL Data Type: nvarchar(18)
+    */
+    get StateParcelNumber(): string {
+        return this.Get('StateParcelNumber');
+    }
+    set StateParcelNumber(value: string) {
+        this.Set('StateParcelNumber', value);
+    }
+
+    /**
+    * * Field Name: StateParcelNumberFormatted
+    * * Display Name: State Parcel Number (Formatted)
+    * * SQL Data Type: nvarchar(24)
+    */
+    get StateParcelNumberFormatted(): string {
+        return this.Get('StateParcelNumberFormatted');
+    }
+    set StateParcelNumberFormatted(value: string) {
+        this.Set('StateParcelNumberFormatted', value);
+    }
+
+    /**
+    * * Field Name: SitusAddress
+    * * Display Name: Street Address
+    * * SQL Data Type: nvarchar(120)
+    */
+    get SitusAddress(): string | null {
+        return this.Get('SitusAddress');
+    }
+    set SitusAddress(value: string | null) {
+        this.Set('SitusAddress', value);
+    }
+
+    /**
+    * * Field Name: SitusCity
+    * * Display Name: City
+    * * SQL Data Type: nvarchar(60)
+    */
+    get SitusCity(): string | null {
+        return this.Get('SitusCity');
+    }
+    set SitusCity(value: string | null) {
+        this.Set('SitusCity', value);
+    }
+
+    /**
+    * * Field Name: TaxpayerName
+    * * Display Name: Taxpayer Name
+    * * SQL Data Type: nvarchar(200)
+    */
+    get TaxpayerName(): string | null {
+        return this.Get('TaxpayerName');
+    }
+    set TaxpayerName(value: string | null) {
+        this.Set('TaxpayerName', value);
+    }
+
+    /**
+    * * Field Name: TaxpayerNamePayYear
+    * * Display Name: Taxpayer Name Year
+    * * SQL Data Type: int
+    */
+    get TaxpayerNamePayYear(): number | null {
+        return this.Get('TaxpayerNamePayYear');
+    }
+    set TaxpayerNamePayYear(value: number | null) {
+        this.Set('TaxpayerNamePayYear', value);
+    }
+
+    /**
+    * * Field Name: PropertyClassCode
+    * * Display Name: Property Class Code
+    * * SQL Data Type: nvarchar(3)
+    */
+    get PropertyClassCode(): string | null {
+        return this.Get('PropertyClassCode');
+    }
+    set PropertyClassCode(value: string | null) {
+        this.Set('PropertyClassCode', value);
+    }
+
+    /**
+    * * Field Name: PropertyClassLabel
+    * * Display Name: Property Class
+    * * SQL Data Type: nvarchar(120)
+    */
+    get PropertyClassLabel(): string | null {
+        return this.Get('PropertyClassLabel');
+    }
+    set PropertyClassLabel(value: string | null) {
+        this.Set('PropertyClassLabel', value);
+    }
+
+    /**
+    * * Field Name: ClassAssessmentYear
+    * * Display Name: Class Assessment Year
+    * * SQL Data Type: int
+    */
+    get ClassAssessmentYear(): number | null {
+        return this.Get('ClassAssessmentYear');
+    }
+    set ClassAssessmentYear(value: number | null) {
+        this.Set('ClassAssessmentYear', value);
+    }
+
+    /**
+    * * Field Name: ClassSource
+    * * Display Name: Class Source
+    * * SQL Data Type: nvarchar(20)
+    */
+    get ClassSource(): string {
+        return this.Get('ClassSource');
+    }
+    set ClassSource(value: string) {
+        this.Set('ClassSource', value);
+    }
+
+    /**
+    * * Field Name: StatutoryGroup
+    * * Display Name: Statutory Group
+    * * SQL Data Type: nvarchar(20)
+    */
+    get StatutoryGroup(): string | null {
+        return this.Get('StatutoryGroup');
+    }
+    set StatutoryGroup(value: string | null) {
+        this.Set('StatutoryGroup', value);
+    }
+
+    /**
+    * * Field Name: AssessmentYear
+    * * Display Name: Assessment Year
+    * * SQL Data Type: int
+    */
+    get AssessmentYear(): number | null {
+        return this.Get('AssessmentYear');
+    }
+    set AssessmentYear(value: number | null) {
+        this.Set('AssessmentYear', value);
+    }
+
+    /**
+    * * Field Name: BuildingCount
+    * * Display Name: Number of Buildings
+    * * SQL Data Type: int
+    */
+    get BuildingCount(): number | null {
+        return this.Get('BuildingCount');
+    }
+    set BuildingCount(value: number | null) {
+        this.Set('BuildingCount', value);
+    }
+
+    /**
+    * * Field Name: PricedSF
+    * * Display Name: Priced Square Footage
+    * * SQL Data Type: decimal(38, 2)
+    */
+    get PricedSF(): number | null {
+        return this.Get('PricedSF');
+    }
+    set PricedSF(value: number | null) {
+        this.Set('PricedSF', value);
+    }
+
+    /**
+    * * Field Name: SizeYear
+    * * Display Name: Size Data Year
+    * * SQL Data Type: int
+    */
+    get SizeYear(): number | null {
+        return this.Get('SizeYear');
+    }
+    set SizeYear(value: number | null) {
+        this.Set('SizeYear', value);
+    }
+
+    /**
+    * * Field Name: SizeSource
+    * * Display Name: Size Data Source
+    * * SQL Data Type: nvarchar(9)
+    */
+    get SizeSource(): string | null {
+        return this.Get('SizeSource');
+    }
+    set SizeSource(value: string | null) {
+        this.Set('SizeSource', value);
+    }
+
+    /**
+    * * Field Name: PredominantUseCode
+    * * Display Name: Predominant Use Code
+    * * SQL Data Type: nvarchar(20)
+    */
+    get PredominantUseCode(): string | null {
+        return this.Get('PredominantUseCode');
+    }
+    set PredominantUseCode(value: string | null) {
+        this.Set('PredominantUseCode', value);
+    }
+
+    /**
+    * * Field Name: DlgfLandAV
+    * * Display Name: DLGF Land AV
+    * * SQL Data Type: decimal(14, 2)
+    */
+    get DlgfLandAV(): number | null {
+        return this.Get('DlgfLandAV');
+    }
+    set DlgfLandAV(value: number | null) {
+        this.Set('DlgfLandAV', value);
+    }
+
+    /**
+    * * Field Name: DlgfImprovementAV
+    * * Display Name: DLGF Improvement AV
+    * * SQL Data Type: decimal(14, 2)
+    */
+    get DlgfImprovementAV(): number | null {
+        return this.Get('DlgfImprovementAV');
+    }
+    set DlgfImprovementAV(value: number | null) {
+        this.Set('DlgfImprovementAV', value);
+    }
+
+    /**
+    * * Field Name: DlgfTotalAV
+    * * Display Name: DLGF Total AV
+    * * SQL Data Type: decimal(14, 2)
+    */
+    get DlgfTotalAV(): number | null {
+        return this.Get('DlgfTotalAV');
+    }
+    set DlgfTotalAV(value: number | null) {
+        this.Set('DlgfTotalAV', value);
+    }
+
+    /**
+    * * Field Name: DlgfSourceName
+    * * Display Name: DLGF Source
+    * * SQL Data Type: nvarchar(13)
+    */
+    get DlgfSourceName(): string | null {
+        return this.Get('DlgfSourceName');
+    }
+    set DlgfSourceName(value: string | null) {
+        this.Set('DlgfSourceName', value);
+    }
+
+    /**
+    * * Field Name: DlgfDocumentDate
+    * * Display Name: DLGF Document Date
+    * * SQL Data Type: date
+    */
+    get DlgfDocumentDate(): Date | null {
+        return this.Get('DlgfDocumentDate');
+    }
+    set DlgfDocumentDate(value: Date | null) {
+        this.Set('DlgfDocumentDate', value);
+    }
+
+    /**
+    * * Field Name: DlgfAllocatedToLand
+    * * Display Name: DLGF Allocated to Land
+    * * SQL Data Type: bit
+    */
+    get DlgfAllocatedToLand(): boolean | null {
+        return this.Get('DlgfAllocatedToLand');
+    }
+    set DlgfAllocatedToLand(value: boolean | null) {
+        this.Set('DlgfAllocatedToLand', value);
+    }
+
+    /**
+    * * Field Name: BestLandAV
+    * * Display Name: Best Land AV
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get BestLandAV(): number | null {
+        return this.Get('BestLandAV');
+    }
+    set BestLandAV(value: number | null) {
+        this.Set('BestLandAV', value);
+    }
+
+    /**
+    * * Field Name: BestImprovementAV
+    * * Display Name: Best Improvement AV
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get BestImprovementAV(): number | null {
+        return this.Get('BestImprovementAV');
+    }
+    set BestImprovementAV(value: number | null) {
+        this.Set('BestImprovementAV', value);
+    }
+
+    /**
+    * * Field Name: BestTotalAV
+    * * Display Name: Best Total AV
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get BestTotalAV(): number | null {
+        return this.Get('BestTotalAV');
+    }
+    set BestTotalAV(value: number | null) {
+        this.Set('BestTotalAV', value);
+    }
+
+    /**
+    * * Field Name: BestSourceName
+    * * Display Name: Best Source
+    * * SQL Data Type: nvarchar(100)
+    */
+    get BestSourceName(): string | null {
+        return this.Get('BestSourceName');
+    }
+    set BestSourceName(value: string | null) {
+        this.Set('BestSourceName', value);
+    }
+
+    /**
+    * * Field Name: BestDocumentDate
+    * * Display Name: Best Document Date
+    * * SQL Data Type: date
+    */
+    get BestDocumentDate(): Date | null {
+        return this.Get('BestDocumentDate');
+    }
+    set BestDocumentDate(value: Date | null) {
+        this.Set('BestDocumentDate', value);
+    }
+
+    /**
+    * * Field Name: BestIsCountyRecord
+    * * Display Name: Best Is County Record
+    * * SQL Data Type: bit
+    */
+    get BestIsCountyRecord(): boolean | null {
+        return this.Get('BestIsCountyRecord');
+    }
+    set BestIsCountyRecord(value: boolean | null) {
+        this.Set('BestIsCountyRecord', value);
+    }
+
+    /**
+    * * Field Name: BestAllocatedToLand
+    * * Display Name: Best Allocated to Land
+    * * SQL Data Type: bit
+    */
+    get BestAllocatedToLand(): boolean | null {
+        return this.Get('BestAllocatedToLand');
+    }
+    set BestAllocatedToLand(value: boolean | null) {
+        this.Set('BestAllocatedToLand', value);
+    }
+
+    /**
+    * * Field Name: Tax
+    * * Display Name: Tax Amount
+    * * SQL Data Type: decimal(18, 2)
+    */
+    get Tax(): number | null {
+        return this.Get('Tax');
+    }
+    set Tax(value: number | null) {
+        this.Set('Tax', value);
+    }
+
+    /**
+    * * Field Name: TaxPayYear
+    * * Display Name: Tax Pay Year
+    * * SQL Data Type: int
+    */
+    get TaxPayYear(): number | null {
+        return this.Get('TaxPayYear');
+    }
+    set TaxPayYear(value: number | null) {
+        this.Set('TaxPayYear', value);
+    }
+
+    /**
+    * * Field Name: TaxSourceName
+    * * Display Name: Tax Source
+    * * SQL Data Type: nvarchar(100)
+    */
+    get TaxSourceName(): string | null {
+        return this.Get('TaxSourceName');
+    }
+    set TaxSourceName(value: string | null) {
+        this.Set('TaxSourceName', value);
+    }
+
+    /**
+    * * Field Name: OwnerPortfolioID
+    * * Display Name: Owner Portfolio
+    * * SQL Data Type: uniqueidentifier
+    */
+    get OwnerPortfolioID(): string | null {
+        return this.Get('OwnerPortfolioID');
+    }
+    set OwnerPortfolioID(value: string | null) {
+        this.Set('OwnerPortfolioID', value);
+    }
+
+    /**
+    * * Field Name: OwnerLabel
+    * * Display Name: Owner Name
+    * * SQL Data Type: nvarchar(300)
+    */
+    get OwnerLabel(): string | null {
+        return this.Get('OwnerLabel');
+    }
+    set OwnerLabel(value: string | null) {
+        this.Set('OwnerLabel', value);
+    }
+
+    /**
+    * * Field Name: OwnerGroupKeyType
+    * * Display Name: Owner Grouping Type
+    * * SQL Data Type: nvarchar(12)
+    */
+    get OwnerGroupKeyType(): string | null {
+        return this.Get('OwnerGroupKeyType');
+    }
+    set OwnerGroupKeyType(value: string | null) {
+        this.Set('OwnerGroupKeyType', value);
+    }
+
+    /**
+    * * Field Name: OwnerParcelCount
+    * * Display Name: Owner Parcel Count
+    * * SQL Data Type: int
+    */
+    get OwnerParcelCount(): number | null {
+        return this.Get('OwnerParcelCount');
+    }
+    set OwnerParcelCount(value: number | null) {
+        this.Set('OwnerParcelCount', value);
+    }
+
+    /**
+    * * Field Name: OwnerCountyCount
+    * * Display Name: Owner County Count
+    * * SQL Data Type: int
+    */
+    get OwnerCountyCount(): number | null {
+        return this.Get('OwnerCountyCount');
+    }
+    set OwnerCountyCount(value: number | null) {
+        this.Set('OwnerCountyCount', value);
+    }
+
+    /**
+    * * Field Name: OwnerRunDate
+    * * Display Name: Owner Portfolio Run Date
+    * * SQL Data Type: datetimeoffset
+    */
+    get OwnerRunDate(): Date | null {
+        return this.Get('OwnerRunDate');
+    }
+    set OwnerRunDate(value: Date | null) {
+        this.Set('OwnerRunDate', value);
     }
 }
 
