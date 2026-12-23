@@ -20,7 +20,6 @@ export class indianataxPTABOAAppealFormComponent extends BaseFormComponent {
             { sectionKey: 'appealDetails', sectionName: 'Appeal Details', isExpanded: true },
             { sectionKey: 'appealOutcome', sectionName: 'Appeal Outcome', isExpanded: true },
             { sectionKey: 'assessedValues', sectionName: 'Assessed Values', isExpanded: true },
-            { sectionKey: 'finalDetermination', sectionName: 'Final Determination', isExpanded: true },
             { sectionKey: 'systemMetadata', sectionName: 'System Metadata', isExpanded: false },
             { sectionKey: 'clientAppeals', sectionName: 'Client Appeals', isExpanded: false },
             { sectionKey: 'appealOutcomes', sectionName: 'Appeal Outcomes', isExpanded: false },

@@ -14,7 +14,7 @@
     <mj-collapsible-panel
         SectionKey="appealIdentification"
         SectionName="Appeal Identification"
-        Icon="fa fa-info-circle"
+        Icon="fa fa-file-contract"
         [Form]="this"
         [FormContext]="formContext">
         <mj-form-field 
@@ -41,7 +41,7 @@
     <mj-collapsible-panel
         SectionKey="appealDetails"
         SectionName="Appeal Details"
-        Icon="fa fa-align-left"
+        Icon="fa fa-info-circle"
         [Form]="this"
         [FormContext]="formContext">
         <mj-form-field 
@@ -124,7 +124,7 @@
     <mj-collapsible-panel
         SectionKey="appealOutcome"
         SectionName="Appeal Outcome"
-        Icon="fa fa-info-circle"
+        Icon="fa fa-check-square"
         [Form]="this"
         [FormContext]="formContext">
         <mj-form-field 
@@ -139,6 +139,15 @@
             [Record]="record"
             [ShowLabel]="true"
             FieldName="FinalDeterminationSourceDocumentID"
+            Type="textbox"
+            [EditMode]="EditMode"
+            [FormContext]="formContext"
+            LinkType="Record"
+        ></mj-form-field>
+        <mj-form-field 
+            [Record]="record"
+            [ShowLabel]="true"
+            FieldName="PTABOAForm115ID"
             Type="textbox"
             [EditMode]="EditMode"
             [FormContext]="formContext"
@@ -225,25 +234,6 @@
             Type="number"
             [EditMode]="EditMode"
             [FormContext]="formContext"
-        ></mj-form-field>
-
-    </mj-collapsible-panel>
-
-    <!-- Final Determination Section -->
-    <mj-collapsible-panel
-        SectionKey="finalDetermination"
-        SectionName="Final Determination"
-        Icon="fa fa-file-contract"
-        [Form]="this"
-        [FormContext]="formContext">
-        <mj-form-field 
-            [Record]="record"
-            [ShowLabel]="false"
-            FieldName="PTABOAForm115ID"
-            Type="textbox"
-            [EditMode]="EditMode"
-            [FormContext]="formContext"
-            LinkType="Record"
         ></mj-form-field>
 
     </mj-collapsible-panel>

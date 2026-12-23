@@ -11,13 +11,14 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
-// @abmbenso/mj-indiana-tax-server (6 classes)
+// @abmbenso/mj-indiana-tax-server (7 classes)
 import {
     AppealRecNotesRedraftServerOperation,
     BuildParcelRundownAction,
     ClientAppealEntityServer,
     ClientPortfolioImportServerOperation,
     ClientPortfolioPrepareServerOperation,
+    HeldRecordCardReadServerOperation,
     ParcelRundownBuildServerOperation,
 } from '@abmbenso/mj-indiana-tax-server';
 
@@ -153,6 +154,7 @@ export const CLASS_REGISTRATIONS: any[] = [
     ClientAppealEntityServer,
     ClientPortfolioImportServerOperation,
     ClientPortfolioPrepareServerOperation,
+    HeldRecordCardReadServerOperation,
     ParcelRundownBuildServerOperation,
     bigboxretailParcelBurdenShiftEntity,
     bigboxretailParcelSettlementEntity,
@@ -277,7 +279,7 @@ export const CLASS_REGISTRATIONS: any[] = [
 export const CLASS_REGISTRATIONS_MANIFEST_LOADED = true;
 
 /** Total @RegisterClass decorated classes discovered in dependency tree */
-export const CLASS_REGISTRATIONS_COUNT = 123;
+export const CLASS_REGISTRATIONS_COUNT = 124;
 
 /** Packages imported by this manifest */
 export const CLASS_REGISTRATIONS_PACKAGES = [

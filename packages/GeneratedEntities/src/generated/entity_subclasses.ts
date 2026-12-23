@@ -709,7 +709,7 @@ export const indianataxAppealOutcomeSchema = z.object({
         * * Default Value: newsequentialid()`),
     ParcelID: z.string().describe(`
         * * Field Name: ParcelID
-        * * Display Name: Parcel
+        * * Display Name: Parcel ID
         * * SQL Data Type: uniqueidentifier
         * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
         * * Description: The parcel the appeal outcome is recorded for.`),
@@ -780,30 +780,30 @@ export const indianataxAppealOutcomeSchema = z.object({
         * * Description: The board's own case or petition number as the record prints it; null where the record carries none.`),
     DispositionText: z.string().nullable().describe(`
         * * Field Name: DispositionText
-        * * Display Name: Disposition
+        * * Display Name: Disposition Text
         * * SQL Data Type: nvarchar(200)
         * * Description: The result in the record's own words (the agenda action, the card column's revision reason, or the IBTR disposition).`),
     SourceDocumentID: z.string().nullable().describe(`
         * * Field Name: SourceDocumentID
-        * * Display Name: Source Document
+        * * Display Name: Source Document ID
         * * SQL Data Type: uniqueidentifier
         * * Related Entity/Foreign Key: Source Documents (vwSourceDocuments.ID)
         * * Description: The document the outcome is read from (the Form 115, the agenda, the record card or the IBTR decision), so every figure has a route to its source.`),
     PTABOAAppealID: z.string().nullable().describe(`
         * * Field Name: PTABOAAppealID
-        * * Display Name: PTABOA Appeal
+        * * Display Name: PTABOA Appeal ID
         * * SQL Data Type: uniqueidentifier
         * * Related Entity/Foreign Key: PTABOA Appeals (vwPTABOAAppeals.ID)
         * * Description: The Marion PTABOA agenda row this outcome comes from; exactly one of the three source keys is set.`),
     IBTRAppealID: z.string().nullable().describe(`
         * * Field Name: IBTRAppealID
-        * * Display Name: IBTR Appeal
+        * * Display Name: IBTR Appeal ID
         * * SQL Data Type: uniqueidentifier
         * * Related Entity/Foreign Key: IBTR Appeals (vwIBTRAppeals.ID)
         * * Description: The IBTR appeal this outcome comes from; exactly one of the three source keys is set.`),
     CardValuationColumnID: z.string().nullable().describe(`
         * * Field Name: CardValuationColumnID
-        * * Display Name: Card Valuation Column
+        * * Display Name: Card Valuation Column ID
         * * SQL Data Type: uniqueidentifier
         * * Related Entity/Foreign Key: Card Valuation Columns (vwCardValuationColumns.ID)
         * * Description: The revised record-card valuation column this outcome comes from; exactly one of the three source keys is set.`),
@@ -815,7 +815,7 @@ export const indianataxAppealOutcomeSchema = z.object({
         * * Description: The row that stands for this parcel-year at this level: the latest DecidedAt, ties broken Ratified over Provisional.`),
     Agenda115Differs: z.boolean().describe(`
         * * Field Name: Agenda115Differs
-        * * Display Name: Agenda 115 Differs
+        * * Display Name: Agenda Form 115 Differs
         * * SQL Data Type: bit
         * * Default Value: 0
         * * Description: The agenda after-value and the matched Form 115 total disagree (44 cases on 2026-09-24); the Form 115 wins.`),
@@ -836,26 +836,30 @@ export const indianataxAppealOutcomeSchema = z.object({
         * * Default Value: getutcdate()`),
     PTABOAForm115ID: z.string().nullable().describe(`
         * * Field Name: PTABOAForm115ID
-        * * Display Name: PTABOA Form 115
+        * * Display Name: PTABOA Form 115 ID
         * * SQL Data Type: uniqueidentifier
         * * Related Entity/Foreign Key: PTABOA Form 115s (vwPTABOAForm115s.ID)
         * * Description: The Form 115 this outcome rests on. For an outcome of its own (no listing claims the form) it is the only source and is unique; NULL for outcomes from a listing, an IBTR appeal or a card valuation column.`),
     Parcel: z.string().describe(`
         * * Field Name: Parcel
-        * * Display Name: Parcel Number
+        * * Display Name: Parcel
         * * SQL Data Type: nvarchar(30)`),
     SourceDocument: z.string().nullable().describe(`
         * * Field Name: SourceDocument
-        * * Display Name: Source Document Name
+        * * Display Name: Source Document
         * * SQL Data Type: nvarchar(500)`),
     PTABOAAppeal: z.string().nullable().describe(`
         * * Field Name: PTABOAAppeal
-        * * Display Name: PTABOA Appeal Display
+        * * Display Name: PTABOA Appeal
         * * SQL Data Type: nvarchar(50)`),
     IBTRAppeal: z.string().nullable().describe(`
         * * Field Name: IBTRAppeal
-        * * Display Name: IBTR Appeal Display
+        * * Display Name: IBTR Appeal
         * * SQL Data Type: nvarchar(200)`),
+    PTABOAForm115: z.string().nullable().describe(`
+        * * Field Name: PTABOAForm115
+        * * Display Name: PTABOA Form 115
+        * * SQL Data Type: nvarchar(50)`),
 });
 
 export type indianataxAppealOutcomeEntityType = z.infer<typeof indianataxAppealOutcomeSchema>;
@@ -7548,7 +7552,7 @@ export const indianataxIBTRAppealSchema = z.object({
         * * Display Name: Decision Date
         * * SQL Data Type: date
         * * Description: Date of the final determination or other disposition.`),
-    DispositionType: z.union([z.literal('Board Determination'), z.literal('Board Determination Rehearing'), z.literal('Dismissal - defective'), z.literal('Dismissal - failure to appear'), z.literal('Remand'), z.literal('Settlement - stipulation'), z.literal('Settlement - withdrawal')]).describe(`
+    DispositionType: z.union([z.literal('Board Determination'), z.literal('Board Determination Rehearing'), z.literal('Dismissal - defective'), z.literal('Dismissal - failure to appear'), z.literal('Dismissal - other'), z.literal('Remand'), z.literal('Settlement - stipulation'), z.literal('Settlement - withdrawal')]).describe(`
         * * Field Name: DispositionType
         * * Display Name: Disposition Type
         * * SQL Data Type: nvarchar(40)
@@ -7558,10 +7562,11 @@ export const indianataxIBTRAppealSchema = z.object({
     *   * Board Determination Rehearing
     *   * Dismissal - defective
     *   * Dismissal - failure to appear
+    *   * Dismissal - other
     *   * Remand
     *   * Settlement - stipulation
     *   * Settlement - withdrawal
-        * * Description: POPLAR disposition type: Board Determination, Board Determination Rehearing, Remand, Settlement - stipulation, Settlement - withdrawal, Dismissal - defective, Dismissal - failure to appear.`),
+        * * Description: POPLAR disposition type: Board Determination, Board Determination Rehearing, Remand, Settlement - stipulation, Settlement - withdrawal, Dismissal - defective, Dismissal - failure to appear, Dismissal - other (first served by POPLAR in the 2026-11-18 pull).`),
     HearingOfficer: z.string().nullable().describe(`
         * * Field Name: HearingOfficer
         * * Display Name: Hearing Officer
@@ -11235,7 +11240,7 @@ export const indianataxPTABOAAppealSchema = z.object({
         * * Description: The petitioner as the agenda names it (the agenda parser's petitioner_name). Used to match a minutes exception that names a group. NULL if not read.`),
     PTABOAForm115ID: z.string().nullable().describe(`
         * * Field Name: PTABOAForm115ID
-        * * Display Name: PTABOA Form 115 ID
+        * * Display Name: PTABOA Form 115
         * * SQL Data Type: uniqueidentifier
         * * Related Entity/Foreign Key: PTABOA Form 115s (vwPTABOAForm115s.ID)
         * * Description: The Form 115 matched to this listing (latest listing of the case on the parcel only), whose printed values stamp the FinalDetermination columns. NULL when no form is matched.`),
@@ -11251,6 +11256,10 @@ export const indianataxPTABOAAppealSchema = z.object({
         * * Field Name: FinalDeterminationSourceDocument
         * * Display Name: Final Determination Source Document
         * * SQL Data Type: nvarchar(500)`),
+    PTABOAForm115: z.string().nullable().describe(`
+        * * Field Name: PTABOAForm115
+        * * Display Name: PTABOA Form 115
+        * * SQL Data Type: nvarchar(50)`),
 });
 
 export type indianataxPTABOAAppealEntityType = z.infer<typeof indianataxPTABOAAppealSchema>;
@@ -16130,7 +16139,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: ParcelID
-    * * Display Name: Parcel
+    * * Display Name: Parcel ID
     * * SQL Data Type: uniqueidentifier
     * * Related Entity/Foreign Key: Parcels (vwParcels.ID)
     * * Description: The parcel the appeal outcome is recorded for.
@@ -16289,7 +16298,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: DispositionText
-    * * Display Name: Disposition
+    * * Display Name: Disposition Text
     * * SQL Data Type: nvarchar(200)
     * * Description: The result in the record's own words (the agenda action, the card column's revision reason, or the IBTR disposition).
     */
@@ -16302,7 +16311,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: SourceDocumentID
-    * * Display Name: Source Document
+    * * Display Name: Source Document ID
     * * SQL Data Type: uniqueidentifier
     * * Related Entity/Foreign Key: Source Documents (vwSourceDocuments.ID)
     * * Description: The document the outcome is read from (the Form 115, the agenda, the record card or the IBTR decision), so every figure has a route to its source.
@@ -16316,7 +16325,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: PTABOAAppealID
-    * * Display Name: PTABOA Appeal
+    * * Display Name: PTABOA Appeal ID
     * * SQL Data Type: uniqueidentifier
     * * Related Entity/Foreign Key: PTABOA Appeals (vwPTABOAAppeals.ID)
     * * Description: The Marion PTABOA agenda row this outcome comes from; exactly one of the three source keys is set.
@@ -16330,7 +16339,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: IBTRAppealID
-    * * Display Name: IBTR Appeal
+    * * Display Name: IBTR Appeal ID
     * * SQL Data Type: uniqueidentifier
     * * Related Entity/Foreign Key: IBTR Appeals (vwIBTRAppeals.ID)
     * * Description: The IBTR appeal this outcome comes from; exactly one of the three source keys is set.
@@ -16344,7 +16353,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: CardValuationColumnID
-    * * Display Name: Card Valuation Column
+    * * Display Name: Card Valuation Column ID
     * * SQL Data Type: uniqueidentifier
     * * Related Entity/Foreign Key: Card Valuation Columns (vwCardValuationColumns.ID)
     * * Description: The revised record-card valuation column this outcome comes from; exactly one of the three source keys is set.
@@ -16372,7 +16381,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: Agenda115Differs
-    * * Display Name: Agenda 115 Differs
+    * * Display Name: Agenda Form 115 Differs
     * * SQL Data Type: bit
     * * Default Value: 0
     * * Description: The agenda after-value and the matched Form 115 total disagree (44 cases on 2026-09-24); the Form 115 wins.
@@ -16419,7 +16428,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: PTABOAForm115ID
-    * * Display Name: PTABOA Form 115
+    * * Display Name: PTABOA Form 115 ID
     * * SQL Data Type: uniqueidentifier
     * * Related Entity/Foreign Key: PTABOA Form 115s (vwPTABOAForm115s.ID)
     * * Description: The Form 115 this outcome rests on. For an outcome of its own (no listing claims the form) it is the only source and is unique; NULL for outcomes from a listing, an IBTR appeal or a card valuation column.
@@ -16433,7 +16442,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: Parcel
-    * * Display Name: Parcel Number
+    * * Display Name: Parcel
     * * SQL Data Type: nvarchar(30)
     */
     get Parcel(): string {
@@ -16442,7 +16451,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: SourceDocument
-    * * Display Name: Source Document Name
+    * * Display Name: Source Document
     * * SQL Data Type: nvarchar(500)
     */
     get SourceDocument(): string | null {
@@ -16451,7 +16460,7 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: PTABOAAppeal
-    * * Display Name: PTABOA Appeal Display
+    * * Display Name: PTABOA Appeal
     * * SQL Data Type: nvarchar(50)
     */
     get PTABOAAppeal(): string | null {
@@ -16460,11 +16469,20 @@ export class indianataxAppealOutcomeEntity extends BaseEntity<indianataxAppealOu
 
     /**
     * * Field Name: IBTRAppeal
-    * * Display Name: IBTR Appeal Display
+    * * Display Name: IBTR Appeal
     * * SQL Data Type: nvarchar(200)
     */
     get IBTRAppeal(): string | null {
         return this.Get('IBTRAppeal');
+    }
+
+    /**
+    * * Field Name: PTABOAForm115
+    * * Display Name: PTABOA Form 115
+    * * SQL Data Type: nvarchar(50)
+    */
+    get PTABOAForm115(): string | null {
+        return this.Get('PTABOAForm115');
     }
 }
 
@@ -33966,15 +33984,16 @@ export class indianataxIBTRAppealEntity extends BaseEntity<indianataxIBTRAppealE
     *   * Board Determination Rehearing
     *   * Dismissal - defective
     *   * Dismissal - failure to appear
+    *   * Dismissal - other
     *   * Remand
     *   * Settlement - stipulation
     *   * Settlement - withdrawal
-    * * Description: POPLAR disposition type: Board Determination, Board Determination Rehearing, Remand, Settlement - stipulation, Settlement - withdrawal, Dismissal - defective, Dismissal - failure to appear.
+    * * Description: POPLAR disposition type: Board Determination, Board Determination Rehearing, Remand, Settlement - stipulation, Settlement - withdrawal, Dismissal - defective, Dismissal - failure to appear, Dismissal - other (first served by POPLAR in the 2026-11-18 pull).
     */
-    get DispositionType(): 'Board Determination' | 'Board Determination Rehearing' | 'Dismissal - defective' | 'Dismissal - failure to appear' | 'Remand' | 'Settlement - stipulation' | 'Settlement - withdrawal' {
+    get DispositionType(): 'Board Determination' | 'Board Determination Rehearing' | 'Dismissal - defective' | 'Dismissal - failure to appear' | 'Dismissal - other' | 'Remand' | 'Settlement - stipulation' | 'Settlement - withdrawal' {
         return this.Get('DispositionType');
     }
-    set DispositionType(value: 'Board Determination' | 'Board Determination Rehearing' | 'Dismissal - defective' | 'Dismissal - failure to appear' | 'Remand' | 'Settlement - stipulation' | 'Settlement - withdrawal') {
+    set DispositionType(value: 'Board Determination' | 'Board Determination Rehearing' | 'Dismissal - defective' | 'Dismissal - failure to appear' | 'Dismissal - other' | 'Remand' | 'Settlement - stipulation' | 'Settlement - withdrawal') {
         this.Set('DispositionType', value);
     }
 
@@ -43412,7 +43431,7 @@ export class indianataxPTABOAAppealEntity extends BaseEntity<indianataxPTABOAApp
 
     /**
     * * Field Name: PTABOAForm115ID
-    * * Display Name: PTABOA Form 115 ID
+    * * Display Name: PTABOA Form 115
     * * SQL Data Type: uniqueidentifier
     * * Related Entity/Foreign Key: PTABOA Form 115s (vwPTABOAForm115s.ID)
     * * Description: The Form 115 matched to this listing (latest listing of the case on the parcel only), whose printed values stamp the FinalDetermination columns. NULL when no form is matched.
@@ -43449,6 +43468,15 @@ export class indianataxPTABOAAppealEntity extends BaseEntity<indianataxPTABOAApp
     */
     get FinalDeterminationSourceDocument(): string | null {
         return this.Get('FinalDeterminationSourceDocument');
+    }
+
+    /**
+    * * Field Name: PTABOAForm115
+    * * Display Name: PTABOA Form 115
+    * * SQL Data Type: nvarchar(50)
+    */
+    get PTABOAForm115(): string | null {
+        return this.Get('PTABOAForm115');
     }
 }
 

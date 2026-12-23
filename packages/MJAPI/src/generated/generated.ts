@@ -2000,6 +2000,10 @@ export class indianataxAppealOutcome_ {
     @MaxLength(200)
     IBTRAppeal?: string;
         
+    @Field({nullable: true}) 
+    @MaxLength(50)
+    PTABOAForm115?: string;
+        
 }
 
 //****************************************************************************
@@ -18294,7 +18298,7 @@ export class indianataxIBTRAppeal_ {
     @Field({nullable: true, description: `Date of the final determination or other disposition.`}) 
     DecisionDate?: Date;
         
-    @Field({description: `POPLAR disposition type: Board Determination, Board Determination Rehearing, Remand, Settlement - stipulation, Settlement - withdrawal, Dismissal - defective, Dismissal - failure to appear.`}) 
+    @Field({description: `POPLAR disposition type: Board Determination, Board Determination Rehearing, Remand, Settlement - stipulation, Settlement - withdrawal, Dismissal - defective, Dismissal - failure to appear, Dismissal - other (first served by POPLAR in the 2026-11-18 pull).`}) 
     @MaxLength(40)
     DispositionType: string;
         
@@ -27648,6 +27652,10 @@ export class indianataxPTABOAAppeal_ {
     @Field({nullable: true}) 
     @MaxLength(500)
     FinalDeterminationSourceDocument?: string;
+        
+    @Field({nullable: true}) 
+    @MaxLength(50)
+    PTABOAForm115?: string;
         
     @Field(() => [indianataxClientAppeal_])
     indianataxClientAppeals_PTABOAAppealIDArray: indianataxClientAppeal_[]; // Link to indianataxClientAppeals
