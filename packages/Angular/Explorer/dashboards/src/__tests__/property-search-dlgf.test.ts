@@ -173,6 +173,15 @@ describe('buildDlgfMergedRows', () => {
     expect(rows[0].VerifyURL).toBe('https://engageblob.blob.core.windows.net/lake/pdf/2025/45-07-06-207-002.000-023.pdf');
   });
 
+  it('carries the held-copy key for a Marion parcel, and none for a Lake parcel', () => {
+    const marionParcelRows = [{ ...parcelRows[0], GISParcelNumber: '1234567' }];
+    const marion = buildDlgfMergedRows([headline('p1', 100)], marionParcelRows, classRows, sources, 49, 'marion', 2025, 2000);
+    expect(marion.rows[0].VerifyHeldGis).toBe('1234567');
+    const lakeParcelRows = [{ ...parcelRows[0], ParcelNumber: '450706207002000023', GISParcelNumber: '1234567' }];
+    const lake = buildDlgfMergedRows([headline('p1', 100)], lakeParcelRows, classRows, sources, 45, 'lake', 2025, 2000);
+    expect(lake.rows[0].VerifyHeldGis).toBeNull();
+  });
+
   it('leaves VerifyURL null for a county not in XSOFT_ENGAGE_SLUGS', () => {
     const { rows } = buildDlgfMergedRows([headline('p1', 100)], parcelRows, classRows, sources, 29, 'hamilton', 2025, 2000);
     expect(rows[0].VerifyURL).toBeNull();

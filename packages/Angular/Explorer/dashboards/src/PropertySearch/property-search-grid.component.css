@@ -65,3 +65,7 @@
   background: var(--mj-status-info-bg);
   border-color: var(--mj-status-info-border);
 }
+
+/* The Card button of a Marion row (cell renderers return HTML strings, so the style reaches in). */
+.psg-grid ::ng-deep .ps-card-link { background: none; border: 0; padding: 0; font: inherit; color: var(--mj-text-link); cursor: pointer; }
+.psg-grid ::ng-deep .ps-card-link:hover { text-decoration: underline; }

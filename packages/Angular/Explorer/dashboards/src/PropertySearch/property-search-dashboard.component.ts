@@ -50,7 +50,7 @@ import {
   buildCountyOptions,
   tallyCIParcels,
   DLGF_NOTATION,
-  buildVerifyLink,
+  verifyRowFields,
   CI_ROSTER_PARCEL_FILTER,
   ownerProspectsCoversCounty,
   MARION_OWNER_RUN_FILTER,
@@ -64,6 +64,7 @@ import type { SelectedParcelRecommendationContext } from './property-search-agen
 import { AppealReasoning, TriageListFields, applyTriage, fetchParcelReasoning, fetchTriageIndex } from './appeal-reasoning';
 import { EMPTY_APPEAL_LAYERS, fetchAppealLayers, applyAppealLayers, fetchCurrentOutcomes, fetchParcelAppealLayerDetail, ParcelAppealLayerDetail } from './property-search-appeal-layers';
 import { EMPTY_OUTCOME_LAYERS, applyOutcomeLayers } from './property-search-outcomes';
+import { COUNTY_CARD_SEARCH_URL, HeldCardDeps, browserCardDeps, openCard } from '../AppealRecommendations/held-card';
 import { applyCoStarLayers, applyDlgfBuildingFacts, fetchCoStarLayers, fetchDlgfBuildingFacts } from './property-search-costar';
 
 /** Parses CountyAssessorRecord.Acreage (NVARCHAR(10), legacy ArcGIS-sourced text) into a number, or null for blank/non-numeric/non-positive values -- the analytics panel's per-acre calculations need a real number, not the raw string RunView('simple') returns. */
@@ -580,7 +581,26 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
     }
   }
 
+  // ───── Marion record cards: our held copy, else the county's search page (AppealRecommendations/held-card.ts) ─────
+
+  /** What the last card click opened: our held copy with its retrieval date, or the county's search page and why. */
+  public CardStatus: string | null = null;
+  public readonly CountyCardSearchUrl = COUNTY_CARD_SEARCH_URL;
+
+  /** The browser seams of the card control; a test replaces this. */
+  protected cardDeps(): HeldCardDeps { return browserCardDeps(this.ProviderToUse); }
+
+  /** Opens one parcel's card. Call it inside the click: the tab must open before the read, or the browser blocks it. */
+  public async OpenCard(parcel: MergedParcelRow): Promise<void> {
+    const r = await openCard(this.cardDeps(), parcel.VerifyHeldGis ?? null);
+    // the answer belongs to the parcel it was asked for; one that arrives after the user moved on is dropped
+    if (this.SelectedParcel && this.SelectedParcel.ParcelID !== parcel.ParcelID) return;
+    this.CardStatus = r.message;
+    this.cdr.markForCheck();
+  }
+
   private selectParcel(parcel: MergedParcelRow): void {
+    if (this.SelectedParcel?.ParcelID !== parcel.ParcelID) this.CardStatus = null;
     this.SelectedParcel = parcel;
     this.DetailPanelVisible = true;
     // Reset (not carry over) the prior parcel's trend/appeal rows immediately
@@ -606,6 +626,7 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
   public closeDetailPanel(): void {
     this.DetailPanelVisible = false;
     this.SelectedParcel = null;
+    this.CardStatus = null;
     this.SelectedParcelTrend = [];
     this.SelectedParcelAppeals = [];
     this.SelectedParcelAppealLayers = null;
@@ -1522,13 +1543,13 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
         // claims a card link for a year it doesn't actually have (buildVerifyLink's
         // xSoft Engage branch requires a non-null assessmentYear; "not on file" otherwise).
         ...buildHeadlineFields(headline, this.dataSources, scope.assessmentYear),
-        VerifyURL: buildVerifyLink({
+        ...verifyRowFields({
           countyNumber: scope.countyNumber,
           slug: scope.countySlug,
           parcelNumber: (p['ParcelNumber'] as string) ?? null,
           gisParcelNumber: (p['GISParcelNumber'] as string) ?? null,
           assessmentYear: rowAssessmentYear,
-        }).url,
+        }),
         // PTABOA / year-scoped IBTR columns: filled from Appeal Outcomes by withAppealLayers.
         ...EMPTY_OUTCOME_LAYERS,
         ...EMPTY_APPEAL_LAYERS,

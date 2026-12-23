@@ -1011,7 +1011,7 @@ export function parcelVerifyLink(
   fallbackCounty: number | null,
 ): CountyVerifyLink {
   const county = p.countyNumber ?? fallbackCounty;
-  if (county == null) return { label: 'Property Record Card', url: null, note: 'not on file — verify at the county' };
+  if (county == null) return { label: 'Property Record Card', url: null, note: 'not on file — verify at the county', heldGis: null };
   return buildVerifyLink({
     countyNumber: county,
     slug: slugByCounty[county] ?? '',

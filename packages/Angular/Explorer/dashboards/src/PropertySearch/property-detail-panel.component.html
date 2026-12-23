@@ -11,7 +11,16 @@
       </div>
 
       <div class="detail-verify">
-        @if (VerifyURL) {
+        @if (HeldCardGis) {
+          <button type="button" class="detail-card-link" data-testid="ps-detail-card" (click)="RequestCard()">County record card (our copy) &#8599;</button>
+          @if (CardStatus) {
+            <span class="detail-subvalue" data-testid="ps-card-status" role="status">{{ CardStatus }}
+              @if (CountyCardSearchUrl) {
+                <a [href]="CountyCardSearchUrl" target="_blank" rel="noopener noreferrer">County search page &#8599;</a>
+              }
+            </span>
+          }
+        } @else if (VerifyURL) {
           <a [href]="VerifyURL" target="_blank" rel="noopener noreferrer">County record card &#8599;</a>
         } @else {
           <span class="detail-subvalue">Record card not on file — verify at the county</span>

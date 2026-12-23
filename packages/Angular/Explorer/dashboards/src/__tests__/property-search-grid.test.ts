@@ -17,7 +17,8 @@ vi.mock('@angular/core', () => ({
   ChangeDetectionStrategy: { OnPush: 1 },
 }));
 
-import { PROPERTY_SEARCH_GRID_COLUMNS } from '../PropertySearch/property-search-grid.component';
+import { PROPERTY_SEARCH_GRID_COLUMNS, PropertySearchGridComponent } from '../PropertySearch/property-search-grid.component';
+import type { MergedParcelRow } from '../PropertySearch/property-search-agent-context';
 
 function verifyLinkRenderer(): (p: { value: string | null }) => string {
   const col = PROPERTY_SEARCH_GRID_COLUMNS.find((c) => c.key === 'VerifyLink');
@@ -43,6 +44,53 @@ describe('VerifyLink cellRenderer', () => {
 
   it('renders "not on file" for a null value', () => {
     expect(verifyLinkRenderer()({ value: null })).toBe('not on file');
+  });
+});
+
+/** Invented rows: only the fields the Verify column reads. */
+const MARION_URL = 'https://maps.indy.gov/AssessorPropertyCards.Reports.Service/ReportPage.aspx?ParcelNumber=1234567';
+const heldRow = { ParcelID: 'p-1', VerifyURL: MARION_URL, VerifyHeldGis: '1234567' } as MergedParcelRow;
+const countyRow = { ParcelID: 'p-2', VerifyURL: 'https://acimap.us/website/prc/021617100003000048.pdf', VerifyHeldGis: null } as MergedParcelRow;
+
+describe('VerifyLink cellRenderer: a parcel whose card we hold', () => {
+  const render = () => PROPERTY_SEARCH_GRID_COLUMNS.find((c) => c.key === 'VerifyLink')!.colDef.cellRenderer as (p: { value: string | null; data?: MergedParcelRow }) => string;
+
+  it('renders a button keyed by the county parcel number, not a link to the county address', () => {
+    const html = render()({ value: heldRow.VerifyURL, data: heldRow });
+    expect(html).toBe('<button type="button" class="ps-card-link" data-card-gis="1234567">Card ↗</button>');
+  });
+
+  it('still renders the county link for a row with no held-copy key', () => {
+    const html = render()({ value: countyRow.VerifyURL, data: countyRow });
+    expect(html).toContain('<a href="https://acimap.us/website/prc/021617100003000048.pdf"');
+  });
+
+  it('does not render a key that is not 7 digits', () => {
+    const odd = { ...heldRow, VerifyHeldGis: '"><b>' } as MergedParcelRow;
+    const html = render()({ value: odd.VerifyURL, data: odd });
+    expect(html).not.toContain('data-card-gis');
+    expect(html).toContain('<a href=');
+  });
+});
+
+describe('grid Card click', () => {
+  type CellEvent = Parameters<PropertySearchGridComponent['OnCellClicked']>[0];
+  const click = (colId: string, row: MergedParcelRow, inButton: boolean): CellEvent =>
+    ({ colDef: { colId }, data: row, value: row.VerifyURL, event: { target: { closest: (sel: string) => (inButton && sel === '[data-card-gis]' ? {} : null) } } }) as unknown as CellEvent;
+
+  it('asks the host for the card when the Card button is clicked', () => {
+    const grid = new PropertySearchGridComponent();
+    const emit = vi.spyOn(grid.CardClicked, 'emit');
+    grid.OnCellClicked(click('VerifyLink', heldRow, true));
+    expect(emit).toHaveBeenCalledWith(heldRow);
+  });
+
+  it('does not ask when the click is elsewhere in the cell, or in another column', () => {
+    const grid = new PropertySearchGridComponent();
+    const emit = vi.spyOn(grid.CardClicked, 'emit');
+    grid.OnCellClicked(click('VerifyLink', heldRow, false));
+    grid.OnCellClicked(click('ParcelNumber', heldRow, true));
+    expect(emit).not.toHaveBeenCalled();
   });
 });
 

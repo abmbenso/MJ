@@ -191,6 +191,7 @@
               [Rows]="MergedResults"
               [VisibleColumnKeys]="VisibleColumnKeys"
               (RowClicked)="onGridRowClicked($event)"
+              (CardClicked)="OpenCard($event)"
               (ReasoningRequested)="onReasoningRequested($event)"
               (FilteredRowCountChanged)="onGridFilteredRowCountChanged($event)">
             </mj-property-search-grid>
@@ -214,6 +215,9 @@
           [ReasoningFocusNonce]="ReasoningFocusNonce"
           (Close)="closeDetailPanel()"
           (OpenRecord)="openParcelRecord($event)"
+          [CardStatus]="CardStatus"
+          [CountyCardSearchUrl]="CountyCardSearchUrl"
+          (CardRequested)="OpenCard($event)"
           (Analyze)="openAnalyze($event)">
         </mj-property-detail-panel>
       </div>

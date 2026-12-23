@@ -233,9 +233,13 @@ const PROPERTY_SEARCH_GRID_COLUMNS_BASE: PropertySearchColumnConfig[] = [
       width: 110,
       sortable: false,
       valueGetter: (p) => (p.data ? (p.data.VerifyURL ?? null) : null),
-      cellRenderer: (p: { value: string | null }) =>
-        p.value ? `<a href="${escapeHtmlAttribute(p.value)}" target="_blank" rel="noopener noreferrer">Card ↗</a>` : 'not on file',
-      headerTooltip: 'Opens the county’s own record card for this parcel. "not on file" = no link can be built from the parcel number for this county — verify at the county.',
+      cellRenderer: (p: { value: string | null; data?: MergedParcelRow }) => {
+        // A Marion card opens from our held copy (the county's address no longer answers a link); the host does the opening.
+        const gis = p.data?.VerifyHeldGis ?? '';
+        if (/^\d{7}$/.test(gis)) return `<button type="button" class="ps-card-link" data-card-gis="${gis}">Card ↗</button>`;
+        return p.value ? `<a href="${escapeHtmlAttribute(p.value)}" target="_blank" rel="noopener noreferrer">Card ↗</a>` : 'not on file';
+      },
+      headerTooltip: 'Opens the record card for this parcel: for Marion County, this project’s held copy of the county’s card, with the date it was retrieved; for other counties, the county’s own address. "not on file" = no link can be built from the parcel number for this county — verify at the county.',
     },
   },
   {
@@ -982,6 +986,8 @@ export class PropertySearchGridComponent {
   @Output() RowClicked = new EventEmitter<MergedParcelRow>();
   /** A Recommendation cell with a value was clicked: the host opens the parcel's detail panel at the reasoning. */
   @Output() ReasoningRequested = new EventEmitter<MergedParcelRow>();
+  /** The Card button of a row whose card we hold was clicked: the host opens the held copy. RowClicked still follows. */
+  @Output() CardClicked = new EventEmitter<MergedParcelRow>();
   /**
    * The grid's own row count AFTER its column filters (and sort/rowData
    * changes) are applied -- fired from GridOptions.onModelUpdated below,
@@ -1051,6 +1057,8 @@ export class PropertySearchGridComponent {
 
   public OnCellClicked(event: CellClickedEvent<MergedParcelRow>): void {
     if (event.colDef.field === 'Recommendation' && event.data && event.value) this.ReasoningRequested.emit(event.data);
+    const target = event.event?.target as { closest?: (selector: string) => object | null } | null | undefined;
+    if (event.colDef.colId === 'VerifyLink' && event.data && target?.closest?.('[data-card-gis]')) this.CardClicked.emit(event.data);
   }
 
   public OnRowClicked(event: RowClickedEvent<MergedParcelRow>): void {

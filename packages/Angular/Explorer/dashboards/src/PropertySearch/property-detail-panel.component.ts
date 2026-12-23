@@ -84,6 +84,11 @@ export class PropertyDetailPanelComponent {
   @Output() Close = new EventEmitter<void>();
   @Output() OpenRecord = new EventEmitter<MergedParcelRow>();
   @Output() Analyze = new EventEmitter<MergedParcelRow>();
+  /** The record-card control of a parcel whose card we hold was clicked: the host opens the held copy. */
+  @Output() CardRequested = new EventEmitter<MergedParcelRow>();
+  /** What the last card click opened (our copy and its retrieval date, or the county's search page and why). Host-owned. */
+  @Input() CardStatus: string | null = null;
+  @Input() CountyCardSearchUrl: string | null = null;
 
   /** Local, ephemeral view preference (not an @Input) -- purely a display slice of the already-fetched TrendRows, no re-fetch involved, so it doesn't need to round-trip through the host. Persists across parcel selections within the session, matching the ActiveViewMode/ActiveRenderMode precedent elsewhere in this dashboard. */
   public TrendYearsOption: TrendYearsOption = DEFAULT_TREND_YEARS;
@@ -119,6 +124,13 @@ export class PropertyDetailPanelComponent {
   }
   public get VerifyURL(): string | null {
     return this.Parcel?.VerifyURL ?? null;
+  }
+  /** The key of our held copy of this parcel's card; null when the county's own address is the link. */
+  public get HeldCardGis(): string | null {
+    return this.Parcel?.VerifyHeldGis ?? null;
+  }
+  public RequestCard(): void {
+    if (this.Parcel && this.HeldCardGis) this.CardRequested.emit(this.Parcel);
   }
 
   public get SqFtConfidence(): SqFtConfidenceBadge {

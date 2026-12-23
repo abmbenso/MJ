@@ -190,6 +190,13 @@ export interface CountyVerifyLink {
   /** Null when no link can be built for this county/parcel — see `note`. */
   url: string | null;
   note: string;
+  /**
+   * The 7-digit Marion County parcel number, when the card is one this project holds a copy of. Marion's report
+   * address now answers only a request that arrives from the county's own search page (found 2026-12-22), so a
+   * screen opens the held copy by this key (AppealRecommendations/held-card.ts) and keeps `url` for the export.
+   * Null for every other county, whose own address still answers.
+   */
+  heldGis: string | null;
 }
 
 /**
@@ -243,15 +250,16 @@ export function buildVerifyLink(target: VerifyLinkTarget): CountyVerifyLink {
     label: 'Property Record Card',
     url: null,
     note: 'not on file — verify at the county',
+    heldGis: null,
   });
   if (target.countyNumber === MARION_COUNTY_NUMBER) {
     const gis = (target.gisParcelNumber ?? '').trim();
-    return gis ? { label: 'Property Record Card', url: prcUrl(gis), note: 'Marion County Assessor' } : noRoute();
+    return gis ? { label: 'Property Record Card', url: prcUrl(gis), note: 'Marion County Assessor', heldGis: /^\d{7}$/.test(gis) ? gis : null } : noRoute();
   }
   if (XSOFT_ENGAGE_SLUGS.has(target.slug) && target.assessmentYear != null) {
     const dashed = toDashedStateParcel(target.parcelNumber);
     return dashed
-      ? { label: `Record Card (AY${target.assessmentYear})`, url: xsoftCardUrl(target.slug, dashed, target.assessmentYear), note: 'xSoft Engage' }
+      ? { label: `Record Card (AY${target.assessmentYear})`, url: xsoftCardUrl(target.slug, dashed, target.assessmentYear), note: 'xSoft Engage', heldGis: null }
       : noRoute();
   }
   if (SINGLE_URL_VENDOR_SLUGS.has(target.slug)) {
@@ -260,7 +268,13 @@ export function buildVerifyLink(target: VerifyLinkTarget): CountyVerifyLink {
     // The label carries no "(AYxxxx)" -- unlike the xSoft link, this one is NOT scoped to the
     // year on screen; it is the vendor's one current card, whatever year that happens to be.
     const url = target.slug === 'elkhart' ? elevateMapsCardUrl(toDashedStateParcel(digits) ?? '') : acimapCardUrl(digits);
-    return { label: 'Record Card (current)', url, note: "the county's own site" };
+    return { label: 'Record Card (current)', url, note: "the county's own site", heldGis: null };
   }
   return noRoute();
+}
+
+/** The two row fields a record-card link needs: the county address and, for Marion, the key of our held copy. */
+export function verifyRowFields(target: VerifyLinkTarget): { VerifyURL: string | null; VerifyHeldGis: string | null } {
+  const link = buildVerifyLink(target);
+  return { VerifyURL: link.url, VerifyHeldGis: link.heldGis };
 }

@@ -103,6 +103,8 @@ export interface MergedParcelRow extends AppealLayerFields, OutcomeLayerFields, 
   LaterAppealText: string | null;
   /** The route to the county's own record card for this parcel, from buildVerifyLink(...).url -- null when none can be built (see the Verify column's "not on file" cell). */
   VerifyURL: string | null;
+  /** The 7-digit Marion parcel number when the card is opened from this project's held copy, from buildVerifyLink(...).heldGis. Absent or null: VerifyURL is an ordinary link. */
+  VerifyHeldGis?: string | null;
   // The headline tax for the selected assessment year (ParcelYearHeadline.HeadlineTax):
   // the county tax history row with TaxYear = AssessmentYear, else the DLGF TaxBill row
   // with PayYear = AssessmentYear + 1. Null for the newest year until it is billed

@@ -213,6 +213,24 @@ describe('buildVerifyLink', () => {
     expect(link.note).toBe('Marion County Assessor');
   });
 
+  it('Marion with a 7-digit county parcel number names it as the key of our held copy', () => {
+    const link = buildVerifyLink({ countyNumber: MARION_COUNTY_NUMBER, slug: 'marion', parcelNumber: null, gisParcelNumber: ' 9003241 ', assessmentYear: 2025 });
+    expect(link.heldGis).toBe('9003241');
+  });
+
+  it('Marion with a county parcel number that is not 7 digits has no held-copy key', () => {
+    const link = buildVerifyLink({ countyNumber: MARION_COUNTY_NUMBER, slug: 'marion', parcelNumber: null, gisParcelNumber: '90032', assessmentYear: 2025 });
+    expect(link.heldGis).toBeNull();
+  });
+
+  it('a county whose own address still answers has no held-copy key', () => {
+    const lake = buildVerifyLink({ countyNumber: 45, slug: 'lake', parcelNumber: '450706207002000023', gisParcelNumber: '9003241', assessmentYear: 2025 });
+    expect(lake.url).not.toBeNull();
+    expect(lake.heldGis).toBeNull();
+    const none = buildVerifyLink({ countyNumber: 29, slug: 'hamilton', parcelNumber: null, gisParcelNumber: null, assessmentYear: 2025 });
+    expect(none.heldGis).toBeNull();
+  });
+
   it('Marion with no GIS number -> null url and the exact "not on file" note', () => {
     const link = buildVerifyLink({
       countyNumber: MARION_COUNTY_NUMBER,

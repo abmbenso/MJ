@@ -1,5 +1,5 @@
 /**
- * @fileoverview The Card link of the Appeal Recommendation screen.
+ * @fileoverview The Card link of the Appeal Recommendation screen, also used by Property Search for Marion parcels.
  *
  * Marion County's report page serves a record card only to a request that arrives from the county's own search page;
  * any other request is sent to that search page (found 2026-12-22). A link from this screen therefore cannot open the

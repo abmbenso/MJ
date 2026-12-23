@@ -46,6 +46,20 @@
   color: var(--mj-text-link);
 }
 
+.detail-card-link {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--mj-text-link);
+  cursor: pointer;
+}
+
+.detail-card-link:hover {
+  text-decoration: underline;
+}
+
 .detail-value-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
