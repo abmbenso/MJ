@@ -64,6 +64,9 @@
           <div><span class="detail-mini-label">Total</span> {{ formatCurrency(Parcel.AssessedTotalAV) }}</div>
         </div>
 
+        @if (TrendWarning) {
+          <mj-alert Variant="warning" Icon="fa-solid fa-triangle-exclamation" [Message]="TrendWarning"></mj-alert>
+        }
         <div class="trend-toggle-row">
           <span class="detail-mini-label">Value Trend</span>
           <mj-view-toggle

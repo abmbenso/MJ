@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy, ChangeDetectorRef, AfterViewInit, OnDestroy } from '@angular/core';
 import { BaseDashboard, BaseResourceComponent } from '@memberjunction/ng-shared';
 import { RegisterClass } from '@memberjunction/global';
+import { abbreviatedTaxHistoryWarning } from '../shared/abbreviated-tax-history';
 import { ResourceData } from '@memberjunction/core-entities';
 import { RunView } from '@memberjunction/core';
 import {
@@ -81,6 +82,8 @@ export class TaxBudgetProjectionDashboardComponent extends BaseDashboard impleme
 
   /** Routes to the county's own documents, each saying whether we hold a retrieved copy. */
   public Verification: VerificationLink[] = [];
+  /** Set when the county tax history report behind this parcel's history is the abbreviated form (no prior-years section). Null otherwise. */
+  public TaxHistoryWarning: string | null = null;
 
   public Scenarios: Record<ScenarioName, ScenarioState> = this.emptyScenarios();
   public ScenarioProjections: Record<ScenarioName, ProjectionRow[]> = { WorstCase: [], MostLikely: [], BestCase: [] };
@@ -150,6 +153,7 @@ export class TaxBudgetProjectionDashboardComponent extends BaseDashboard impleme
     this.BillCalibration = null;
     this.SaleAdjustment = null;
     this.Verification = [];
+    this.TaxHistoryWarning = null;
     this.ScenarioProjections = { WorstCase: [], MostLikely: [], BestCase: [] };
     this.ScenarioNarratives = { WorstCase: [], MostLikely: [], BestCase: [] };
   }
@@ -350,18 +354,20 @@ export class TaxBudgetProjectionDashboardComponent extends BaseDashboard impleme
 
     if (!ids.length) {
       this.Verification = buildVerificationLinks(parcel, {});
+      this.TaxHistoryWarning = null;
       return;
     }
     const unique = [...new Set(ids)].map((id) => `'${id.replace(/'/g, "''")}'`);
     const rv = RunView.FromMetadataProvider(this.ProviderToUse);
     const result = await rv.RunView<SourceDocRawRow>({
       EntityName: 'Source Documents',
-      Fields: ['ID', 'DocumentType', 'RetrievedAt'],
+      Fields: ['ID', 'DocumentType', 'RetrievedAt', 'ExtractionNotes'],
       ExtraFilter: `ID IN (${unique.join(', ')})`,
       MaxRows: 50,
       ResultType: 'simple',
     });
     const docs = result.Success ? (result.Results ?? []) : [];
+    this.TaxHistoryWarning = abbreviatedTaxHistoryWarning(docs);
     const newest = (type: string): Date | null => {
       const times = docs
         .filter((d) => d.DocumentType === type && d.RetrievedAt)
@@ -763,6 +769,7 @@ interface SourceDocRawRow {
   ID: string;
   DocumentType: string;
   RetrievedAt: string | null;
+  ExtractionNotes?: string | null;
 }
 
 interface TaxHistoryRawRow {

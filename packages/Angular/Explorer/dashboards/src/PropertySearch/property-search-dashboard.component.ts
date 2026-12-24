@@ -18,6 +18,7 @@ import { INDIANA_APP_ID } from '../AppealWorkbench/appeal-workbench.component';
  */
 type PropertySearchRenderMode = 'point' | 'boundary';
 import { AgentToolResult } from '../shared/agent-tool-validation';
+import { TaxHistoryDocumentNote, abbreviatedTaxHistoryWarning, taxHistoryDocumentIDs } from '../shared/abbreviated-tax-history';
 import {
   MergedParcelRow,
   PropertySearchFilters,
@@ -184,6 +185,8 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
   public DetailPanelVisible = false;
   /** Up to TREND_FETCH_MAX_YEARS years for SelectedParcel, newest first -- fetched once per selection; the panel's own 5yr/10yr toggle slices this client-side rather than re-querying. */
   public SelectedParcelTrend: AssessmentTrendRow[] = [];
+  /** Set when SelectedParcel's county tax history report is the abbreviated form (no prior-years section), so its short trend is not read as a complete history. Null otherwise. */
+  public SelectedParcelTrendWarning: string | null = null;
   public IsTrendLoading = false;
   /** SelectedParcel's PTABOA appeal history, newest first -- fetched alongside the trend rows on selection (same RunViews batch). */
   public SelectedParcelAppeals: AppealHistoryRow[] = [];
@@ -607,6 +610,7 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
     // -- the stale data would otherwise flash under the new parcel's header
     // while the fetch below is in flight.
     this.SelectedParcelTrend = [];
+    this.SelectedParcelTrendWarning = null;
     this.SelectedParcelAppeals = [];
     this.SelectedParcelCoStarMatches = [];
     this.IsTrendLoading = true;
@@ -628,6 +632,7 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
     this.SelectedParcel = null;
     this.CardStatus = null;
     this.SelectedParcelTrend = [];
+    this.SelectedParcelTrendWarning = null;
     this.SelectedParcelAppeals = [];
     this.SelectedParcelAppealLayers = null;
     this.IsAppealLayersLoading = false;
@@ -712,7 +717,7 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
     const [trendResult, appealsResult, coStarResult] = await rv.RunViews<Record<string, unknown>>([
       {
         EntityName: 'Tax History Years',
-        Fields: ['TaxYear', 'ColumnOrdinal', 'LandAssessment', 'Improvements', 'GrossAssessment', 'NetAnnualTax', 'TaxRate'],
+        Fields: ['TaxYear', 'ColumnOrdinal', 'LandAssessment', 'Improvements', 'GrossAssessment', 'NetAnnualTax', 'TaxRate', 'TaxHistorySourceDocumentID'],
         ExtraFilter: `ParcelID = '${escapeSqlLiteral(parcelID)}'`,
         OrderBy: 'TaxYear DESC',
         MaxRows: TREND_FETCH_MAX_YEARS,
@@ -781,6 +786,7 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
     this.IsAppealsLoading = false;
     this.SelectedParcelCoStarMatches = coStarResult.Success ? buildCoStarPropertyRows(coStarResult.Results ?? []) : [];
     this.cdr.markForCheck();
+    void this.loadTrendWarning(rv, parcelID, trendResult.Success ? (trendResult.Results ?? []) : []);
 
     try {
       const detail = await fetchParcelAppealLayerDetail(rv, parcelID);
@@ -791,6 +797,26 @@ export class PropertySearchDashboardComponent extends BaseDashboard implements A
       this.AppealLayersDetailError = e instanceof Error ? e.message : 'Appeal layers failed to load';
     }
     this.IsAppealLayersLoading = false;
+    this.cdr.markForCheck();
+  }
+
+  /**
+   * Whether the county report behind this parcel's trend is the abbreviated form. The
+   * document ids ride on the trend rows already loaded, so this is one small follow-up
+   * query. A warning, not data: if the query fails the trend still renders, unwarned.
+   */
+  private async loadTrendWarning(rv: RunView, parcelID: string, trendRows: Record<string, unknown>[]): Promise<void> {
+    const ids = taxHistoryDocumentIDs(trendRows.map((r) => ({ TaxHistorySourceDocumentID: r['TaxHistorySourceDocumentID'] as string | null })));
+    if (!ids.length) return;
+    const result = await rv.RunView<TaxHistoryDocumentNote>({
+      EntityName: 'Source Documents',
+      Fields: ['ID', 'DocumentType', 'ExtractionNotes'],
+      ExtraFilter: `ID IN (${ids.map((id) => `'${escapeSqlLiteral(id)}'`).join(',')})`,
+      MaxRows: 50,
+      ResultType: 'simple',
+    });
+    if (this.SelectedParcel?.ParcelID !== parcelID) return; // a newer selection owns the warning now
+    this.SelectedParcelTrendWarning = result.Success ? abbreviatedTaxHistoryWarning(result.Results ?? []) : null;
     this.cdr.markForCheck();
   }
 

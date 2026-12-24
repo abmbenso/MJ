@@ -89,6 +89,9 @@
     @if (LoadError) {
       <mj-alert Variant="error" [Message]="LoadError"></mj-alert>
     }
+    @if (TaxHistoryWarning) {
+      <mj-alert Variant="warning" Icon="fa-solid fa-triangle-exclamation" [Message]="TaxHistoryWarning"></mj-alert>
+    }
 
     @if (IsLoading) {
       <mj-loading text="Loading parcel bill..."></mj-loading>

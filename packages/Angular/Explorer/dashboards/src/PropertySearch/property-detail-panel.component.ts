@@ -41,6 +41,8 @@ export class PropertyDetailPanelComponent {
   /** Up to 10 years for Parcel, newest first -- host fetches once per selection; this component only slices via TrendYearsOption below. */
   @Input() TrendRows: AssessmentTrendRow[] = [];
   @Input() IsTrendLoading = false;
+  /** Shown above the trend when the county's tax history report for Parcel is the abbreviated form; null otherwise. */
+  @Input() TrendWarning: string | null = null;
 
   /** SelectedParcel's PTABOA appeal history, newest first -- host fetches once per selection. Setter resets the expand state below so a stale card doesn't stay open when the parcel changes. */
   @Input()

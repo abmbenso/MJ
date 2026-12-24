@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy, ChangeDetectorRef, AfterViewInit, OnDestroy } from '@angular/core';
 import { BaseDashboard, BaseResourceComponent } from '@memberjunction/ng-shared';
 import { RegisterClass } from '@memberjunction/global';
+import { abbreviatedTaxHistoryWarning } from '../shared/abbreviated-tax-history';
 import { ResourceData } from '@memberjunction/core-entities';
 import { RunView } from '@memberjunction/core';
 import {
@@ -114,6 +115,8 @@ export class TaxBillProjectionComponent extends BaseDashboard implements AfterVi
    * Marion parcel; only the "on file" claim depends on what we harvested.
    */
   public Verification: VerificationLink[] = [];
+  /** Set when the county tax history report behind this parcel's history is the abbreviated form (no prior-years section). Null otherwise. */
+  public TaxHistoryWarning: string | null = null;
 
   /**
    * Editable BILL lines, per scenario. Kept beside the growth assumptions (rather than as
@@ -225,6 +228,7 @@ export class TaxBillProjectionComponent extends BaseDashboard implements AfterVi
     this.actualColumns = [];
     this.projectedColumns = [];
     this.Verification = [];
+    this.TaxHistoryWarning = null;
     this.BillCalibration = null;
     this.refreshColumns();
   }
@@ -526,6 +530,7 @@ export class TaxBillProjectionComponent extends BaseDashboard implements AfterVi
 
     if (!ids.length) {
       this.Verification = buildVerificationLinks(parcel, {});
+      this.TaxHistoryWarning = null;
       return;
     }
 
@@ -533,12 +538,13 @@ export class TaxBillProjectionComponent extends BaseDashboard implements AfterVi
     const rv = RunView.FromMetadataProvider(this.ProviderToUse);
     const result = await rv.RunView<SourceDocRawRow>({
       EntityName: 'Source Documents',
-      Fields: ['ID', 'DocumentType', 'RetrievedAt'],
+      Fields: ['ID', 'DocumentType', 'RetrievedAt', 'ExtractionNotes'],
       ExtraFilter: `ID IN (${unique.join(', ')})`,
       MaxRows: 50,
       ResultType: 'simple',
     });
     const docs = result.Success ? (result.Results ?? []) : [];
+    this.TaxHistoryWarning = abbreviatedTaxHistoryWarning(docs);
 
     // A parcel's PRC years share one retrieval, so the most recent date is the honest
     // answer to "how current is our copy?".
@@ -1247,6 +1253,7 @@ interface SourceDocRawRow {
   ID: string;
   DocumentType: string;
   RetrievedAt: string | null;
+  ExtractionNotes?: string | null;
 }
 
 interface SaleRawRow {
